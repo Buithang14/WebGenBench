@@ -4,14 +4,35 @@ from pathlib import Path
 from typing import Dict, Any, Optional
 
 from config.logger import logger
-from config.loader import load_settings
+from config.loader import load_settings, load_tools
 from experiment.task_loader import load_task
+from automation.base_adapter import BaseIDEAdapter
 from automation.cursor.cursor_adapter import CursorAdapter
+from automation.windsurf.windsurf_adapter import WindsurfAdapter
+from automation.vscode.vscode_adapter import VSCodeAdapter
 from automation.completion_detector import CompletionDetector
 from collection.collector import ArtifactCollector
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+IDE_ADAPTER_REGISTRY = {
+    "cursor": CursorAdapter,
+    "windsurf": WindsurfAdapter,
+    "vscode": VSCodeAdapter,
+}
+
+
+def create_ide_adapter(ide_name: str) -> BaseIDEAdapter:
+    """Factory khởi tạo IDE Adapter tương ứng theo tên IDE trong cấu hình."""
+    key = ide_name.strip().lower()
+    adapter_cls = IDE_ADAPTER_REGISTRY.get(key)
+    if adapter_cls is None:
+        supported = ", ".join(sorted(IDE_ADAPTER_REGISTRY.keys()))
+        raise NotImplementedError(
+            f"IDE '{ide_name}' chưa được hỗ trợ trong phiên bản hiện tại (Đã hỗ trợ: {supported})."
+        )
+    return adapter_cls()
 
 
 def execute_single_run(
@@ -19,8 +40,8 @@ def execute_single_run(
     task_id: str,
     condition: str = "text_only",
     run_id: Optional[str] = None,
-    timeout_seconds: int = 180,
-    quiet_period_seconds: int = 10,
+    timeout_seconds: Optional[int] = None,
+    quiet_period_seconds: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Thực hiện một Vertical Slice hoàn chỉnh:
     1. Nạp đề bài Task từ thư mục tasks/
@@ -32,6 +53,19 @@ def execute_single_run(
     7. ArtifactCollector thu thập toàn bộ sản phẩm vào outputs/{run_id}/
     """
     ide_name = ide_name.lower()
+    settings = load_settings()
+    tools_cfg = load_tools()
+    tool_info = tools_cfg.tools.get(ide_name)
+
+    effective_timeout = (
+        timeout_seconds if timeout_seconds is not None else settings.timing.timeout_seconds
+    )
+    effective_quiet = (
+        quiet_period_seconds
+        if quiet_period_seconds is not None
+        else settings.timing.quiet_period_seconds
+    )
+
     start_time_iso = datetime.datetime.now().isoformat()
     start_ts = time.time()
 
@@ -39,7 +73,10 @@ def execute_single_run(
         run_id = f"{ide_name}_{task_id}_{condition}_{int(start_ts)}"
 
     logger.info(f"========== BẮT ĐẦU VERTICAL SLICE RUN: [{run_id}] ==========")
-    logger.info(f"IDE: {ide_name.upper()} | Task: {task_id} | Condition: {condition}")
+    logger.info(
+        f"IDE: {ide_name.upper()} | Task: {task_id} | Condition: {condition} "
+        f"| Timeout: {effective_timeout}s | Quiet: {effective_quiet}s"
+    )
 
     # 1. Nạp thông tin Task
     task_data = load_task(task_id)
@@ -54,11 +91,8 @@ def execute_single_run(
         else:
             logger.warning(f"Không tìm thấy ảnh tham chiếu tại: {ref_img}")
 
-    # 2. Khởi tạo IDE Adapter
-    if ide_name == "cursor":
-        adapter = CursorAdapter()
-    else:
-        raise NotImplementedError(f"IDE '{ide_name}' chưa được hỗ trợ trong phiên bản hiện tại.")
+    # 2. Khởi tạo IDE Adapter qua Factory
+    adapter = create_ide_adapter(ide_name)
 
     workspace_dir = (BASE_DIR / "workspace" / "current_run").resolve()
     adapter.prepare_workspace(workspace_dir)
@@ -94,8 +128,8 @@ def execute_single_run(
         completion_result = detector.wait_for_completion(
             adapter=adapter,
             workspace_dir=workspace_dir,
-            timeout_seconds=timeout_seconds,
-            quiet_period_seconds=quiet_period_seconds,
+            timeout_seconds=effective_timeout,
+            quiet_period_seconds=effective_quiet,
         )
 
         # 6. Chấp nhận lưu thay đổi
@@ -115,8 +149,8 @@ def execute_single_run(
     meta = {
         "run_id": run_id,
         "ide": ide_name,
-        "agent": f"{ide_name}_agent",
-        "model": "auto",
+        "agent": tool_info.agent_name if tool_info else f"{ide_name}_agent",
+        "model": tool_info.fixed_model if tool_info else "auto",
         "task_id": task_id,
         "condition": condition,
         "start_time": start_time_iso,

@@ -11,7 +11,8 @@ if str(ROOT_DIR) not in sys.path:
 from experiment.task_loader import load_task, list_available_tasks
 from config.loader import load_tools
 from experiment.single_runner import execute_single_run
-from experiment.batch_runner import BatchRunner
+from experiment.batch_runner import BatchRunner, BatchExperimentRunner
+from experiment.matrix_generator import generate_experiment_matrix
 from rendering.browser_renderer import BrowserRenderer
 from metrics.evaluator import evaluate_run
 from storage.db_manager import DBManager
@@ -204,81 +205,256 @@ with tab_batch:
     st.markdown(f"""
     <div style="display:flex; align-items:center; gap:10px; padding-top:10px; margin-top:8px; margin-bottom:10px;">
         {get_svg("analytics", size=22, color="#0B57D0")}
-        <span style="font-weight:700; font-size:1.15rem; color:#1F1F1F;">Chiến Dịch Thí Nghiệm Ma Trận 144 Runs</span>
+        <span style="font-weight:700; font-size:1.15rem; color:#1F1F1F;">Chiến Dịch Thí Nghiệm Ma Trận 144 Runs (Batch Experiment Runner)</span>
     </div>
     """, unsafe_allow_html=True)
-    st.caption("Thiết kế ma trận đầy đủ: 3 IDEs × 8 Tasks × 2 Điều kiện (Text-only / Text+Image) × 3 Lần lặp = 144 Lượt chạy")
+    st.caption("Thiết kế ma trận đầy đủ: 3 IDEs (Cursor, Windsurf, VS Code) × 8 Tasks (T01 → T08) × 2 Điều kiện (text_only / text_image) × 3 Lần lặp = 144 Lượt chạy kèm mã ẩn danh Sample #001 → #144")
 
-    col_f1, col_f2, col_f3 = st.columns(3)
-    with col_f1:
-        batch_ides = st.multiselect("Lọc IDE trong chiến dịch:", options=list(tools_config.tools.keys()), default=list(tools_config.tools.keys()))
-    with col_f2:
-        batch_tasks = st.multiselect("Lọc Tasks trong chiến dịch:", options=available_tasks, default=available_tasks)
-    with col_f3:
-        batch_reps = st.slider("Số lần lặp lại mỗi bài (Repetitions):", min_value=1, max_value=5, value=3)
+    # 1. Quản lý danh sách chiến dịch trong bảng experiments
+    existing_experiments = BatchExperimentRunner.list_experiments(db_manager=db)
+    exp_names = [e["experiment_id"] for e in existing_experiments]
+    if "exp_main_144" not in exp_names:
+        exp_names.insert(0, "exp_main_144")
 
-    planned_matrix = batch_runner.generate_full_matrix(ides=batch_ides, tasks=batch_tasks, repetitions=batch_reps)
-    progress_stats = batch_runner.get_matrix_progress(planned_matrix)
+    exp_col1, exp_col2, exp_col3 = st.columns([1.4, 0.8, 1.0])
+    with exp_col1:
+        selected_exp_id = st.selectbox(
+            "Chiến dịch thực nghiệm (Experiment ID):",
+            options=exp_names,
+            index=0,
+            key="batch_selected_exp_id",
+        )
+    with exp_col2:
+        gen_reps = st.number_input("Số lần lặp (Reps):", min_value=1, max_value=5, value=3, key="batch_gen_reps")
+    with exp_col3:
+        st.markdown("<div style='height:28px;'></div>", unsafe_allow_html=True)
+        gen_matrix_btn = st.button(
+            "Sinh Ma Trận 144 Lượt",
+            icon=":material/grid_on:",
+            type="secondary",
+            use_container_width=True,
+            help="Sinh ma trận vào bảng experiments & runs trong SQLite (idempotent, không ghi đè lượt đã có).",
+        )
 
-    # Thẻ thống kê KPI ma trận
-    c1, c2, c3, c4 = st.columns(4)
-    with c1:
-        m3_card(value=str(progress_stats["total_planned"]), label="Tổng lượt dự kiến", secondary="Toàn bộ ma trận thử nghiệm", badge="Planned", badge_type="primary", icon_name="task")
-    with c2:
-        m3_card(value=str(progress_stats["completed_count"]), label="Đã hoàn thành", secondary=f"{progress_stats['progress_percent']}% tiến độ", badge="Success", badge_type="success", icon_name="check_circle")
-    with c3:
-        m3_card(value=str(progress_stats["pending_count"]), label="Đang chờ thực thi", secondary="Các run chưa chạy", badge="Pending", badge_type="neutral", icon_name="history")
-    with c4:
-        m3_card(value=str(progress_stats["failed_count"]), label="Thất bại / Lỗi", secondary="Cần chạy lại (Retry)", badge="Failed" if progress_stats["failed_count"] > 0 else "Clean", badge_type="error" if progress_stats["failed_count"] > 0 else "success", icon_name="error")
-
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    # Thanh tiến trình hiển thị rõ lượt thứ mấy đúng đặc tả Giao diện.docx
-    completed_idx = progress_stats["completed_count"]
-    total_planned = progress_stats["total_planned"]
-    current_run_info = ""
-    if progress_stats["pending"]:
-        next_item = progress_stats["pending"][0]
-        current_run_info = f" - Đang chuẩn bị: {next_item['ide_name'].upper()} - {next_item['task_id']} ({next_item['prompt_condition']})"
-    elif completed_idx == total_planned and total_planned > 0:
-        current_run_info = " - Toàn bộ 144 lượt chạy đã hoàn thành xuất sắc!"
-
-    st.progress(
-        progress_stats["progress_percent"] / 100.0,
-        text=f"Đang chạy {completed_idx}/{total_planned}{current_run_info}"
-    )
-
-    # Các nút điều khiển chiến dịch theo đặc tả
-    action_cols = st.columns([1.2, 1.2, 1.0])
-    with action_cols[0]:
-        start_batch_btn = st.button("Khởi chạy Chiến dịch 144 Runs", icon=":material/rocket_launch:", type="primary", use_container_width=True)
-    with action_cols[1]:
-        pause_resume_btn = st.button("Tạm dừng / Chạy tiếp", icon=":material/pause_circle:", use_container_width=True)
-    with action_cols[2]:
-        retry_failed_btn = st.button("Chạy Lại Các Lượt Lỗi", icon=":material/replay:", use_container_width=True)
-
-    if start_batch_btn or pause_resume_btn:
-        pending_list = progress_stats["pending"]
-        if not pending_list:
-            m3_banner("Chiến dịch 144 runs đã hoàn tất 100%! Không còn lượt chạy nào trong hàng đợi.", banner_type="success", icon_name="check_circle")
-        else:
-            next_run = pending_list[0]
-            m3_banner(
-                f"Lệnh tự động cho lượt kế tiếp trong hàng đợi 144 runs: <b>{next_run['run_id']}</b>",
-                banner_type="info",
-                icon_name="info"
+    if gen_matrix_btn:
+        try:
+            gen_res = generate_experiment_matrix(
+                experiment_id=selected_exp_id,
+                repetitions=int(gen_reps),
+                seed=42,
+                overwrite=False,
+                db_manager=db,
             )
-            st.code(f"python main.py run-once -i {next_run['ide_name']} -t {next_run['task_id']} -c {next_run['prompt_condition']} -r {next_run['run_id']}", language="bash")
-            st.caption("Khuyến nghị: Chạy qua giao diện dòng lệnh CLI (main.py) đối với chiến dịch dài để hệ thống điều khiển chuột và phím xuyên suốt mà không phụ thuộc phiên trình duyệt.")
+            st.success(
+                f"Đã đồng bộ ma trận '{selected_exp_id}': tổng {gen_res['total_planned']} lượt "
+                f"(tạo mới {gen_res['created_count']}, giữ nguyên {gen_res['skipped_existing_count']})."
+            )
+            st.rerun()
+        except Exception as e:
+            st.error(f"Lỗi khi sinh ma trận: {e}")
 
-    if retry_failed_btn:
-        failed_list = progress_stats["failed"]
-        if not failed_list:
-            m3_banner("Tuyệt vời! Không có lượt chạy nào trong ma trận bị lỗi.", banner_type="success", icon_name="check_circle")
+    # Kiểm tra xem chiến dịch đã tồn tại trong SQLite chưa
+    exp_exists = any(e["experiment_id"] == selected_exp_id for e in existing_experiments)
+    if not exp_exists:
+        m3_banner(
+            f"Chiến dịch <b>{selected_exp_id}</b> chưa có trong CSDL SQLite. "
+            "Nhấn nút <b>Sinh Ma Trận 144 Lượt</b> ở trên hoặc chạy <code>python main.py generate-matrix --experiment-id exp_main_144</code>.",
+            banner_type="info",
+            icon_name="info",
+        )
+    else:
+        batch_exec_runner = BatchExperimentRunner(experiment_id=selected_exp_id, db_manager=db)
+        exp_summary = batch_exec_runner.get_status_summary()
+        counts = exp_summary["counts"]
+        total_planned = exp_summary["total"]
+        failed_total = counts["FAILED"] + counts["TIMEOUT"]
+
+        # 2. Thẻ thống kê KPI tổng thể
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            m3_card(value=str(total_planned), label="Tổng lượt ma trận", secondary=f"Trạng thái: {exp_summary['experiment_status']}", badge="Matrix", badge_type="primary", icon_name="task")
+        with c2:
+            m3_card(value=str(counts["SUCCESS"]), label="Hoàn thành (SUCCESS)", secondary=f"{exp_summary['completion_percent']}% tiến độ", badge="Success", badge_type="success", icon_name="check_circle")
+        with c3:
+            m3_card(value=str(counts["PENDING"] + counts["RUNNING"]), label="Đang chờ / Đang chạy", secondary=f"Pending: {counts['PENDING']} | Running: {counts['RUNNING']}", badge="Pending", badge_type="neutral", icon_name="history")
+        with c4:
+            m3_card(value=str(failed_total), label="Lỗi / Timeout", secondary=f"Timeout: {counts['TIMEOUT']} | Failed: {counts['FAILED']}", badge="Failed" if failed_total > 0 else "Clean", badge_type="error" if failed_total > 0 else "success", icon_name="error")
+
+        st.markdown("<br>", unsafe_allow_html=True)
+        st.progress(
+            exp_summary["completion_percent"] / 100.0,
+            text=f"Tổng tiến độ chiến dịch [{selected_exp_id}]: {counts['SUCCESS']}/{total_planned} lượt hoàn thành ({exp_summary['completion_percent']}%)"
+        )
+
+        # 3. Thanh tiến độ hoàn thành theo từng IDE (Cursor, Windsurf, VS Code)
+        st.markdown(f"""
+        <div style="display:flex; align-items:center; gap:8px; margin-top:14px; margin-bottom:8px;">
+            {get_svg("rocket", size=20, color="#0B57D0")}
+            <span style="font-weight:700; font-size:1.05rem; color:#1F1F1F;">Tiến Độ Hoàn Thành Theo Từng IDE</span>
+        </div>
+        """, unsafe_allow_html=True)
+
+        ide_keys = list(exp_summary["by_ide"].keys())
+        if ide_keys:
+            ide_cols = st.columns(len(ide_keys))
+            for col_i, ide_k in zip(ide_cols, ide_keys):
+                st_ide = exp_summary["by_ide"][ide_k]
+                ide_display = tools_config.tools[ide_k].name if ide_k in tools_config.tools else ide_k.upper()
+                with col_i:
+                    st.markdown(f"**{ide_display}** (`{st_ide['SUCCESS']}/{st_ide['total']}` — **{st_ide['completion_percent']}%**)")
+                    st.progress(st_ide["completion_percent"] / 100.0)
+                    st.caption(
+                        f"Pending: {st_ide['PENDING']} | Timeout: {st_ide['TIMEOUT']} | Failed: {st_ide['FAILED']}"
+                    )
+
+        st.divider()
+
+        # 4. Bộ lọc & Điều khiển chạy / tiếp tục lô (Run / Resume Batch)
+        st.markdown(f"""
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            {get_svg("play", size=20, color="#0B57D0")}
+            <span style="font-weight:700; font-size:1.05rem; color:#1F1F1F;">Điều Khiển Chạy / Tiếp Tục Lô (Run / Resume Batch)</span>
+        </div>
+        """, unsafe_allow_html=True)
+
+        ctrl_c1, ctrl_c2, ctrl_c3, ctrl_c4 = st.columns([1.0, 1.0, 0.9, 1.1])
+        with ctrl_c1:
+            run_ide_filter = st.selectbox(
+                "Lọc IDE khi chạy:",
+                options=["Tất cả"] + list(tools_config.tools.keys()),
+                key="batch_run_ide_filter",
+            )
+        with ctrl_c2:
+            run_task_filter = st.selectbox(
+                "Lọc Task khi chạy:",
+                options=["Tất cả"] + available_tasks,
+                key="batch_run_task_filter",
+            )
+        with ctrl_c3:
+            run_limit = st.number_input(
+                "Giới hạn số lượt (--limit, 0 = không giới hạn):",
+                min_value=0,
+                max_value=144,
+                value=2,
+                key="batch_run_limit",
+            )
+        with ctrl_c4:
+            st.markdown("<div style='height:28px;'></div>", unsafe_allow_html=True)
+            retry_failed_chk = st.checkbox("Chạy lại lượt FAILED/TIMEOUT (--retry-failed)", value=False, key="batch_retry_failed_chk")
+
+        eff_ide = None if run_ide_filter == "Tất cả" else run_ide_filter
+        eff_task = None if run_task_filter == "Tất cả" else run_task_filter
+        eff_limit = int(run_limit) if int(run_limit) > 0 else None
+
+        cli_parts = [f"python main.py run-batch --experiment-id {selected_exp_id}"]
+        if eff_ide:
+            cli_parts.append(f"--ide {eff_ide}")
+        if eff_task:
+            cli_parts.append(f"--task {eff_task}")
+        if eff_limit:
+            cli_parts.append(f"--limit {eff_limit}")
+        if retry_failed_chk:
+            cli_parts.append("--retry-failed")
+        st.code(" ".join(cli_parts), language="bash")
+
+        action_cols = st.columns([1.2, 1.2, 1.0])
+        with action_cols[0]:
+            run_resume_btn = st.button("Chạy / Tiếp Tục Lô (Run / Resume Batch)", icon=":material/rocket_launch:", type="primary", use_container_width=True)
+        with action_cols[1]:
+            refresh_batch_btn = st.button("Làm Mới Tiến Độ", icon=":material/refresh:", use_container_width=True)
+        with action_cols[2]:
+            retry_failed_btn = st.button("Chạy Lại Các Lượt Lỗi", icon=":material/replay:", use_container_width=True)
+
+        if refresh_batch_btn:
+            st.rerun()
+
+        if run_resume_btn or retry_failed_btn:
+            use_retry = True if retry_failed_btn else retry_failed_chk
+            batch_prog = st.progress(0, text="Đang chuẩn bị hàng đợi thực thi...")
+            batch_status_box = st.empty()
+            batch_status_box.info("Đang chạy GUI Automation hàng loạt trên desktop. Vui lòng không chạm chuột/bàn phím...")
+
+            def _on_batch_progress(done_idx: int, total_in_batch: int, outcome: dict):
+                ratio = done_idx / max(total_in_batch, 1)
+                batch_prog.progress(
+                    ratio,
+                    text=f"Đã xử lý {done_idx}/{total_in_batch}: {outcome['run_id']} -> {outcome['status']}"
+                )
+
+            try:
+                batch_res = batch_exec_runner.run_batch(
+                    ide_filter=eff_ide,
+                    task_filter=eff_task,
+                    limit=eff_limit,
+                    retry_failed=use_retry,
+                    progress_callback=_on_batch_progress,
+                )
+                batch_prog.progress(100, text="Hoàn tất phiên chạy lô!")
+                batch_status_box.success(
+                    f"Hoàn tất phiên chạy: {batch_res['processed']}/{batch_res['planned_in_batch']} lượt "
+                    f"(SUCCESS={batch_res['succeeded']}, TIMEOUT={batch_res['timeout']}, FAILED={batch_res['failed']})."
+                )
+                st.rerun()
+            except Exception as e:
+                batch_status_box.error(f"Lỗi khi chạy lô: {e}")
+
+        # 5. Bảng chi tiết ma trận 144 lượt kèm bộ lọc trạng thái
+        st.markdown(f"""
+        <div style="display:flex; align-items:center; gap:8px; margin-top:18px; margin-bottom:8px;">
+            {get_svg("table_chart", size=20, color="#0B57D0")}
+            <span style="font-weight:700; font-size:1.05rem; color:#1F1F1F;">Chi Tiết Ma Trận {total_planned} Lượt Chạy (Kèm Mã Ẩn Danh)</span>
+        </div>
+        """, unsafe_allow_html=True)
+
+        tbl_f1, tbl_f2, tbl_f3 = st.columns(3)
+        with tbl_f1:
+            filter_status_ui = st.multiselect(
+                "Lọc trạng thái:",
+                options=["PENDING", "RUNNING", "SUCCESS", "TIMEOUT", "FAILED"],
+                default=["PENDING", "RUNNING", "SUCCESS", "TIMEOUT", "FAILED"],
+                key="batch_tbl_status_filter",
+            )
+        with tbl_f2:
+            filter_ide_ui = st.multiselect(
+                "Lọc IDE hiển thị:",
+                options=list(tools_config.tools.keys()),
+                default=list(tools_config.tools.keys()),
+                key="batch_tbl_ide_filter",
+            )
+        with tbl_f3:
+            filter_task_ui = st.multiselect(
+                "Lọc Task hiển thị:",
+                options=available_tasks,
+                default=available_tasks,
+                key="batch_tbl_task_filter",
+            )
+
+        filtered_rows = [
+            row for row in exp_summary["runs"]
+            if row["status"] in filter_status_ui
+            and row["ide_name"] in filter_ide_ui
+            and row["task_id"] in filter_task_ui
+        ]
+        df_matrix = pd.DataFrame(filtered_rows)
+        if not df_matrix.empty:
+            col_rename = {
+                "run_id": "Mã Lần Chạy",
+                "blind_code": "Mã Ẩn Danh",
+                "ide_name": "IDE",
+                "task_id": "Bài Tập",
+                "prompt_condition": "Điều Kiện",
+                "repetition_num": "Lần Lặp",
+                "status": "Trạng Thái",
+                "duration_seconds": "Thời Gian (s)",
+                "total_score": "Điểm (/100)",
+                "error_message": "Ghi Chú / Lỗi",
+            }
+            display_cols = [c for c in col_rename.keys() if c in df_matrix.columns]
+            st.dataframe(df_matrix[display_cols].rename(columns=col_rename), use_container_width=True, hide_index=True)
         else:
-            m3_banner(f"Phát hiện {len(failed_list)} lượt chạy bị lỗi. Bấm vào mã lỗi trong danh sách dưới để thử lại.", banner_type="warning", icon_name="warning")
+            st.info("Không có lượt chạy nào khớp với bộ lọc hiện tại.")
 
-    # Khung xem Nhật ký hoạt động trực tiếp (Live Log) theo đặc tả Giao diện.docx
+    # Khung xem Nhật ký hoạt động trực tiếp (Live Log)
     st.markdown(f"""
     <div style="display:flex; align-items:center; justify-content:space-between; margin-top:20px; margin-bottom:8px;">
         <div style="display:flex; align-items:center; gap:8px;">
@@ -290,7 +466,6 @@ with tab_batch:
 
     log_file = ROOT_DIR / "logs" / "webgenbench.log"
     if not log_file.exists():
-        # Fallback thử tìm tệp log bất kỳ trong logs/
         log_candidates = list((ROOT_DIR / "logs").glob("*.log"))
         log_file = log_candidates[0] if log_candidates else None
 
@@ -303,25 +478,3 @@ with tab_batch:
             st.caption(f"Không thể đọc file log: {e}")
     else:
         st.info("Chưa có tệp nhật ký ghi nhận trong logs/. Khi có lượt chạy diễn ra, log sẽ hiển thị tại đây.")
-
-    # Bảng chi tiết hàng đợi
-    st.markdown(f"""
-    <div style="display:flex; align-items:center; gap:8px; margin-top:16px; margin-bottom:8px;">
-        {get_svg("table_chart", size=20, color="#0B57D0")}
-        <span style="font-weight:700; font-size:1.05rem; color:#1F1F1F;">Chi Tiết Hàng Đợi 144 Lượt Chạy</span>
-    </div>
-    """, unsafe_allow_html=True)
-
-    all_matrix_items = progress_stats["completed"] + progress_stats["failed"] + progress_stats["pending"]
-    df_matrix = pd.DataFrame(all_matrix_items)
-    if not df_matrix.empty:
-        col_rename = {
-            "run_id": "Mã Lần Chạy",
-            "ide_name": "IDE",
-            "task_id": "Bài Tập",
-            "prompt_condition": "Điều Kiện",
-            "repetition": "Lần Lặp",
-            "status": "Trạng Thái",
-            "duration": "Thời Gian (s)"
-        }
-        st.dataframe(df_matrix.rename(columns=col_rename), use_container_width=True, hide_index=True)

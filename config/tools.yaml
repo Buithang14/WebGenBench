@@ -11,14 +11,16 @@ tools:
   windsurf:
     name: "Windsurf"
     agent_name: "Cascade"
-    fixed_model: "claude-3-5-sonnet"
+    fixed_model: "SWE-1.6 Slow"
+    ide_version: "3.12.17"
     shortcut: "ctrl+l"
-    description: "IDE Windsurf tích hợp Cascade Agent"
+    description: "IDE Windsurf (Devin Desktop 3.12.17) tích hợp Cascade Agent"
 
   vscode:
     name: "Visual Studio Code"
     agent_name: "GitHub Copilot Agent"
     fixed_model: "gpt-4o"
+    ide_version: "1.129.1"
     shortcut: "ctrl+shift+i"
-    description: "VS Code với GitHub Copilot Chat Agent"
+    description: "VS Code 1.129.1 với GitHub Copilot Chat Agent"
 

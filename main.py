@@ -5,9 +5,9 @@ from typing import Optional
 import click
 
 from config.logger import logger
-from config.loader import load_all_configs
+from config.loader import load_all_configs, load_settings
 from experiment.task_loader import load_task, list_available_tasks
-from automation.cursor.cursor_adapter import CursorAdapter
+from experiment.single_runner import create_ide_adapter
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -184,10 +184,10 @@ def test_ide(ide: str, action: str, condition: str):
     ide = ide.lower()
     logger.info(f">>> Bắt đầu kiểm tra IDE '{ide}' với hành động '{action}' (điều kiện: {condition})...")
 
-    if ide == "cursor":
-        adapter = CursorAdapter()
-    else:
-        logger.error(f"IDE '{ide}' chưa được triển khai trong Milestone này.")
+    try:
+        adapter = create_ide_adapter(ide)
+    except NotImplementedError as e:
+        logger.error(str(e))
         sys.exit(1)
 
     if action == "check-path":
@@ -208,7 +208,7 @@ def test_ide(ide: str, action: str, condition: str):
             exe_path = adapter.resolve_executable_path()
             logger.info(f"1. Xác nhận đường dẫn thực thi: {exe_path}")
         except Exception as e:
-            logger.error(f"Không tìm thấy Cursor.exe: {e}")
+            logger.error(f"Không tìm thấy file thực thi cho {ide.upper()}: {e}")
             sys.exit(1)
 
         # 2. Chuẩn bị thư mục workspace/current_run sạch
@@ -216,15 +216,15 @@ def test_ide(ide: str, action: str, condition: str):
         logger.info(f"2. Đã dọn dẹp thư mục làm việc: {workspace_run}")
 
         # 3. Mở IDE
-        logger.info("3. Đang mở IDE...")
+        logger.info(f"3. Đang mở {ide.upper()}...")
         if not adapter.launch_ide(workspace_run):
-            logger.error("Mở IDE thất bại!")
+            logger.error(f"Mở {ide.upper()} thất bại!")
             sys.exit(1)
 
         # 4. Kết nối cửa sổ và focus
-        logger.info("4. Đang kết nối cửa sổ và focus...")
+        logger.info(f"4. Đang kết nối cửa sổ {ide.upper()} và focus...")
         if not adapter.connect_window(timeout=25):
-            logger.error("Không thể kết nối tới cửa sổ IDE!")
+            logger.error(f"Không thể kết nối tới cửa sổ {ide.upper()}!")
             adapter.close_ide()
             sys.exit(1)
 
@@ -232,7 +232,7 @@ def test_ide(ide: str, action: str, condition: str):
 
         if action == "smoke-test":
             # 5. Xuất cây UI Automation
-            tree_file = log_dir / "cursor_ui_tree.txt"
+            tree_file = log_dir / f"{ide}_ui_tree.txt"
             logger.info(f"5. Đang xuất cây giao diện ra {tree_file.name}...")
             adapter.dump_ui_tree(tree_file, max_depth=4)
 
@@ -240,7 +240,7 @@ def test_ide(ide: str, action: str, condition: str):
             logger.info("6. Chờ 2 giây trước khi đóng cửa sổ an toàn...")
             time.sleep(2.0)
             adapter.close_ide()
-            logger.success("Hoàn tất quy trình Smoke Test thành công!")
+            logger.success(f"Hoàn tất quy trình Smoke Test cho {ide.upper()} thành công!")
 
         elif action == "test-prompt":
             # 5. Nạp prompt và gửi lệnh
@@ -250,7 +250,7 @@ def test_ide(ide: str, action: str, condition: str):
                 image_path = BASE_DIR / "designs" / "T01_reference.png"
                 logger.info(f"Đính kèm ảnh thiết kế theo điều kiện text_image: {image_path}")
 
-            logger.info("5. Đang nạp prompt vào Cursor Agent...")
+            logger.info(f"5. Đang nạp prompt vào {ide.upper()} Agent...")
             submit_ok = adapter.submit_prompt(prompt_text=test_prompt, image_path=image_path)
             if not submit_ok:
                 logger.error("Submit prompt thất bại!")
@@ -261,25 +261,25 @@ def test_ide(ide: str, action: str, condition: str):
             logger.info("6. Chờ 5 giây trước khi đóng cửa sổ...")
             time.sleep(5.0)
             adapter.close_ide()
-            logger.success("Hoàn tất kiểm thử nạp prompt cho Cursor Agent!")
+            logger.success(f"Hoàn tất kiểm thử nạp prompt cho {ide.upper()} Agent!")
 
         else:
             logger.info("IDE đã được mở và giữ nguyên theo yêu cầu.")
 
     elif action == "inspect":
         if not adapter.connect_window(timeout=10):
-            logger.error("Không tìm thấy cửa sổ Cursor đang chạy để inspect.")
+            logger.error(f"Không tìm thấy cửa sổ {ide.upper()} đang chạy để inspect.")
             sys.exit(1)
-        tree_file = log_dir / "cursor_ui_tree.txt"
+        tree_file = log_dir / f"{ide}_ui_tree.txt"
         adapter.dump_ui_tree(tree_file, max_depth=4)
         logger.success(f"Đã xuất cây UI ra: {tree_file}")
 
     elif action == "close":
         if adapter.connect_window(timeout=5):
             adapter.close_ide()
-            logger.success("Đã đóng cửa sổ Cursor.")
+            logger.success(f"Đã đóng cửa sổ {ide.upper()}.")
         else:
-            logger.warning("Không tìm thấy cửa sổ Cursor nào để đóng.")
+            logger.warning(f"Không tìm thấy cửa sổ {ide.upper()} nào để đóng.")
 
 
 @cli.command(name="run-once")
@@ -287,26 +287,65 @@ def test_ide(ide: str, action: str, condition: str):
 @click.option("--task", "-t", default="T01", help="Mã bài tập benchmark (ví dụ: T01)")
 @click.option("--condition", "-c", type=click.Choice(["text_only", "text_image"], case_sensitive=False), default="text_only", help="Điều kiện thực nghiệm (text_only hoặc text_image)")
 @click.option("--run-id", "-r", default=None, help="Mã định danh lần chạy (tùy chọn, mặc định tự sinh)")
-@click.option("--timeout", default=180, type=int, help="Thời gian tối đa chờ sinh code (giây)")
-@click.option("--quiet", default=10, type=int, help="Thời gian tĩnh lặng file trước khi xác nhận xong (giây)")
-def run_once(ide: str, task: str, condition: str, run_id: Optional[str], timeout: int, quiet: int):
-    """Chạy trọn vẹn 1 lượt benchmark tự động (Vertical Slice) cho bài tập."""
+@click.option("--timeout", default=None, type=int, help="Thời gian tối đa chờ sinh code (giây, mặc định đọc từ config/settings.yaml)")
+@click.option("--quiet", default=None, type=int, help="Thời gian tĩnh lặng file trước khi xác nhận xong (giây, mặc định đọc từ config/settings.yaml)")
+@click.option("--skip-eval", is_flag=True, default=False, help="Bỏ qua bước tự động render Playwright và chấm điểm 6 tiêu chí")
+def run_once(ide: str, task: str, condition: str, run_id: Optional[str], timeout: Optional[int], quiet: Optional[int], skip_eval: bool):
+    """Chạy trọn vẹn 1 lượt benchmark tự động (IDE -> Render Playwright -> Chấm 6 tiêu chí -> Lưu SQLite)."""
     from experiment.single_runner import execute_single_run
+    from rendering.browser_renderer import BrowserRenderer
+    from metrics.evaluator import evaluate_run
 
-    logger.info(f"Khởi động Single Runner: IDE={ide}, Task={task}, Condition={condition}, RunID={run_id}")
+    settings = load_settings()
+    effective_timeout = timeout if timeout is not None else settings.timing.timeout_seconds
+    effective_quiet = quiet if quiet is not None else settings.timing.quiet_period_seconds
+
+    logger.info(
+        f"Khởi động Single Runner: IDE={ide}, Task={task}, Condition={condition}, "
+        f"RunID={run_id}, Timeout={effective_timeout}s, Quiet={effective_quiet}s"
+    )
     res = execute_single_run(
         ide_name=ide,
         task_id=task,
         condition=condition,
         run_id=run_id,
-        timeout_seconds=timeout,
-        quiet_period_seconds=quiet,
+        timeout_seconds=effective_timeout,
+        quiet_period_seconds=effective_quiet,
     )
-    if res.get("status") == "SUCCESS":
-        logger.success(f"Lượt chạy {res.get('run_id')} thành công trong {res.get('duration_seconds')}s!")
-    else:
-        logger.error(f"Lượt chạy {res.get('run_id')} kết thúc với trạng thái: {res.get('status')} ({res.get('error_message')})")
+    actual_run_id = res.get("run_id")
+    if res.get("status") != "SUCCESS":
+        logger.error(f"Lượt chạy {actual_run_id} kết thúc với trạng thái: {res.get('status')} ({res.get('error_message')})")
         sys.exit(1)
+
+    logger.success(f"Lượt chạy {actual_run_id} sinh code thành công trong {res.get('duration_seconds')}s!")
+
+    if not skip_eval and actual_run_id:
+        logger.info(f">>> Tự động kết xuất Playwright cho [{actual_run_id}]...")
+        renderer = BrowserRenderer()
+        renderer.render_run(actual_run_id)
+
+        logger.info(f">>> Tự động chấm điểm 6 tiêu chí và đồng bộ SQLite cho [{actual_run_id}]...")
+        report = evaluate_run(run_id=actual_run_id, task_id=task)
+
+        click.echo("\n" + "=" * 80)
+        click.echo(f"   KẾT QUẢ CHẤM ĐIỂM TỰ ĐỘNG: [{actual_run_id}] ({ide.upper()} | {task} | {condition})")
+        click.echo("=" * 80)
+        click.echo(f"{'Tiêu chí đánh giá':<26} | {'Điểm':<8} | {'Trọng số':<8} | {'Đóng góp':<10}")
+        click.echo("-" * 80)
+        metric_titles = {
+            "html_validity": "1. HTML Validity",
+            "accessibility": "2. Accessibility (a11y)",
+            "responsive": "3. Responsive Design",
+            "design_similarity": "4. Design Similarity",
+            "code_quality": "5. Code Quality",
+            "runtime_cleanliness": "6. Runtime Cleanliness",
+        }
+        for k, info in report["metrics"].items():
+            name_vi = metric_titles.get(k, k)
+            click.echo(f"{name_vi:<26} | {info['score']:>6.1f}   | {info['weight']:>6.2f}   | {info['weighted_contribution']:>6.2f}đ")
+        click.echo("=" * 80)
+        click.echo(f"  TỔNG ĐIỂM CHUẨN HÓA (TOTAL WEIGHTED SCORE):  {report['total_score']:.2f} / 100.00")
+        click.echo("=" * 80 + "\n")
 
 
 @cli.command(name="render")
@@ -520,6 +559,177 @@ def inspect_run_cli(run_id: str):
     click.echo(f"  Cập nhật lúc: {score.get('updated_at')}")
     click.echo("=" * 80 + "\n")
     logger.success(f"Truy vết thành công dữ liệu lượt chạy [{run_id}] từ CSDL SQLite!")
+
+
+@cli.command(name="generate-matrix")
+@click.option("--experiment-id", "-e", default="exp_main_144", help="Mã chiến dịch thí nghiệm (mặc định: exp_main_144)")
+@click.option("--repetitions", "-n", default=3, type=int, help="Số lần lặp mỗi tổ hợp (mặc định: 3)")
+@click.option("--seed", default=42, type=int, help="Seed ngẫu nhiên cố định để gán mã ẩn danh Sample #001..#144")
+@click.option("--overwrite", is_flag=True, default=False, help="Ghi đè các lượt thuộc chiến dịch này nếu đã tồn tại")
+def generate_matrix_cli(experiment_id: str, repetitions: int, seed: int, overwrite: bool):
+    """Sinh ma trận thực nghiệm 144 lượt (3 IDE × 8 Task × 2 Điều kiện × 3 Lặp) kèm mã ẩn danh vào SQLite."""
+    from experiment.matrix_generator import generate_experiment_matrix
+
+    logger.info(f">>> Đang sinh ma trận thực nghiệm '{experiment_id}' (repetitions={repetitions}, seed={seed})...")
+    try:
+        res = generate_experiment_matrix(
+            experiment_id=experiment_id,
+            repetitions=repetitions,
+            seed=seed,
+            overwrite=overwrite,
+        )
+    except Exception as e:
+        logger.error(f"Sinh ma trận thất bại: {e}")
+        sys.exit(1)
+
+    click.echo("\n" + "=" * 82)
+    click.echo(f"      BẢNG TỔNG HỢP MA TRẬN THỰC NGHIỆM: [{res['experiment_id']}] (DB ID: {res['experiment_db_id']})")
+    click.echo("=" * 82)
+    click.echo(f" - Tổng số lượt trong ma trận : {res['total_planned']} lượt")
+    click.echo(f" - Tạo mới vào SQLite         : {res['created_count']} lượt")
+    click.echo(f" - Giữ nguyên (đã tồn tại)    : {res['skipped_existing_count']} lượt")
+    click.echo(f" - Seed mã ẩn danh (Blind)    : {res['seed']} (ví dụ: {', '.join(res['sample_blind_codes'])})")
+
+    click.echo("\n [PHÂN BỔ THEO IDE]:")
+    click.echo(f"   {'IDE':<14} | {'Số lượt':<10}")
+    click.echo("   " + "-" * 28)
+    for ide_k, cnt in res["breakdown_by_ide"].items():
+        click.echo(f"   {ide_k.upper():<14} | {cnt:<10}")
+
+    click.echo("\n [PHÂN BỔ THEO ĐIỀU KIỆN PROMPT]:")
+    for cond_k, cnt in res["breakdown_by_condition"].items():
+        click.echo(f"   - {cond_k:<14}: {cnt} lượt")
+
+    click.echo("\n [PHÂN BỔ THEO BÀI TẬP (TASKS)]:")
+    task_summary = ", ".join(f"{t}: {c}" for t, c in res["breakdown_by_task"].items())
+    click.echo(f"   {task_summary}")
+    click.echo("=" * 82 + "\n")
+    logger.success(f"Hoàn tất sinh ma trận '{experiment_id}' vào SQLite!")
+
+
+@cli.command(name="batch-status")
+@click.option("--experiment-id", "-e", default="exp_main_144", help="Mã chiến dịch cần xem tiến độ (mặc định: exp_main_144)")
+@click.option("--ide", "-i", default=None, help="Lọc theo IDE cụ thể (cursor, windsurf, vscode)")
+@click.option("--task", "-t", default=None, help="Lọc theo Task cụ thể (ví dụ: T01)")
+def batch_status_cli(experiment_id: str, ide: Optional[str], task: Optional[str]):
+    """In báo cáo tiến độ chi tiết của chiến dịch 144 lượt theo từng trạng thái và từng IDE."""
+    from experiment.batch_runner import BatchExperimentRunner
+
+    runner = BatchExperimentRunner(experiment_id=experiment_id)
+    try:
+        summary = runner.get_status_summary(ide_filter=ide, task_filter=task)
+    except KeyError as e:
+        logger.error(str(e))
+        sys.exit(1)
+
+    c = summary["counts"]
+    click.echo("\n" + "=" * 86)
+    click.echo(f"       TIẾN ĐỘ CHIẾN DỊCH THỰC NGHIỆM: [{summary['experiment_id']}] ({summary['experiment_status']})")
+    click.echo("=" * 86)
+    click.echo(
+        f" Tổng số lượt : {summary['total']} | "
+        f"SUCCESS: {c['SUCCESS']} | PENDING: {c['PENDING']} | RUNNING: {c['RUNNING']} | "
+        f"TIMEOUT: {c['TIMEOUT']} | FAILED: {c['FAILED']} | "
+        f"Hoàn thành: {summary['completion_percent']:.1f}%"
+    )
+    click.echo("-" * 86)
+    click.echo(
+        f"{'IDE':<12} | {'Tổng':<6} | {'SUCCESS':<8} | {'PENDING':<8} | {'RUNNING':<8} | {'TIMEOUT':<8} | {'FAILED':<7} | {'Tiến độ'}"
+    )
+    click.echo("-" * 86)
+    for ide_name, st_info in summary["by_ide"].items():
+        click.echo(
+            f"{ide_name.upper():<12} | {st_info['total']:<6} | {st_info['SUCCESS']:<8} | "
+            f"{st_info['PENDING']:<8} | {st_info['RUNNING']:<8} | {st_info['TIMEOUT']:<8} | "
+            f"{st_info['FAILED']:<7} | {st_info['completion_percent']:>5.1f}%"
+        )
+    click.echo("=" * 86 + "\n")
+
+
+@cli.command(name="run-batch")
+@click.option("--experiment-id", "-e", default="exp_main_144", help="Mã chiến dịch cần chạy (mặc định: exp_main_144)")
+@click.option("--ide", "-i", type=click.Choice(["cursor", "windsurf", "vscode"], case_sensitive=False), default=None, help="Chỉ chạy 1 IDE cụ thể")
+@click.option("--task", "-t", default=None, help="Chỉ chạy 1 Task cụ thể (ví dụ: T01)")
+@click.option("--limit", "-l", default=None, type=int, help="Giới hạn số lượt chạy tối đa trong phiên (ví dụ: 2 cho Dry-run)")
+@click.option("--retry-failed", is_flag=True, default=False, help="Chạy lại cả các lượt FAILED/TIMEOUT trước đó")
+@click.option("--resume/--no-resume", default=True, help="Bỏ qua các lượt đã SUCCESS và chạy tiếp từ lượt PENDING")
+def run_batch_cli(
+    experiment_id: str,
+    ide: Optional[str],
+    task: Optional[str],
+    limit: Optional[int],
+    retry_failed: bool,
+    resume: bool,
+):
+    """Thực thi lô thực nghiệm hàng loạt (gom theo IDE, tự chấm điểm, nghỉ cooldown, chống gián đoạn)."""
+    from experiment.batch_runner import BatchExperimentRunner
+
+    runner = BatchExperimentRunner(experiment_id=experiment_id)
+    try:
+        res = runner.run_batch(
+            ide_filter=ide,
+            task_filter=task,
+            limit=limit,
+            retry_failed=retry_failed,
+        )
+    except KeyError as e:
+        logger.error(str(e))
+        sys.exit(1)
+
+    click.echo("\n" + "=" * 86)
+    click.echo(f"          KẾT QUẢ PHIÊN CHẠY HÀNG LOẠT (BATCH): [{experiment_id}]")
+    click.echo("=" * 86)
+    click.echo(
+        f" - Đã xử lý : {res['processed']}/{res['planned_in_batch']} lượt | "
+        f"SUCCESS: {res['succeeded']} | TIMEOUT: {res['timeout']} | FAILED: {res['failed']}"
+        + (" | [ĐÃ DỪNG AN TOÀN BẰNG CTRL+C]" if res.get("interrupted") else "")
+    )
+    if res["results"]:
+        click.echo("-" * 86)
+        click.echo(f"{'Run ID':<42} | {'Blind':<11} | {'Trạng thái':<9} | {'TG (s)':<7} | {'Điểm'}")
+        click.echo("-" * 86)
+        for row in res["results"]:
+            sc_str = f"{row['total_score']:.2f}" if row["total_score"] is not None else "-"
+            click.echo(
+                f"{row['run_id'][:42]:<42} | {str(row.get('blind_code') or '-'):<11} | "
+                f"{row['status']:<9} | {row['duration_seconds']:>6.2f}s | {sc_str}"
+            )
+    click.echo("=" * 86 + "\n")
+
+
+@cli.command(name="export-report")
+@click.option("--output-dir", "-o", default="outputs/reports", help="Thư mục lưu các tệp báo cáo CSV (mặc định: outputs/reports)")
+@click.option("--experiment-id", "-e", default=None, help="Lọc theo tên chiến dịch (ví dụ: exp_main_144). Bỏ trống để lấy toàn bộ lượt SUCCESS trong CSDL.")
+def export_report_cli(output_dir: str, experiment_id: Optional[str]):
+    """Xuất 4 bảng thống kê báo cáo khoa học (Mean ± SD, Delta, 8 Task, Human Ratings & Độ đồng thuận) cùng master_dataset.csv (UTF-8-SIG)."""
+    from scoring.report_stats import export_research_reports
+
+    out_path = Path(output_dir)
+    if not out_path.is_absolute():
+        out_path = BASE_DIR / out_path
+
+    logger.info(f">>> Đang tổng hợp và xuất báo cáo nghiên cứu (experiment={experiment_id or 'ALL'}) tới: {out_path} ...")
+    try:
+        res = export_research_reports(output_dir=out_path, experiment_id=experiment_id)
+    except Exception as e:
+        logger.error(f"Xuất báo cáo nghiên cứu thất bại: {e}")
+        sys.exit(1)
+
+    click.echo("\n" + "=" * 86)
+    click.echo(f"          XUẤT BÁO CÁO THỐNG KÊ NGHIÊN CỨU WEBGENBENCH (UTF-8-SIG / EXCEL)")
+    click.echo("=" * 86)
+    click.echo(f" - Phạm vi chiến dịch     : {res['experiment_id']}")
+    click.echo(f" - Số lượt SUCCESS nạp vào: {res['success_run_count']} lượt")
+    click.echo(f" - Thư mục xuất báo cáo   : {res['output_dir']}")
+    click.echo(f" - Độ đồng thuận (IRR)    : [{res['agreement_status']}] {res['agreement_message']}")
+    click.echo("-" * 86)
+    click.echo(f"{'Bảng dữ liệu':<32} | {'Số dòng':<8} | {'Đường dẫn tệp CSV'}")
+    click.echo("-" * 86)
+    for key, file_path in res["exported_files"].items():
+        rows_cnt = res["row_counts"].get(key, 0)
+        click.echo(f"{key:<32} | {rows_cnt:<8} | {file_path}")
+    click.echo("=" * 86 + "\n")
+    logger.success(f"Đã xuất thành công {len(res['exported_files'])} tệp CSV báo cáo khoa học!")
 
 
 @cli.command(name="dashboard")

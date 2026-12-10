@@ -2,8 +2,8 @@
 
 executables:
   cursor: "E:\\kì 2 năm 4\\NCKH\\Cursor\\cursor\\Cursor.exe"
-  windsurf: "C:\\Users\\Admin\\AppData\\Local\\Programs\\windsurf\\Windsurf.exe"
-  vscode: "C:\\Users\\Admin\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+  windsurf: "E:\\kì 2 năm 4\\NCKH\\Devin\\Devin\\Devin.exe"
+  vscode: "D:\\VScode\\Microsoft VS Code\\Code.exe"
 
 timing:
   timeout_seconds: 180

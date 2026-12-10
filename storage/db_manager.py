@@ -312,9 +312,13 @@ class DBManager:
                 run_obj.ide_name = run_meta.get("ide", run_obj.ide_name)
                 run_obj.agent_name = run_meta.get("agent", run_obj.agent_name)
                 run_obj.model_name = run_meta.get("model", run_obj.model_name)
+                if run_meta.get("ide_version"):
+                    run_obj.ide_version = run_meta.get("ide_version")
                 run_obj.task_id = run_meta.get("task_id", run_obj.task_id)
                 run_obj.prompt_condition = run_meta.get("condition", run_obj.prompt_condition)
                 run_obj.prompt_used = run_meta.get("prompt", run_obj.prompt_used)
+                if run_meta.get("start_time"):
+                    run_obj.start_time = run_meta.get("start_time")
                 run_obj.duration_seconds = float(run_meta.get("duration_seconds", run_obj.duration_seconds))
                 run_obj.status = run_meta.get("status", run_obj.status)
                 run_obj.error_message = run_meta.get("error_message", run_obj.error_message)

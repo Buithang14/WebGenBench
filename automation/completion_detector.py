@@ -147,7 +147,7 @@ class CompletionDetector:
                             "last_modified_time": handler.last_modified_time,
                         }
                     else:
-                        logger.info("Cursor Agent vẫn đang hiển thị trạng thái bận, tiếp tục chờ...")
+                        logger.info(f"{adapter.ide_name.upper()} Agent vẫn đang hiển thị trạng thái bận, tiếp tục chờ...")
 
             # Quá thời gian timeout
             total_duration = round(time.time() - start_time, 2)

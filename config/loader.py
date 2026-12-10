@@ -1,6 +1,6 @@
 import math
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 import yaml
 from pydantic import BaseModel, Field, field_validator
 
@@ -63,6 +63,7 @@ class ToolItemConfig(BaseModel):
     fixed_model: str
     shortcut: str
     description: str
+    ide_version: Optional[str] = None
 
 class ToolsConfig(BaseModel):
     tools: Dict[str, ToolItemConfig]
