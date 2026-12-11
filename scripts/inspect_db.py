@@ -1,12 +1,33 @@
-import sqlite3
+"""Kiểm tra nhanh số bảng và số dòng dữ liệu trong SQLite storage/webgenbench.db."""
 
-conn = sqlite3.connect('storage/webgenbench.db')
-cur = conn.cursor()
-cur.execute("SELECT name FROM sqlite_master WHERE type='table';")
-tables = [row[0] for row in cur.fetchall()]
-print("Danh sách bảng trong SQLite database:")
-for t in tables:
-    cur.execute(f"SELECT COUNT(*) FROM [{t}];")
-    cnt = cur.fetchone()[0]
-    print(f" - Bảng '{t}': {cnt} dòng dữ liệu")
-conn.close()
+import sqlite3
+import sys
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+BACKEND_SRC = ROOT_DIR / "backend" / "src"
+if str(BACKEND_SRC) not in sys.path:
+    sys.path.insert(0, str(BACKEND_SRC))
+
+from common.config.paths import DEFAULT_DB_PATH  # noqa: E402
+from common.logging import logger  # noqa: E402
+
+
+def main() -> None:
+    db_path = DEFAULT_DB_PATH
+    conn = sqlite3.connect(db_path)
+    try:
+        cur = conn.cursor()
+        cur.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;")
+        tables = [row[0] for row in cur.fetchall()]
+        logger.info(f"Danh sách bảng trong SQLite ({db_path}):")
+        for table in tables:
+            cur.execute(f"SELECT COUNT(*) FROM [{table}];")
+            cnt = cur.fetchone()[0]
+            logger.info(f" - Bảng '{table}': {cnt} dòng dữ liệu")
+    finally:
+        conn.close()
+
+
+if __name__ == "__main__":
+    main()

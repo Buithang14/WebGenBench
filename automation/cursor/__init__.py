@@ -1,2 +1,0 @@
-# Cursor adapter package
-

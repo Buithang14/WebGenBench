@@ -1,0 +1,48 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "sans-serif"],
+        mono: ['"Roboto Flex Variable"', '"Roboto Flex"', "Consolas", "monospace"],
+      },
+      colors: {
+        m3: {
+          primary: "var(--md-sys-color-primary)",
+          onPrimary: "var(--md-sys-color-on-primary)",
+          primaryContainer: "var(--md-sys-color-primary-container)",
+          onPrimaryContainer: "var(--md-sys-color-on-primary-container)",
+          secondary: "var(--md-sys-color-secondary)",
+          secondaryContainer: "var(--md-sys-color-secondary-container)",
+          onSecondaryContainer: "var(--md-sys-color-on-secondary-container)",
+          tertiary: "var(--md-sys-color-tertiary)",
+          tertiaryContainer: "var(--md-sys-color-tertiary-container)",
+          onTertiaryContainer: "var(--md-sys-color-on-tertiary-container)",
+          error: "var(--md-sys-color-error)",
+          errorContainer: "var(--md-sys-color-error-container)",
+          onErrorContainer: "var(--md-sys-color-on-error-container)",
+          success: "var(--md-sys-color-success)",
+          successContainer: "var(--md-sys-color-success-container)",
+          onSuccessContainer: "var(--md-sys-color-on-success-container)",
+          warning: "var(--md-sys-color-warning)",
+          warningContainer: "var(--md-sys-color-warning-container)",
+          onWarningContainer: "var(--md-sys-color-on-warning-container)",
+          surface: "var(--md-sys-color-surface)",
+          onSurface: "var(--md-sys-color-on-surface)",
+          onSurfaceVariant: "var(--md-sys-color-on-surface-variant)",
+          surfaceContainerLowest: "var(--md-sys-color-surface-container-lowest)",
+          surfaceContainer: "var(--md-sys-color-surface-container)",
+          surfaceContainerHigh: "var(--md-sys-color-surface-container-high)",
+          surfaceContainerHighest: "var(--md-sys-color-surface-container-highest)",
+          outline: "var(--md-sys-color-outline)",
+          outlineVariant: "var(--md-sys-color-outline-variant)",
+          consoleSurface: "var(--md-sys-color-console-surface)",
+          consoleText: "var(--md-sys-color-console-text)",
+          consoleMuted: "var(--md-sys-color-console-muted)",
+        },
+      },
+    },
+  },
+  plugins: [],
+};

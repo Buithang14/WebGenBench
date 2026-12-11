@@ -1,0 +1,28 @@
+# Cấu hình môi trường và tham số thực thi chung cho WebGenBench trên Windows
+
+executables:
+  cursor: "E:\\kì 2 năm 4\\NCKH\\Cursor\\cursor\\Cursor.exe"
+  windsurf: "E:\\kì 2 năm 4\\NCKH\\Devin\\Devin\\Devin.exe"
+  vscode: "D:\\VScode\\Microsoft VS Code\\Code.exe"
+
+timing:
+  timeout_seconds: 180
+  quiet_period_seconds: 10
+  cooldown_seconds: 10
+
+viewports:
+  - 375
+  - 768
+  - 1440
+
+server:
+  host: "127.0.0.1"
+  api_port: 8000
+  dashboard_port: 8501
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"
+    - "http://localhost:8501"
+    - "http://127.0.0.1:8501"
+
+
