@@ -10,8 +10,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -38,7 +38,14 @@ logs/*
 
 # SQLite databases
 *.db
+*.db-wal
+*.db-shm
 *.sqlite3
+
+# Frontend React + Vite
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
 
 # Testing & Coverage
 .pytest_cache/

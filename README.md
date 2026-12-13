@@ -1,271 +1,276 @@
-# 🌐 WebGenBench (Web Generation Benchmark)
+# WebGenBench — Hệ Thống Tự Động Hóa & Đánh Giá Giao Diện Web Của Các AI Coding IDE
 
-> **Hệ thống tự động hóa đánh giá năng lực sinh mã giao diện Web của các công cụ IDE tích hợp AI Coding Agent (Cursor, Windsurf, VS Code Copilot).**  
-> Dự án phục vụ Nghiên cứu Khoa học (NCKH), kết hợp giữa Tự động hóa Desktop GUI, Thị giác máy tính (Computer Vision), Kết xuất trình duyệt không đầu (Headless Browser), Cơ sở dữ liệu quan hệ SQLite và Giao diện Web Dashboard chuẩn **Google Material Design 3 (Material You)**.
+**WebGenBench** (v2.0.0) là nền tảng nghiên cứu khoa học kiến trúc **Monorepo + Modular Feature-based** chạy native trên Windows (**Python 3.12 + FastAPI** và **React 18 + TypeScript + Vite**). Hệ thống điều khiển trực tiếp giao diện desktop của 3 IDE tích hợp AI Coding Agent (**Cursor**, **Windsurf + Cascade**, **VS Code + GitHub Copilot Agent**), kết xuất sản phẩm web thực tế qua **Playwright Chromium**, chấm điểm tự động 6 nhóm tiêu chí (`OpenCV`, `scikit-image` SSIM, `BeautifulSoup 4`, `NumPy`, `Pandas`), hỗ trợ đánh giá định tính ẩn danh (`Blind Rating + IRR`) và xuất 4 bảng báo cáo khoa học chuẩn khóa luận.
 
----
+> **Nguyên tắc thực nghiệm cốt lõi**: Không gọi trực tiếp API của LLM để sinh mã nguồn. Toàn bộ quy trình sinh code đều thao tác tự động trên cửa sổ desktop thật của từng IDE thông qua `BaseIDEAdapter`, tuần tự hóa bằng `AutomationLock` (`ThreadPoolExecutor(max_workers=1)`) để tránh xung đột chuột, bàn phím và clipboard.
 
-## 📌 1. Giới Thiệu & Mô Hình Thực Nghiệm
-
-**WebGenBench** cung cấp một khung thực nghiệm khép kín, khách quan và có thể tái lập 100% để đo lường, so sánh hiệu quả sinh mã HTML/CSS/JS giữa các AI Coding IDEs hàng đầu hiện nay.
-
-### Ma trận thí nghiệm chuẩn (144 lượt chạy):
-$$\text{Quy mô} = 3 \text{ IDEs} \times 8 \text{ Tasks} \times 2 \text{ Điều kiện Prompt} \times 3 \text{ Lần lặp lại} = 144 \text{ Runs}$$
-
-* **3 IDEs / Agents mục tiêu:** Cursor (Claude 3.5 Sonnet), Windsurf (Cascade), VS Code (GitHub Copilot Chat).
-* **8 Tasks benchmark thực tế:**
-  - `T01`: Login Form (Form đăng nhập hiện đại)
-  - `T02`: Registration Form (Form đăng ký tài khoản kèm thước đo độ mạnh mật khẩu)
-  - `T03`: Analytics Dashboard (Bảng điều khiển KPI & biểu đồ thống kê)
-  - `T04`: E-commerce Product Grid (Lưới hiển thị sản phẩm kèm bộ lọc danh mục)
-  - `T05`: Pricing Table (Bảng giá dịch vụ SaaS với nút gạt chu kỳ Tháng/Năm)
-  - `T06`: User Profile & Settings (Hồ sơ người dùng & cài đặt tài khoản)
-  - `T07`: Multi-step Checkout Wizard (Quy trình thanh toán 3 bước)
-  - `T08`: Landing Page Hero Section (Phần đầu trang giới thiệu sản phẩm công nghệ)
-* **2 Điều kiện Prompt:**
-  1. `text_only`: Chỉ cung cấp văn bản đặc tả yêu cầu chức năng và kỹ thuật.
-  2. `text_image`: Cung cấp văn bản đặc tả kèm ảnh thiết kế mẫu đối chiếu chuẩn (Design Ground Truth).
-* **3 Lần lặp lại (Repetitions):** Kiểm soát tính ngẫu nhiên (temperature) của mô hình sinh mã.
+> **Lưu ý vận hành**: Backend phải chạy **native trên Windows** (không đóng gói phần Desktop GUI Automation vào Linux container vì `pywinauto`, `pywin32`, `ctypes` và `pyperclip` phụ thuộc trực tiếp vào Windows Interactive Desktop Session/UIA).
 
 ---
 
-## 🛠️ 2. Toàn Bộ Công Nghệ Cốt Lõi (Tech Stack)
+## 1. Mô Hình Thực Nghiệm (144 Lượt Chạy)
 
-Dự án được xây dựng hoàn toàn bằng **Python 3.12** với kiến trúc phân tầng chuyên sâu:
-
-| Phân hệ hệ thống | Công nghệ / Thư viện chính | Vai trò & Mục đích sử dụng |
-| :--- | :--- | :--- |
-| **GUI Automation** | `pywinauto`, `pywin32`, `pyautogui`, `pyperclip` | Tương tác cấp OS với cửa sổ IDE, quản lý handle, mô phỏng phím tắt (`Ctrl+L`, `Ctrl+I`), tiêm prompt qua Clipboard không mất ký tự tiếng Việt hoặc ký tự đặc biệt. |
-| **Phát hiện hoàn tất** | `watchdog`, `Pillow`, `OpenCV` | Lắng nghe sự kiện hệ thống tệp thời gian thực và đo độ lệch điểm ảnh (RMS diff) trạng thái nút Generate / Stop để phát hiện chính xác thời điểm AI dừng sinh mã. |
-| **Kết xuất & Runtime** | `playwright` (Chromium Engine), `http.server` | Trình duyệt không đầu kết xuất đa kích thước (375px, 768px, 1440px), máy chủ HTTP tĩnh cục bộ chặn lỗi CORS, bắt lỗi console JS runtime và đo đạc tràn ngang DOM. |
-| **Thị giác máy tính (CV)** | `scikit-image` (`ssim`), `opencv-python` (`cv2`) | Đo chỉ số tương đồng cấu trúc thị giác (SSIM) giữa ảnh sinh ra và ảnh mẫu gốc; thuật toán phát hiện biên (Contours) khoanh vùng ROI và so sánh biểu đồ màu sắc (Color Histogram). |
-| **Ảnh mẫu đối chiếu (Ground Truth)** | `designs/T0X_reference.png` | Bộ 8 ảnh thiết kế chuẩn 1440×900px sắc nét, kết xuất trực tiếp trong bộ nhớ RAM qua Playwright, không sinh tệp HTML tạm ra đĩa. |
-| **Chuẩn hóa Web & a11y** | `beautifulsoup4`, `html5lib` | Phân tích cú pháp DOM, kiểm tra tính hợp chuẩn W3C (DOCTYPE, semantics HTML5) và tiêu chuẩn tiếp cận Web WCAG 2.1 (ARIA, label, alt text). |
-| **Cơ sở dữ liệu ORM** | `SQLAlchemy 2.0`, `SQLite 3` | Quản lý quan hệ thực thể chặt chẽ 7 bảng (`experiments`, `runs`, `projects`, `screenshots`, `metrics`, `scores`, `human_ratings`) trong CSDL nhúng `storage/webgenbench.db`. |
-| **Thống kê & Đánh giá định tính** | `numpy` | Thống kê mô tả (Mean, Std Dev) và tính toán độ đồng thuận chuyên gia (Inter-Rater Reliability): Exact Agreement %, Within-1 Agreement, Cohen's & Fleiss' Kappa. |
-| **Web Dashboard** | `streamlit` (≥ 1.33.0), `plotly`, `pandas` | Giao diện bảng điều khiển tương tác, điều khiển thí nghiệm, soi chi tiết kết quả, chấm điểm ẩn danh, biểu đồ phân tích và trung tâm xuất báo cáo. |
-| **Hệ thống Thiết kế UI/UX** | **Google Material Design 3 (Material You)** | Bảng màu Google Blue M3 Baseline, Tonal Elevation, Shape Corner Tokens, Surface Containers, phông chữ Plus Jakarta Sans & Roboto Flex. |
-| **Biểu tượng Icon** | **Google Material Symbols (SVG)** | Bộ icon vector SVG native nhúng trực tiếp, độ sắc nét cao, độc lập 100% không phụ thuộc internet hay webfont. |
-| **Bố cục Responsive** | **Fluid Responsive Engine (% / vw / clamp)** | Tự động thích ứng đa màn hình, khóa thanh kéo dãn sidebar chống lệch layout, các thanh tab khóa cứng trên 1 dòng duy nhất. |
-| **Hạ tầng, CLI & Test** | `click`, `pydantic` (v2), `pyyaml`, `loguru`, `pytest` | Khung CLI dòng lệnh, kiểm soát kiểu dữ liệu nghiêm ngặt, cấu hình khai báo YAML, ghi log đa cấp và bộ kiểm thử tự động 28 ca test. |
-
----
-
-## 📊 3. Bộ 6 Tiêu Chí Đánh Giá Định Lượng (Scoring Engine)
-
-Hệ thống chấm điểm tự động chuẩn hóa thang điểm từ **0.0 đến 100.0** với trọng số linh hoạt (lưu tại `config/scoring.yaml` và CSDL):
+Khung thực nghiệm tiêu chuẩn được thiết kế theo ma trận đối chứng toàn phần:
 
 ```text
-Điểm Tổng Hợp (Weighted Score) = Σ (Điểm Tiêu Chí × Trọng Số)
+3 IDEs × 8 Tasks × 2 Điều kiện Prompt × 3 Lần lặp = 144 Runs
 ```
 
-1. **HTML Validity (Trọng số mặc định: 15%):** Đánh giá tính hợp chuẩn W3C, khai báo DOCTYPE, ngôn ngữ thẻ `<html>`, cấu trúc thẻ cân bằng và tính chuẩn mực ngữ nghĩa (Semantic HTML5: `<header>`, `<main>`, `<nav>`, `<footer>`).
-2. **Accessibility (WCAG 2.1 a11y) (Trọng số: 20%):** Kiểm tra khả năng tiếp cận người dùng khuyết tật: nhãn `label` cho form input, thuộc tính `alt` cho ảnh, tiêu đề phân cấp logic (`h1`-`h6`), độ tương phản màu sắc và các thuộc tính hỗ trợ ARIA.
-3. **Responsive Design (Trọng số: 20%):** Kiểm tra độ co giãn trên 3 kích thước màn hình (Mobile 375px, Tablet 768px, Desktop 1440px), phát hiện lỗi tràn ngang thanh cuộn (`scrollWidth > clientWidth`) và thẻ meta viewport.
-4. **Design Similarity (Trọng số: 25%):** Thuật toán thị giác máy tính kết hợp đối chiếu với ảnh mẫu gốc 1440×900px:
-   - **SSIM (Structural Similarity Index):** Đo độ tương đồng về cấu trúc và hình khối.
-   - **Color Histogram Matching:** Đo mức độ tương đồng bảng màu thực tế.
-   - **Card/ROI Bounding Box:** Tự động cắt tách và so sánh vùng nội dung chính.
-5. **Code Quality (Trọng số: 10%):** Đánh giá tổ chức mã nguồn, tách bạch CSS/JS, độ dài dòng code hợp lý (LOC), tỷ lệ chú thích và tái sử dụng class.
-6. **Runtime Cleanliness (Trọng số: 10%):** Đo độ sạch runtime khi trang hoạt động: không phát sinh ngoại lệ JavaScript (`window.onerror`), không có lỗi Console Error (`console.error`), không có tài nguyên 404/500 bị hỏng (Failed Network Requests).
+Mỗi lượt chạy được gán mã định danh `run_id` (`{experiment_id}__{ide}__{task_id}__{condition}__r{rep}`) và mã ẩn danh ngẫu nhiên theo seed cố định (`Sample #001`–`Sample #144`, mặc định `seed=42`) phục vụ chấm điểm mù.
+
+### 3 Công cụ IDE / AI Agent (`configs/tools.yaml`)
+
+| Mã IDE | Tên IDE | AI Agent | Model cấu hình | Phím tắt kích hoạt | Ghi chú phiên bản (`configs/tools.yaml`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `cursor` | Cursor | Cursor Agent | `claude-3-5-sonnet-20241022` | `ctrl+i` | IDE Cursor tích hợp Cursor Agent (Composer) |
+| `windsurf` | Windsurf | Cascade | `SWE-1.6 Slow` | `ctrl+l` | Windsurf / Devin Desktop `3.12.17` tích hợp Cascade Agent |
+| `vscode` | Visual Studio Code | GitHub Copilot Agent | `gpt-4o` | `ctrl+shift+i` | VS Code `1.129.1` với GitHub Copilot Chat Agent |
+
+### 8 Bài tập Benchmark (`tasks/` & `designs/`)
+
+Mỗi bài tập yêu cầu sinh đúng 3 tệp `index.html`, `style.css`, `script.js` thuần (không framework/CDN ngoài) ngay tại thư mục gốc workspace, đi kèm ảnh thiết kế tham chiếu `1440×900` px trong `designs/`:
+
+| Task ID | Thư mục | Tên bài tập | Mô tả tiếng Việt | Ảnh đối chiếu |
+| :--- | :--- | :--- | :--- | :--- |
+| `T01` | `tasks/T01_login` | Login Form | Giao diện đăng nhập hiện đại | `designs/T01_reference.png` |
+| `T02` | `tasks/T02_registration` | Registration Form | Biểu mẫu đăng ký thành viên đa trường | `designs/T02_reference.png` |
+| `T03` | `tasks/T03_dashboard` | Analytics Dashboard | Bảng điều khiển phân tích số liệu KPI | `designs/T03_reference.png` |
+| `T04` | `tasks/T04_product_grid` | E-commerce Product Grid | Lưới danh sách sản phẩm thương mại điện tử | `designs/T04_reference.png` |
+| `T05` | `tasks/T05_pricing_table` | Pricing Table | Bảng giá dịch vụ và so sánh các gói cước | `designs/T05_reference.png` |
+| `T06` | `tasks/T06_user_profile` | User Profile & Settings | Hồ sơ người dùng và cài đặt tài khoản | `designs/T06_reference.png` |
+| `T07` | `tasks/T07_checkout_wizard` | Multi-step Checkout Wizard | Quy trình đặt hàng và thanh toán đa bước | `designs/T07_reference.png` |
+| `T08` | `tasks/T08_landing_hero` | Landing Page Hero Section | Trang đích giới thiệu sản phẩm công nghệ | `designs/T08_reference.png` |
+
+### 2 Điều kiện Prompt
+1. `text_only`: Chỉ nạp đặc tả văn bản (`tasks/<task>/prompt.txt`) vào khung chat AI Agent qua clipboard Windows (`CF_UNICODETEXT`).
+2. `text_image`: Nạp đặc tả văn bản kèm ảnh thiết kế mẫu (`designs/<task_id>_reference.png`) qua clipboard Windows (`CF_DIB`) vào khung chat của IDE.
 
 ---
 
-## 🧑‍⚖️ 4. Phân Hệ Đánh Giá Định Tính (Blind Human Evaluation)
+## 2. Công Nghệ Cốt Lõi (Tech Stack)
 
-Bên cạnh 6 tiêu chí định lượng tự động, WebGenBench tích hợp phân hệ **Chấm điểm mù (Blind Evaluation)** phục vụ kiểm chứng khoa học:
-* **Mã hóa ẩn danh:** Mỗi lượt chạy được cấp một mã ngẫu nhiên (ví dụ `Sample_001`), ẩn hoàn toàn thông tin IDE, Agent và Model nhằm loại bỏ định kiến đánh giá của con người.
-* **4 khía cạnh định tính (Thang điểm 1 - 5 sao):**
-  1. *Bố cục thị giác (Layout & Balance)*
-  2. *Thẩm mỹ & Màu sắc (Aesthetics & Typography)*
-  3. *Trải nghiệm đọc (Readability & Visual Hierarchy)*
-  4. *Độ hoàn thiện tổng thể (Completeness & Production-readiness)*
-* **Độ tin cậy & Hệ số đồng thuận (Inter-Rater Reliability):**
-  - Tỷ lệ đồng thuận tuyệt đối (*Exact Agreement %*)
-  - Tỷ lệ đồng thuận sai lệch ≤ 1 điểm (*Within-1 Point Agreement %*)
-  - Hệ số tương quan nội bộ **Cohen's Kappa** và **Fleiss' Kappa**.
-
----
-
-## 💻 5. Hướng Dẫn Cài Đặt & Khởi Động
-
-### Yêu cầu hệ thống:
-* **Hệ điều hành:** Windows 10 / 11 (hỗ trợ đầy đủ GUI Automation cho Cursor / Windsurf / VS Code).
-* **Python:** Phiên bản 3.12+ (khuyến nghị Python 3.12.x).
-
-### Các bước cài đặt:
-
-```bash
-# 1. Di chuyển vào thư mục dự án
-cd d:\WebGenBench
-
-# 2. Tạo môi trường ảo (nếu chưa có)
-python -m venv .venv
-
-# 3. Kích hoạt môi trường ảo
-.venv\Scripts\activate
-
-# 4. Cài đặt các gói phụ thuộc
-pip install -r requirements.txt
-
-# 5. Cài đặt trình duyệt Chromium cho Playwright
-playwright install chromium
-```
-
----
-
-## 🚀 6. Vận Hành Giao Diện Web (Streamlit Dashboard)
-
-Khởi động giao diện Web Dashboard trực quan theo chuẩn Google Material Design 3:
-
-```bash
-# Cách 1: Khởi động qua lệnh CLI WebGenBench
-python main.py dashboard
-
-# Cách 2: Khởi động trực tiếp qua Streamlit
-streamlit run dashboard/app.py
-```
-
-Truy cập ứng dụng tại: **`http://localhost:8501`**
-
-### Sơ đồ điều hướng 8 trang chức năng (URL RESTful tiếng Anh chuẩn):
-| URL Path | Tên Trang | Mô Tả & Chức Năng Chính |
+| Tầng hệ thống | Công nghệ & Thư viện | Vai trò chính |
 | :--- | :--- | :--- |
-| **`/`** | **Tổng Quan** | KPI Cards thống kê tổng quan (Tổng lượt chạy, Điểm TB, Tỷ lệ thành công, Tổng LOC), bảng xếp hạng toàn bộ các lần chạy và biểu đồ Radar 6 tiêu chí chuẩn Material Design 3. |
-| **`/tasks`** | **Quản Lý Bài Tập** | Quản lý 8 bài tập benchmark (T01 → T08), nút thêm bài tập mới, ô soạn thảo Prompt chuẩn, quản lý yêu cầu UI/Kỹ thuật, tải và xem trước ảnh thiết kế tham chiếu (Design Ground Truth). |
-| **`/experiments`** | **Điều Khiển Thí Nghiệm** | Chế độ chạy đơn lẻ (chọn IDE, Task, Điều kiện, nút Bắt đầu chạy & Chấm điểm lại); Chế độ chiến dịch 144 lượt chạy với thanh tiến độ thời gian thực và Live Log viewer. |
-| **`/inspect`** | **Chi Tiết Lần Chạy** | Bộ lọc lượt chạy thông minh, so sánh ảnh đối chiếu trực quan (Ground Truth vs 3 cỡ Mobile, Tablet, Desktop), bảng điểm chi tiết 6 tiêu chí, danh sách lỗi phát hiện và trình xem mã nguồn (HTML/CSS/JS). |
-| **`/rating`** | **Chấm Điểm Ẩn Danh** | Giao diện dành cho chuyên gia chấm điểm độc lập không bị thiên kiến (mã hóa ẩn danh `Sample_001`), chấm điểm 4 nhóm tiêu chí từ 1-5 sao, xem ảnh đối chiếu gốc và lưu kết quả đánh giá. |
-| **`/analytics`** | **Phân Tích & Biểu Đồ** | Biểu đồ cột so sánh 3 IDE, Boxplot độ ổn định, so sánh Điều kiện Text vs Text+Ảnh, ma trận 6 nhóm tiêu chí, bảng tính hệ số đồng thuận Fleiss' Kappa, bộ lọc thu gọn/mở rộng linh hoạt và bảng dữ liệu chi tiết. |
-| **`/weights`** | **Cấu Hình & Trọng Số** | 6 thanh trượt sliders tinh chỉnh trọng số % (kèm nút Lưu & Tính lại toàn bộ điểm CSDL), cấu hình đường dẫn thực thi .exe của 3 IDE, model cố định và tham số timeout/cooldown. |
-| **`/export`** | **Xuất Báo Cáo** | Trung tâm xuất dữ liệu nghiên cứu khoa học chuyên biệt: xuất bảng dữ liệu phẳng (.CSV cho SPSS/R/Excel), tải file JSON metadata và tệp báo cáo tổng hợp Markdown (.MD) phục vụ khóa luận tốt nghiệp. |
+| **Backend Web & API** | Python 3.12+, `FastAPI`, `Uvicorn`, `Pydantic v2`, `PyYAML`, `Loguru`, `Click` | REST API chuẩn hóa `ApiResponse` / `ErrorResponse`, WebSocket realtime, CLI 16 lệnh, xác thực cấu hình YAML. |
+| **Desktop GUI Automation** | `pywinauto`, `PyAutoGUI`, `pywin32`, `pyperclip`, `ctypes`, `Watchdog`, `Pillow` | Khởi chạy IDE thật, điều khiển cửa sổ UIA, dán prompt UTF-8 & ảnh qua OS Clipboard, phát hiện hoàn tất theo biến động file + trạng thái IDE. |
+| **Browser Render & Evaluation** | `Playwright` (Chromium), `http.server`, `OpenCV`, `scikit-image` (SSIM), `BeautifulSoup 4`, `html5lib`, `NumPy`, `Pandas`, `tabulate` | Kết xuất 3 viewport (`375px`, `768px`, `1440px`), bắt lỗi runtime JS/mạng, đo tràn ngang/layout DOM, tính 6 tiêu chí định lượng, IRR và xuất báo cáo. |
+| **Database** | `SQLAlchemy 2.0`, `SQLite 3` (WAL mode, `foreign_keys=ON`, `busy_timeout=5000`) | Lưu vết 8 bảng quan hệ tại `storage/webgenbench.db`, truy vấn `joinedload` / `selectinload` tránh N+1. |
+| **Frontend SPA** | `React 18`, `TypeScript` (strict), `Vite 6`, `Tailwind CSS` (Material Design 3 tokens + self-hosted `Plus Jakarta Sans` / `Roboto Flex`), `React Router v6`, `TanStack React Query v5`, `TanStack React Table v8`, `Plotly.js`, `CodeMirror 6`, `Material Symbols` (`google/material-design-icons` SVG offline) | Dashboard 8 phân hệ, biểu đồ đa chiều, trình so sánh ảnh slider, trình xem mã nguồn đa ngôn ngữ và cập nhật log/job qua WebSocket. |
+| **Testing & Lint** | `pytest`, `httpx`, `ESLint` (`no-explicit-any`, `no-console`), `tsc` | 31 ca kiểm thử backend (`unit`, `api`, `e2e` Playwright) và kiểm tra kiểu tĩnh / lint frontend. |
 
 ---
 
-## ⌨️ 7. Vận Hành Qua Giao Diện Dòng Lệnh (CLI)
-
-WebGenBench hỗ trợ hệ thống lệnh CLI mạnh mẽ phục vụ tự động hóa không cần mở giao diện Web:
-
-```bash
-# Kiểm tra môi trường và cấu hình hệ thống
-python main.py check-config
-
-# Hiển thị thông tin chi tiết bài tập T01
-python main.py show-task -t T01
-
-# Kiểm thử tương tác GUI với Cursor (Smoke Test)
-python main.py test-ide -i cursor -a smoke-test
-
-# Chạy tự động 1 lượt benchmark (Vertical Slice)
-python main.py run-once -i cursor -t T01 -c text_only
-
-# Kết xuất Playwright và chụp ảnh 3 viewports cho một Run
-python main.py render -r run_001
-
-# Chấm điểm tự động 6 tiêu chí cho một Run
-python main.py evaluate -r run_001
-
-# Khởi tạo CSDL SQLite và đồng bộ dữ liệu từ outputs/
-python main.py init-db
-
-# Truy vết toàn bộ hồ sơ thí nghiệm từ SQLite
-python main.py inspect-run -r run_001
-
-# Tính lại điểm tổng hợp cho toàn bộ Runs theo trọng số mới
-python main.py recalculate-scores
-```
-
----
-
-## 🧪 8. Kiểm Thử Tự Động (Automated Testing)
-
-Dự án có bộ kiểm thử tự động toàn diện bảo vệ toàn bộ logic thu thập, tính điểm, cơ sở dữ liệu và giao diện:
-
-```bash
-# Chạy toàn bộ 28 ca kiểm thử
-.venv\Scripts\python.exe -m pytest -v
-```
-
-*Kết quả kiểm thử chuẩn: 27 passed, 1 skipped (giả lập cửa sổ OS Cursor) trong ~90 giây.*
-
----
-
-## 📁 9. Cấu Trúc Thư Mục Dự Án
+## 3. Cấu Trúc Monorepo + Modular Feature-Based
 
 ```text
 WebGenBench/
-├── automation/                 # Phân hệ Tự động hóa Desktop GUI
-│   ├── base_adapter.py         # Lớp cơ sở định nghĩa Adapter cho các IDE
-│   ├── clipboard_helper.py     # Hỗ trợ dán prompt an toàn qua Clipboard OS
-│   ├── completion_detector.py  # Bộ phát hiện hoàn tất (Watchdog + RMS Diff)
-│   ├── cursor/                 # Adapter điều khiển IDE Cursor
-│   ├── tools/                  # Công cụ trợ giúp kiểm tra UI Automation (inspect controls)
-│   ├── vscode/                 # Adapter điều khiển VS Code Copilot
-│   └── windsurf/               # Adapter điều khiển Windsurf
-├── collection/                 # Thu thập mã nguồn sinh ra, mã băm SHA-256, đếm LOC
-├── config/                     # Quản lý cấu hình khai báo YAML & Pydantic Schemas
-│   ├── loader.py               # Trình nạp cấu hình hệ thống
-│   ├── logger.py               # Cấu hình Loguru logging
-│   ├── scoring.yaml            # Trọng số 6 tiêu chí chấm điểm
-│   ├── settings.yaml           # Cấu hình timing, viewports, đường dẫn
-│   └── tools.yaml              # Cấu hình danh mục 3 IDE và AI Agents
-├── dashboard/                  # Ứng dụng Web Dashboard (Streamlit chuẩn Material Design 3)
-│   ├── app.py                  # Trang chủ Streamlit & Bộ điều hướng chính (Tổng Quan)
-│   ├── icons.py                # Kho biểu tượng vector SVG (Google Material Symbols)
-│   ├── theme.py                # Google Material Design 3 Tokens, CSS & Responsive Engine
-│   └── pages/                  # Các trang chức năng (URL RESTful tiếng Anh):
-│       ├── 0_tasks.py          # /tasks (Quản Lý Bài Tập & Nạp Prompt T01-T08)
-│       ├── 1_experiments.py    # /experiments (Điều Khiển Thí Nghiệm & Ma trận 144 runs)
-│       ├── 2_inspect.py        # /inspect (Chi Tiết Lần Chạy, So sánh trực quan & Code Viewer)
-│       ├── 3_rating.py         # /rating (Chấm Điểm Ẩn Danh 4 nhóm tiêu chí 1-5 sao)
-│       ├── 4_analytics.py      # /analytics (Phân Tích & Biểu Đồ so sánh đa chiều, Fleiss' Kappa)
-│       ├── 5_weights.py        # /weights (Cấu Hình & Trọng Số 6 tiêu chí & Hệ thống IDE)
-│       └── 6_export.py         # /export (Trung Tâm Xuất Báo Cáo CSV khóa luận / JSON / MD)
-├── designs/                    # Trọn bộ 8 ảnh thiết kế mẫu gốc (Ground Truth 1440x900px)
-│   ├── T01_reference.png       # Mẫu gốc T01 - Login Form
-│   ├── T02_reference.png       # Mẫu gốc T02 - Registration Form
-│   ├── T03_reference.png       # Mẫu gốc T03 - Analytics Dashboard
-│   ├── T04_reference.png       # Mẫu gốc T04 - E-commerce Product Grid
-│   ├── T05_reference.png       # Mẫu gốc T05 - Pricing Table
-│   ├── T06_reference.png       # Mẫu gốc T06 - User Profile & Settings
-│   ├── T07_reference.png       # Mẫu gốc T07 - Multi-step Checkout Wizard
-│   └── T08_reference.png       # Mẫu gốc T08 - Landing Page Hero Section
-├── docs/                       # Tài liệu nghiên cứu & Tài nguyên hình ảnh minh họa
-│   └── screenshots/            # Ảnh chụp giao diện các trang và kiểm chứng responsive
-├── experiment/                 # Quản lý thực thi thực nghiệm
-│   ├── batch_runner.py         # Quản lý ma trận 144 lượt chạy & Hàng đợi
-│   ├── single_runner.py        # Điều phối trọn vẹn 1 lượt chạy (Vertical Slice)
-│   └── task_loader.py          # Nạp đề bài, metadata và ảnh thiết kế
-├── logs/                       # Thư mục chứa tệp nhật ký thực thi (log files)
-├── metrics/                    # Bộ máy đo lường 6 tiêu chí định lượng tự động
-│   ├── accessibility.py        # Tiêu chuẩn tiếp cận WCAG 2.1 (a11y)
-│   ├── code_quality.py         # Chất lượng mã nguồn, LOC, tỷ lệ CSS/JS
-│   ├── design_similarity.py    # SSIM, Contour ROI, Color Histogram Matching
-│   ├── html_validity.py        # Tính hợp chuẩn W3C & Cú pháp ngữ nghĩa HTML5
-│   ├── responsive.py           # Kiểm tra co giãn 3 viewports & Lỗi tràn ngang
-│   └── runtime_cleanliness.py  # Bắt ngoại lệ JavaScript runtime & Lỗi mạng 404
-├── outputs/                    # Kho lưu trữ artifacts từng lượt chạy (code, screenshots, reports)
-├── qualitative/                # Phân hệ chấm điểm định tính (Human Evaluation)
-│   ├── agreement.py            # Tính toán thống kê & Độ đồng thuận (Fleiss' Kappa, Exact %)
-│   └── blind_mapper.py         # Quản lý mã hóa ẩn danh hai chiều (Sample_001 <-> run_id)
-├── rendering/                  # Bộ kết xuất trình duyệt Playwright Chromium & HTTP Server
-├── scoring/                    # Bộ tính toán và chuẩn hóa điểm số tổng hợp động
-├── scripts/                    # Scripts tiện ích & tự động hóa kết xuất ảnh đối chiếu
-│   └── generate_all_reference_designs.py # Script sinh 8 ảnh Ground Truth trực tiếp trong RAM
-├── storage/                    # Cơ sở dữ liệu SQLite & Mô hình SQLAlchemy ORM
-│   ├── db_manager.py           # Quản lý phiên CSDL và truy vết thí nghiệm A-Z
-│   ├── models.py               # Lược đồ quan hệ 7 bảng dữ liệu
-│   └── webgenbench.db          # Tệp CSDL SQLite cục bộ
-├── tasks/                      # Tập dữ liệu 8 bài tập benchmark (prompt, spec, HTML mẫu)
-├── tests/                      # Bộ kiểm thử tự động pytest (28 ca kiểm thử)
-├── workspace/                  # Thư mục làm việc tạm thời cho các AI IDEs
-├── main.py                     # Điểm vào chính của ứng dụng dòng lệnh (CLI Entry Point)
-├── README.md                   # Tài liệu hướng dẫn dự án chi tiết
-└── requirements.txt            # Danh sách thư viện phụ thuộc Python
+├── backend/                          # Python 3.12: FastAPI, Click CLI, Automation & Evaluation Engines
+│   ├── pyproject.toml                # Metadata gói webgenbench-backend (v2.0.0) & entrypoint CLI
+│   ├── src/
+│   │   ├── app.py                    # FastAPI app factory, CORS, /assets/* mounts & SPA fallback
+│   │   ├── common/
+│   │   │   ├── config/               # loader.py, writer.py (PyYAML + Pydantic v2), paths.py
+│   │   │   ├── database/             # session.py (SQLite WAL), models_registry.py (8 bảng)
+│   │   │   ├── exceptions/           # WebGenBenchError & global exception handlers
+│   │   │   ├── logging/              # Loguru stdout + logs/webgenbench.log
+│   │   │   ├── schemas/              # ApiResponse, ErrorResponse, sanitize_for_json, path safety
+│   │   │   └── dependencies.py       # FastAPI DI providers
+│   │   ├── modules/                  # Package-by-Feature (router, schemas, models, repository, service)
+│   │   │   ├── benchmark/            # Chiến dịch, ma trận 144 runs, BatchExperimentRunner, JobManager
+│   │   │   ├── evaluation/           # Cấu hình trọng số/hệ thống, Evaluate & Blind Rating
+│   │   │   ├── prompt/               # Quản lý Task / Prompt & đồng bộ ổ đĩa <-> SQLite
+│   │   │   ├── report/               # Overview KPI, 4 bảng báo cáo khoa học & Export CSV/JSON/MD
+│   │   │   ├── run/                  # Run Inspector, đọc mã nguồn project, execute_single_run
+│   │   │   └── ws/                   # WebSocket /ws/jobs/{job_id}, /ws/logs & /api/logs/recent
+│   │   ├── engines/                  # Độc lập HTTP & CSDL (pure computation / desktop automation)
+│   │   │   ├── ide_automation/       # base_adapter, cursor_adapter, windsurf_adapter, vscode_adapter, factory, clipboard_helper, completion_detector
+│   │   │   ├── browser_render/       # ThreadingHTTPServer + Playwright Chromium 3 viewports
+│   │   │   └── evaluator/            # 6 metric pure functions, scoring, agreement (IRR), report_tables, artifact_collector
+│   │   └── cli/
+│   │       └── commands.py           # Click CLI mỏng (16 lệnh) điều phối xuống services/engines
+│   └── tests/                        # unit/, api/, e2e/ (pytest + FastAPI TestClient + Playwright)
+├── frontend/                         # React 18 + TypeScript (strict) + Vite 6 SPA (Material Design 3)
+│   ├── .env.example                  # VITE_API_BASE_URL, VITE_WS_BASE_URL (tùy chọn cho split-origin)
+│   ├── eslint.config.js              # ESLint strict (@typescript-eslint/no-explicit-any, no-console)
+│   ├── tailwind.config.js            # Cấu hình token màu M3 & font Plus Jakarta Sans / Roboto Flex
+│   ├── tsconfig.json                 # TypeScript strict mode
+│   ├── vite.config.ts                # Proxy /api, /assets, /ws -> :8000 & manualChunks code-splitting
+│   └── src/
+│       ├── assets/, components/, configs/, constants/, hooks/, lib/, pages/, providers/, routers/, styles/, types/, utils/
+│       └── modules/                  # dashboard, prompt_manager, benchmark_run, ide_monitor, comparison, code_viewer, evaluation_config, reports
+├── configs/                          # settings.yaml, scoring.yaml, tools.yaml (PyYAML + Pydantic v2)
+├── docs/                             # ARCHITECTURE.md, DATABASE_SCHEMA.md, SCORING_CRITERIA.md
+├── scripts/                          # Script Windows (.ps1), khởi tạo/kiểm tra DB, inspect IDE UI, sinh ảnh mẫu
+├── main.py                           # Compatibility shim điều hướng tới backend/src/cli/commands.py
+├── pytest.ini                        # Cấu hình pytest (testpaths = backend/tests, pythonpath = backend/src)
+├── requirements.txt                  # Danh sách phụ thuộc Python
+├── tasks/, designs/, outputs/, storage/, logs/, workspace/
+└── README.md
 ```
 
 ---
 
-## 📜 10. Giấy Phép & Tác Quyền
+## 4. Giao Diện Web Dashboard (8 Phân Hệ) & API
 
-Dự án được xây dựng phục vụ mục đích Nghiên cứu Khoa học (Scientific Research & Benchmarking). Mọi dữ liệu thực nghiệm và mã nguồn đều tuân thủ các quy định về tính minh bạch, đạo đức nghiên cứu và khả năng tái lập kết quả khoa học.
+Frontend SPA sử dụng hệ thống thiết kế **Material Design 3** (`frontend/src/styles/md3.css`), bao gồm 8 tuyến giao diện chính:
+
+| Đường dẫn UI | Phân hệ (`frontend/src/modules/`) | Chức năng chính |
+| :--- | :--- | :--- |
+| `/` | `dashboard` (`DashboardPage`) | Tổng quan KPI, biểu đồ Radar 6 tiêu chí (Plotly) và bảng xếp hạng các lượt chạy. |
+| `/tasks` | `prompt_manager` (`PromptManagerPage`) | Xem danh sách `T01`–`T08`, tạo bài tập mới, sửa prompt, cập nhật yêu cầu UI/kỹ thuật và tải ảnh mẫu. |
+| `/experiments` | `benchmark_run` + `ide_monitor` | Sinh ma trận 144 lượt, chạy Single Run / Batch Run, theo dõi job & console log realtime qua WebSocket, hủy lô an toàn. |
+| `/inspect` | `comparison` + `code_viewer` | Soi chi tiết từng `run_id`: 4 tab (*So sánh ảnh 3 viewport & thanh trượt 1440px*, *Bảng điểm 6 tiêu chí*, *Trình xem CodeMirror 6*, *Lỗi Runtime*). |
+| `/rating` | `evaluation_config` (`BlindRatingPage`) | Chấm điểm định tính ẩn danh Likert 1–5 theo `Sample #xxx` (ẩn hoàn toàn IDE/Agent ở cả API lẫn UI) và xem tab độ đồng thuận IRR. |
+| `/analytics` | `reports` (`AnalyticsPage`) | Hiển thị 4 bảng thống kê khoa học (`Mean ± SD`), IRR, bộ lọc đa chiều (IDE/Task/Điều kiện) và biểu đồ Plotly so sánh. |
+| `/weights` | `evaluation_config` (`ScoringConfigPage`) | Tùy chỉnh trọng số 6 tiêu chí (tự kiểm tổng `= 1.0`, tái tính điểm toàn SQLite), khôi phục mặc định, cấu hình đường dẫn `.exe`, timing và model/agent. |
+| `/export` | `reports` (`ExportCenterPage`) | Tải trực tiếp 6 tệp `.csv` (`UTF-8-SIG`), Full Traces `.json` và Báo cáo tổng hợp `.md`. |
+
+### Các nhóm Endpoint Backend chính (`backend/src/app.py`)
+- **REST API**: `/api/health`, `/api/overview`, `/api/tasks/*`, `/api/experiments/*`, `/api/jobs/*`, `/api/runs/*`, `/api/rating/*`, `/api/analytics/*`, `/api/config/*`, `/api/export/*`, `/api/logs/recent`.
+- **WebSocket**: `/ws/jobs/{job_id}` (tiến độ job realtime), `/ws/logs` (stream nhật ký từ `logs/webgenbench.log`).
+- **Tài nguyên tĩnh**: `/assets/designs` -> `designs/`, `/assets/outputs` -> `outputs/`, `/spa-assets` -> `frontend/dist/spa-assets/` (cùng SPA fallback khi chạy chế độ gộp).
+
+---
+
+## 5. Cài Đặt Môi Trường, Cấu Hình & Chạy Ứng Dụng
+
+### Yêu cầu hệ thống
+- **Hệ điều hành**: Windows 10 / 11 (giữ phiên desktop đang mở khóa khi chạy GUI Automation hoặc các bài test clipboard).
+- **Runtime**: Python `>= 3.12`, Node.js & npm.
+- **Phần mềm IDE**: Cursor, Windsurf (hoặc Devin Desktop) và Visual Studio Code đã đăng nhập sẵn AI Agent tương ứng.
+
+### Bước 1: Khởi tạo môi trường Python & Frontend
+```powershell
+cd d:\WebGenBench
+
+# 1. Tạo hoặc kích hoạt môi trường ảo .venv (nếu chưa có)
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# Hoặc cài theo chế độ editable package (có sẵn lệnh `webgenbench` và pytest):
+# .\.venv\Scripts\python.exe -m pip install -e .\backend[dev]
+
+# 2. Cài đặt trình duyệt Chromium cho Playwright
+.\.venv\Scripts\python.exe -m playwright install chromium
+
+# 3. Cài đặt & build Frontend (React 18 + TypeScript + Vite)
+cd frontend
+npm.cmd install
+npm.cmd run build
+cd ..
+```
+
+### Bước 2: Kiểm tra cấu hình & Khởi tạo CSDL
+Trước khi chạy thực nghiệm thật, kiểm tra đường dẫn file thực thi IDE (`executables.cursor`, `executables.windsurf`, `executables.vscode`), tham số `timing` (`timeout_seconds: 180`, `quiet_period_seconds: 10`, `cooldown_seconds: 10`), `viewports` (`[375, 768, 1440]`) và `server` (`127.0.0.1`, API `:8000`, Dashboard `:8501`) trong [configs/settings.yaml](configs/settings.yaml).
+
+> **Biến môi trường tùy chọn**:
+> - Backend: `WEBGENBENCH_ROOT` (ghi đè thư mục gốc repo), `WEBGENBENCH_CORS_ORIGINS` (danh sách origin bổ sung, phân tách bằng dấu phẩy).
+> - Frontend (`frontend/.env`, tham khảo [frontend/.env.example](frontend/.env.example)): `VITE_API_BASE_URL`, `VITE_WS_BASE_URL` (để trống khi dùng Vite dev proxy hoặc chạy gộp cùng origin).
+
+```powershell
+# Xác thực YAML (configs/*.yaml) bằng Pydantic v2 & kiểm tra thư mục bắt buộc
+.\.venv\Scripts\python.exe main.py check-config
+
+# Khởi tạo SQLite WAL (8 bảng tại storage/webgenbench.db) và đồng bộ tasks/ & outputs/
+.\.venv\Scripts\python.exe main.py init-db
+```
+
+### Bước 3: Khởi động ứng dụng trên Windows
+- **Chế độ Production gộp (FastAPI phục vụ `frontend/dist` tại `http://127.0.0.1:8501`)**:
+  ```powershell
+  .\scripts\run_prod.ps1
+  # Hoặc chạy trực tiếp:
+  .\.venv\Scripts\python.exe main.py dashboard
+  ```
+- **Chế độ Phát triển (Dev: FastAPI `:8000 --reload` + Vite HMR `:5173` proxy `/api`, `/assets`, `/ws`)**:
+  ```powershell
+  .\scripts\run_dev.ps1
+  ```
+
+---
+
+## 6. Danh Mục Lệnh CLI (`python main.py`) & Scripts Tiện Ích
+
+### Tất cả 16 lệnh Click CLI (`backend/src/cli/commands.py`)
+
+| Nhóm | Lệnh | Chức năng & Tùy chọn chính | Ví dụ |
+| :--- | :--- | :--- | :--- |
+| **Cấu hình & DB** | `check-config` | Xác thực `configs/*.yaml` bằng Pydantic v2 & kiểm tra thư mục | `.\.venv\Scripts\python.exe main.py check-config` |
+| | `init-db` | Khởi tạo CSDL SQLite (WAL + FK) và đồng bộ `tasks/` & `outputs/` | `.\.venv\Scripts\python.exe main.py init-db` |
+| **Bài tập** | `list-tasks` | Liệt kê toàn bộ bài tập Benchmark từ ổ đĩa & SQLite | `.\.venv\Scripts\python.exe main.py list-tasks` |
+| | `show-task` | Xem chi tiết yêu cầu UI, kỹ thuật và prompt (`-t/--task-id`) | `.\.venv\Scripts\python.exe main.py show-task -t T01` |
+| **Kiểm thử IDE** | `test-ide` | Kiểm tra IDE (`-i cursor\|windsurf\|vscode`, `-a smoke-test\|check-path\|launch\|inspect\|close\|test-prompt`, `-c text_only\|text_image`) | `.\.venv\Scripts\python.exe main.py test-ide -i vscode -a smoke-test` |
+| **Thực thi Run** | `run-once` | Chạy trọn vẹn 1 lượt (`-i`, `-t`, `-c`, `-r/--run-id`, `--timeout`, `--quiet`, `--skip-eval`) | `.\.venv\Scripts\python.exe main.py run-once -i cursor -t T01 -c text_only` |
+| | `generate-matrix` | Sinh ma trận 144 lượt `PENDING` kèm mã ẩn danh (`-e`, `-n/--repetitions`, `--seed`, `--overwrite`) | `.\.venv\Scripts\python.exe main.py generate-matrix` |
+| | `batch-status` | In tiến độ chiến dịch theo trạng thái & từng IDE (`-e`, `-i`, `-t`) | `.\.venv\Scripts\python.exe main.py batch-status -e exp_main_144` |
+| | `run-batch` | Thực thi hàng loạt gom theo IDE (`-e`, `-i`, `-t`, `-l/--limit`, `--retry-failed`, `--resume/--no-resume`) | `.\.venv\Scripts\python.exe main.py run-batch -i vscode -l 2` |
+| **Kết xuất & Điểm** | `render` | Kết xuất Playwright 3 viewports, bắt lỗi console/JS/network (`-r/--run-id`) | `.\.venv\Scripts\python.exe main.py render -r run_001` |
+| | `evaluate` | Chạy bộ máy chấm điểm 6 tiêu chí và đồng bộ SQLite (`-r/--run-id`, `-t/--task`) | `.\.venv\Scripts\python.exe main.py evaluate -r run_001` |
+| | `recalculate-scores` | Tính lại điểm tổng hợp toàn bộ SQLite & JSON khi đổi `configs/scoring.yaml` | `.\.venv\Scripts\python.exe main.py recalculate-scores` |
+| | `inspect-run` | Truy vấn SQLite in hồ sơ truy vết đầy đủ của 1 lượt chạy (`-r/--run-id`) | `.\.venv\Scripts\python.exe main.py inspect-run -r run_001` |
+| **Báo cáo & Web** | `export-report` | Xuất 4 bảng báo cáo khoa học (6 CSV `UTF-8-SIG`) (`-o/--output-dir`, `-e/--experiment-id`) | `.\.venv\Scripts\python.exe main.py export-report -o outputs/reports` |
+| | `api` | Khởi động FastAPI Dev Server (`--host`, `-p/--port`, `--reload`) | `.\.venv\Scripts\python.exe main.py api --reload` |
+| | `dashboard` | Khởi động Web Server gộp phục vụ SPA + API (`--host`, `-p/--port`) | `.\.venv\Scripts\python.exe main.py dashboard` |
+
+### Scripts tiện ích trong `scripts/`
+
+| Script | Công dụng |
+| :--- | :--- |
+| `scripts/run_dev.ps1` | Mở đồng thời FastAPI Dev Server (`:8000 --reload`) và Vite Dev Server (`:5173`). |
+| `scripts/run_prod.ps1` | Chạy `tsc --noEmit`, `vite build` rồi khởi động server production tại `:8501`. |
+| `scripts/init_db.py` | Khởi tạo CSDL SQLite 8 bảng và đồng bộ `tasks/` + `outputs/`. |
+| `scripts/inspect_db.py` | Kiểm tra nhanh danh sách bảng và số dòng dữ liệu trong `storage/webgenbench.db`. |
+| `scripts/read_all_tasks.py` | Quét và hiển thị thông tin các bài tập trong `tasks/`. |
+| `scripts/inspect_ide_controls.py` | In cây control UI Automation (UIA) của cửa sổ Cursor / Windsurf / VS Code đang mở. |
+| `scripts/search_ide_button.py` | Dò chuỗi giao diện trong gói Electron của Cursor để hỗ trợ xác định selector. |
+| `scripts/generate_all_reference_designs.py` | Sinh bộ 8 ảnh thiết kế mẫu chuẩn `1440×900` px (`designs/T01_reference.png`–`T08_reference.png`) bằng Playwright. |
+
+---
+
+## 7. Bộ Chấm Điểm, CSDL SQLite & Báo Cáo Khoa Học
+
+### 6 Nhóm tiêu chí định lượng (`0–100` điểm)
+Toàn bộ logic chấm điểm đặt tại `backend/src/engines/evaluator/` dưới dạng **pure functions** với trọng số mặc định trong [configs/scoring.yaml](configs/scoring.yaml) (tổng trọng số bắt buộc bằng `1.0`):
+
+| Mã tiêu chí | Trọng số mặc định | Cơ sở đo lường |
+| :--- | :--- | :--- |
+| `html_validity` | `0.15` (15%) | Kiểm tra `DOCTYPE`, `lang`, `meta charset/viewport`, `<title>`, trùng lặp `id`, thẻ ngữ nghĩa HTML5 (`main`, `section`, `header`, `form`, `nav`...). |
+| `accessibility` | `0.20` (20%) | Kiểm tra nhãn `<label>`/`aria-label` cho input, `alt` cho `<img>`, nhãn nút, thẻ `<h1>`, thuộc tính ARIA/form và lỗi tương phản/kích thước vùng bấm từ DOM audit. |
+| `responsive` | `0.20` (20%) | Phân tích `@media`, Flexbox/Grid trong CSS kết hợp đo tràn ngang (`scrollWidth > clientWidth`) và lỗi bố cục DOM trên 3 viewport (`375px`, `768px`, `1440px`). |
+| `design_similarity` | `0.25` (25%) | Đối sánh ảnh chụp `1440px` với `designs/{task_id}_reference.png` bằng `OpenCV` + `SSIM` (toàn khung + vùng Card ROI, Color Histogram, tỷ lệ khung hình và mật độ biên Canny). |
+| `code_quality` | `0.10` (10%) | Tách biệt 3 tệp `index.html`/`style.css`/`script.js`, hạn chế inline style/event, dùng biến CSS (`--var`), `addEventListener`, kiểm tra nhất quán trạng thái ẩn/hiện. |
+| `runtime_cleanliness` | `0.10` (10%) | Trừ điểm dựa trên `pageerror`, `console.error`, `requestfailed` và `console.warning` thu thập từ Playwright Chromium. |
+
+### Đánh giá định tính ẩn danh & Độ đồng thuận (Blind Rating + IRR)
+- Người chấm đánh giá theo thang Likert `1..5` cho 4 tiêu chí: **Layout**, **Aesthetics**, **Readability**, **Completeness** thông qua `blind_code` (`Sample #001`–`#144`); các endpoint `/api/rating/*` tuyệt đối không trả ra `run_id`, `ide_name`, `agent_name`, `model_name` hay `prompt_condition`.
+- Độ đồng thuận liên đánh giá (`engines/evaluator/agreement.py`) tính toán **ICC(2,1)**, **Weighted Cohen's Kappa** (quadratic), **Krippendorff's Alpha** (interval), tỷ lệ đồng thuận tuyệt đối / lệch tối đa 1 điểm và phân loại theo thang **Landis & Koch**.
+
+### 4 Bảng báo cáo khoa học & CSDL 8 bảng
+- Khi chạy `export-report` hoặc tải từ trang `/export`, hệ thống tổng hợp các lượt `SUCCESS` thành 6 tệp `.csv` mã hóa `UTF-8-SIG` (mở trực tiếp trên Microsoft Excel):
+  1. `table1_ide_comparison.csv` — Đối sánh 3 IDE (`Mean ± SD`, `Median`, `Min`, `Max`, `N`).
+  2. `table2_condition_comparison.csv` — So sánh `text_only` vs `text_image` kèm chênh lệch `Δ`.
+  3. `table3_task_breakdown.csv` — Phân tích theo 8 bài toán (`T01`–`T08`).
+  4. `table4_human_ratings.csv` — Điểm định tính theo IDE.
+  5. `table4_inter_rater_agreement.csv` — Bảng chỉ số đồng thuận IRR.
+  6. `master_dataset.csv` — Dữ liệu gốc phẳng sẵn sàng cho Excel / SPSS / R / Python.
+- Ngoài ra API `/api/export/json` và `/api/export/markdown` hỗ trợ xuất toàn bộ truy vết JSON và báo cáo Markdown tổng hợp.
+- CSDL SQLite (`storage/webgenbench.db`, chế độ WAL) gồm 8 bảng: `experiments`, `tasks`, `runs`, `generated_projects`, `screenshots`, `automatic_metrics`, `scores`, `human_ratings`.
+
+Xem chi tiết tại [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) và [docs/SCORING_CRITERIA.md](docs/SCORING_CRITERIA.md).
+
+---
+
+## 8. Kiểm Thử & Kiểm Tra Chất Lượng Mã Nguồn
+
+```powershell
+# Backend: Unit tests + FastAPI API integration tests + Playwright SPA E2E (31 ca kiểm thử)
+.\.venv\Scripts\python.exe -m pytest -v
+
+# Frontend: TypeScript strict check + ESLint (no explicit any, no console) + Vite Production Build
+cd frontend
+.\node_modules\.bin\tsc.cmd --noEmit
+npm.cmd run lint
+npm.cmd run build
+```
+
+> **Lưu ý khi chạy test**: Giữ màn hình Windows đang mở khóa để các bài kiểm thử clipboard (`test_ide_adapters.py`) truy cập được OS Clipboard, và đảm bảo đã chạy `npm.cmd run build` trong `frontend/` để `test_e2e_react_spa_all_pages` kiểm thử đầy đủ cả 8 trang SPA thay vì bị `skip`.

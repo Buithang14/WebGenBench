@@ -1,0 +1,26 @@
+# Thông tin cấu hình cố định cho 3 công cụ IDE và AI Agent tương ứng
+
+tools:
+  cursor:
+    name: "Cursor"
+    agent_name: "Cursor Agent"
+    fixed_model: "claude-3-5-sonnet-20241022"
+    shortcut: "ctrl+i"
+    description: "IDE Cursor tích hợp Cursor Agent (Composer)"
+
+  windsurf:
+    name: "Windsurf"
+    agent_name: "Cascade"
+    fixed_model: "SWE-1.6 Slow"
+    ide_version: "3.12.17"
+    shortcut: "ctrl+l"
+    description: "IDE Windsurf (Devin Desktop 3.12.17) tích hợp Cascade Agent"
+
+  vscode:
+    name: "Visual Studio Code"
+    agent_name: "GitHub Copilot Agent"
+    fixed_model: "gpt-4o"
+    ide_version: "1.129.1"
+    shortcut: "ctrl+shift+i"
+    description: "VS Code 1.129.1 với GitHub Copilot Chat Agent"
+

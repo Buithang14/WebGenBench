@@ -1,18 +1,24 @@
-import os, yaml
+"""Liệt kê toàn bộ bài tập benchmark trong thư mục tasks/."""
 
-tasks_dir = 'tasks'
-for t in sorted(os.listdir(tasks_dir)):
-    meta_path = os.path.join(tasks_dir, t, 'task_meta.yaml')
-    if os.path.exists(meta_path):
-        with open(meta_path, 'r', encoding='utf-8') as f:
-            data = yaml.safe_load(f)
-        print(f"\n=== [{data.get('task_id')}] {data.get('name')} ===")
-        print("Prompt summary:")
-        prompt_path = os.path.join(tasks_dir, t, 'prompt.txt')
-        if os.path.exists(prompt_path):
-            with open(prompt_path, 'r', encoding='utf-8') as pf:
-                print(" ", pf.readline().strip())
-                print(" ", pf.readline().strip())
-        print("UI Requirements:")
-        for u in data.get('ui_requirements', []):
-            print(f"  * {u}")
+import sys
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+BACKEND_SRC = ROOT_DIR / "backend" / "src"
+if str(BACKEND_SRC) not in sys.path:
+    sys.path.insert(0, str(BACKEND_SRC))
+
+from common.logging import logger  # noqa: E402
+from modules.prompt import list_available_tasks, load_task  # noqa: E402
+
+
+def main() -> None:
+    task_ids = list_available_tasks(ROOT_DIR / "tasks")
+    logger.info(f"Tìm thấy {len(task_ids)} bài tập trong tasks/: {', '.join(task_ids)}")
+    for tid in task_ids:
+        data = load_task(tid, base_dir=ROOT_DIR)
+        logger.info(f"[{data.meta.task_id}] {data.meta.name} | {data.meta.title_vi}")
+
+
+if __name__ == "__main__":
+    main()

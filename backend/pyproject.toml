@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webgenbench-backend"
+version = "2.0.0"
+description = "WebGenBench Backend API, Click CLI, Windows IDE Automation & Evaluation Engines"
+requires-python = ">=3.12"
+dependencies = [
+  "pyyaml>=6.0.2",
+  "click>=8.1.7",
+  "loguru>=0.7.2",
+  "pydantic>=2.7.0",
+  "pywinauto>=0.6.8",
+  "pyautogui>=0.9.54",
+  "pyperclip>=1.8.2",
+  "pywin32>=306",
+  "watchdog>=4.0.0",
+  "playwright>=1.43.0",
+  "sqlalchemy>=2.0.29",
+  "pandas>=2.2.2",
+  "scikit-image>=0.23.1",
+  "opencv-python>=4.9.0.80",
+  "beautifulsoup4>=4.12.3",
+  "html5lib>=1.1",
+  "pillow>=10.0.0",
+  "tabulate>=0.9.0",
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "python-multipart>=0.0.9",
+  "httpx>=0.27.0",
+]
+
+[project.scripts]
+webgenbench = "cli.commands:cli"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.1.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
