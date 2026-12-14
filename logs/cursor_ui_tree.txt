@@ -1,12 +1,12 @@
 UI AUTOMATION TREE DUMP - CURSOR
-Window Title: Cursor Agents
-Handle: 656862
+Window Title: Browser Tab - current_run - Grok Build
+Handle: 264020
 ================================================================================
 Depth  | ControlType          | AutomationId              | Name
 --------------------------------------------------------------------------------
-0      | Window               |                           | Cursor Agents
+0      | Window               |                           | Browser Tab - current_run - Grok Build
 1      |   Pane               |                           | 
-1      |   Pane               |                           | Cursor Agents
+1      |   Pane               |                           | Browser Tab - current_run - Grok Build
 2      |     Pane             |                           | 
 3      |       Pane           |                           | 
 4      |         Pane         |                           | 

@@ -1,0 +1,177 @@
+{
+  "run_id": "exp_main_144__cursor__T01__text_image__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:61955/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__cursor__T01__text_image__r1/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__cursor__T01__text_image__r1/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__cursor__T01__text_image__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (16x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 16,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A#forgot-password",
+          "message": "Vùng bấm tương tác quá nhỏ (108x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 108.40625,
+            "h": 18
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A#create-account",
+          "message": "Vùng bấm tương tác quá nhỏ (92x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 91.609375,
+            "h": 18
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Please enter your credentials ",
+          "ratio": 3.02,
+          "tag": "P"
+        },
+        {
+          "text": "Don't have an account? Create ",
+          "ratio": 2.56,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 12,
+        "top": 147,
+        "width": 351,
+        "height": 519
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (16x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 16,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A#forgot-password",
+          "message": "Vùng bấm tương tác quá nhỏ (108x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 108.40625,
+            "h": 18
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A#create-account",
+          "message": "Vùng bấm tương tác quá nhỏ (92x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 91.609375,
+            "h": 18
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Please enter your credentials ",
+          "ratio": 3.02,
+          "tag": "P"
+        },
+        {
+          "text": "Don't have an account? Create ",
+          "ratio": 2.56,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 164,
+        "top": 254,
+        "width": 440,
+        "height": 515
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (16x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 16,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A#forgot-password",
+          "message": "Vùng bấm tương tác quá nhỏ (108x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 108.40625,
+            "h": 18
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A#create-account",
+          "message": "Vùng bấm tương tác quá nhỏ (92x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 91.609375,
+            "h": 18
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Please enter your credentials ",
+          "ratio": 3.02,
+          "tag": "P"
+        },
+        {
+          "text": "Don't have an account? Create ",
+          "ratio": 2.56,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 500,
+        "top": 188,
+        "width": 440,
+        "height": 523
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

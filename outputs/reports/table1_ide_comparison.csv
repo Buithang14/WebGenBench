@@ -1,13 +1,13 @@
 ﻿IDE,ide_key,Tiêu chí,N,Mean ± SD,Mean,SD,Median,Min,Max
-Cursor,cursor,Điểm tổng hợp (/100),1,95.67 ± 0.00,95.67,0.0,95.67,95.67,95.67
-Cursor,cursor,HTML Validity,1,100.00 ± 0.00,100.0,0.0,100.0,100.0,100.0
-Cursor,cursor,Accessibility,1,92.00 ± 0.00,92.0,0.0,92.0,92.0,92.0
-Cursor,cursor,Responsive,1,100.00 ± 0.00,100.0,0.0,100.0,100.0,100.0
-Cursor,cursor,Design Similarity,1,89.07 ± 0.00,89.07,0.0,89.07,89.07,89.07
-Cursor,cursor,Code Quality,1,100.00 ± 0.00,100.0,0.0,100.0,100.0,100.0
-Cursor,cursor,Runtime Cleanliness,1,100.00 ± 0.00,100.0,0.0,100.0,100.0,100.0
-Cursor,cursor,Thời gian sinh code (s),1,135.26 ± 0.00,135.26,0.0,135.26,135.26,135.26
-Cursor,cursor,Số dòng code (LOC),1,580.0 ± 0.0,580.0,0.0,580.0,580.0,580.0
+Cursor,cursor,Điểm tổng hợp (/100),2,95.23 ± 0.62,95.23,0.62,95.23,94.8,95.67
+Cursor,cursor,HTML Validity,2,100.00 ± 0.00,100.0,0.0,100.0,100.0,100.0
+Cursor,cursor,Accessibility,2,89.00 ± 4.24,89.0,4.24,89.0,86.0,92.0
+Cursor,cursor,Responsive,2,100.00 ± 0.00,100.0,0.0,100.0,100.0,100.0
+Cursor,cursor,Design Similarity,2,89.72 ± 0.93,89.72,0.93,89.72,89.07,90.38
+Cursor,cursor,Code Quality,2,100.00 ± 0.00,100.0,0.0,100.0,100.0,100.0
+Cursor,cursor,Runtime Cleanliness,2,100.00 ± 0.00,100.0,0.0,100.0,100.0,100.0
+Cursor,cursor,Thời gian sinh code (s),2,158.36 ± 32.67,158.36,32.67,158.36,135.26,181.46
+Cursor,cursor,Số dòng code (LOC),2,601.0 ± 29.7,601.0,29.7,601.0,580.0,622.0
 Windsurf,windsurf,Điểm tổng hợp (/100),43,85.89 ± 3.86,85.89,3.86,85.3,73.65,94.43
 Windsurf,windsurf,HTML Validity,43,96.51 ± 4.12,96.51,4.12,100.0,85.0,100.0
 Windsurf,windsurf,Accessibility,43,74.80 ± 14.37,74.8,14.37,77.0,37.0,97.0
