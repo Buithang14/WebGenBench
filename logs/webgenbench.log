@@ -23894,3 +23894,44 @@
 2026-12-14 10:16:06.218 | INFO     | modules.run.repository:sync_run_from_disk:354 - Đã đồng bộ thành công lượt chạy 'exp_main_144__cursor__T01__text_image__r1' vào SQLite.
 2026-12-14 10:16:09.629 | INFO     | common.database.session:create_all_tables:59 - Đã khởi tạo/xác thực lược đồ CSDL tại: sqlite:///E:/WEBGENBENCH/storage/webgenbench.db
 2026-12-14 10:16:09.631 | INFO     | common.database.session:create_all_tables:59 - Đã khởi tạo/xác thực lược đồ CSDL tại: sqlite:///E:/WEBGENBENCH/storage/webgenbench.db
+2026-12-14 10:31:43.512 | INFO     | engines.ide_automation.vscode_adapter:resolve_executable_path:134 - Đã tìm thấy Visual Studio Code tại: C:\Users\jimmy\AppData\Local\Programs\Microsoft VS Code\Code.exe
+2026-12-14 11:06:44.499 | INFO     | __main__:main:23 - Danh sách bảng trong SQLite (D:\WebGenBench\storage\webgenbench.db):
+2026-12-14 11:06:44.501 | INFO     | __main__:main:27 -  - Bảng 'automatic_metrics': 900 dòng dữ liệu
+2026-12-14 11:06:44.501 | INFO     | __main__:main:27 -  - Bảng 'experiments': 1 dòng dữ liệu
+2026-12-14 11:06:44.502 | INFO     | __main__:main:27 -  - Bảng 'generated_projects': 150 dòng dữ liệu
+2026-12-14 11:06:44.502 | INFO     | __main__:main:27 -  - Bảng 'human_ratings': 432 dòng dữ liệu
+2026-12-14 11:06:44.502 | INFO     | __main__:main:27 -  - Bảng 'runs': 150 dòng dữ liệu
+2026-12-14 11:06:44.502 | INFO     | __main__:main:27 -  - Bảng 'scores': 150 dòng dữ liệu
+2026-12-14 11:06:44.503 | INFO     | __main__:main:27 -  - Bảng 'screenshots': 450 dòng dữ liệu
+2026-12-14 11:06:44.503 | INFO     | __main__:main:27 -  - Bảng 'tasks': 8 dòng dữ liệu
+2026-12-14 11:12:58.282 | INFO     | cli.commands:check_config:61 - >>> Bắt đầu quá trình kiểm tra cấu hình hệ thống WebGenBench...
+2026-12-14 11:12:58.282 | INFO     | cli.commands:check_config:68 -  - Thư mục 'workspace/': [OK] Đã tồn tại
+2026-12-14 11:12:58.282 | INFO     | cli.commands:check_config:68 -  - Thư mục 'outputs/': [OK] Đã tồn tại
+2026-12-14 11:12:58.282 | INFO     | cli.commands:check_config:68 -  - Thư mục 'logs/': [OK] Đã tồn tại
+2026-12-14 11:12:58.282 | INFO     | cli.commands:check_config:68 -  - Thư mục 'tasks/': [OK] Đã tồn tại
+2026-12-14 11:12:58.282 | INFO     | cli.commands:check_config:68 -  - Thư mục 'designs/': [OK] Đã tồn tại
+2026-12-14 11:12:58.282 | INFO     | cli.commands:check_config:68 -  - Thư mục 'configs/': [OK] Đã tồn tại
+2026-12-14 11:12:58.285 | INFO     | cli.commands:check_config:78 - Xác thực các file cấu hình YAML thành công!
+2026-12-14 11:12:58.286 | SUCCESS  | cli.commands:check_config:124 - Hoàn tất kiểm tra: Hệ thống sẵn sàng!
+2026-12-14 11:13:21.971 | INFO     | cli.commands:dashboard_cli:600 - >>> Đang khởi động WebGenBench Web Dashboard tại: http://127.0.0.1:8501 ...
+2026-12-14 11:13:22.075 | INFO     | common.database.session:create_all_tables:59 - Đã khởi tạo/xác thực lược đồ CSDL tại: sqlite:///D:/WebGenBench/storage/webgenbench.db
+2026-12-14 11:13:22.120 | INFO     | modules.prompt.service:sync_all_tasks_from_disk:136 - Đã đồng bộ 8/8 bài tập vào bảng tasks trong SQLite.
+2026-12-14 11:18:07.044 | INFO     | __main__:main:23 - Danh sách bảng trong SQLite (D:\WebGenBench\storage\webgenbench.db):
+2026-12-14 11:18:07.045 | INFO     | __main__:main:27 -  - Bảng 'automatic_metrics': 900 dòng dữ liệu
+2026-12-14 11:18:07.045 | INFO     | __main__:main:27 -  - Bảng 'experiments': 1 dòng dữ liệu
+2026-12-14 11:18:07.045 | INFO     | __main__:main:27 -  - Bảng 'generated_projects': 150 dòng dữ liệu
+2026-12-14 11:18:07.045 | INFO     | __main__:main:27 -  - Bảng 'human_ratings': 432 dòng dữ liệu
+2026-12-14 11:18:07.045 | INFO     | __main__:main:27 -  - Bảng 'runs': 150 dòng dữ liệu
+2026-12-14 11:18:07.045 | INFO     | __main__:main:27 -  - Bảng 'scores': 150 dòng dữ liệu
+2026-12-14 11:18:07.046 | INFO     | __main__:main:27 -  - Bảng 'screenshots': 450 dòng dữ liệu
+2026-12-14 11:18:07.046 | INFO     | __main__:main:27 -  - Bảng 'tasks': 8 dòng dữ liệu
+2026-12-14 11:19:07.296 | INFO     | common.database.session:create_all_tables:59 - Đã khởi tạo/xác thực lược đồ CSDL tại: sqlite:///D:/WebGenBench/storage/webgenbench.db
+2026-12-14 11:19:15.241 | INFO     | __main__:main:23 - Danh sách bảng trong SQLite (D:\WebGenBench\storage\webgenbench.db):
+2026-12-14 11:19:15.242 | INFO     | __main__:main:27 -  - Bảng 'automatic_metrics': 864 dòng dữ liệu
+2026-12-14 11:19:15.242 | INFO     | __main__:main:27 -  - Bảng 'experiments': 1 dòng dữ liệu
+2026-12-14 11:19:15.243 | INFO     | __main__:main:27 -  - Bảng 'generated_projects': 150 dòng dữ liệu
+2026-12-14 11:19:15.243 | INFO     | __main__:main:27 -  - Bảng 'human_ratings': 414 dòng dữ liệu
+2026-12-14 11:19:15.243 | INFO     | __main__:main:27 -  - Bảng 'runs': 150 dòng dữ liệu
+2026-12-14 11:19:15.243 | INFO     | __main__:main:27 -  - Bảng 'scores': 144 dòng dữ liệu
+2026-12-14 11:19:15.243 | INFO     | __main__:main:27 -  - Bảng 'screenshots': 432 dòng dữ liệu
+2026-12-14 11:19:15.243 | INFO     | __main__:main:27 -  - Bảng 'tasks': 8 dòng dữ liệu
