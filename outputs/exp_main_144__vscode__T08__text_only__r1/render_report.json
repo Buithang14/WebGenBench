@@ -1,0 +1,225 @@
+{
+  "run_id": "exp_main_144__vscode__T08__text_only__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:50628/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T08__text_only__r1/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T08__text_only__r1/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T08__text_only__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "BUTTON",
+          "message": "Vùng bấm tương tác quá nhỏ (16x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 16.1199951171875,
+            "h": 16.1199951171875
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "BUTTON",
+          "message": "Vùng bấm tương tác quá nhỏ (16x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 16.1199951171875,
+            "h": 16.1199951171875
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "BUTTON",
+          "message": "Vùng bấm tương tác quá nhỏ (27x6px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 27.1781005859375,
+            "h": 6.239990234375
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Dùng thử 14 ngày\n→",
+          "ratio": 1.04,
+          "tag": "A"
+        },
+        {
+          "text": "✓ Không cần thẻ tín dụng • Hủy",
+          "ratio": 2.89,
+          "tag": "P"
+        },
+        {
+          "text": "⌕",
+          "ratio": 4.29,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "♢",
+          "ratio": 4.29,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Xem tất cả",
+          "ratio": 4.3,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (70x20px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 69.96875,
+            "h": 20
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (61x20px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 60.609375,
+            "h": 20
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (49x20px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 48.953125,
+            "h": 20
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "BUTTON",
+          "message": "Vùng bấm tương tác quá nhỏ (46x11px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 45.99371337890625,
+            "h": 10.5599365234375
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Dùng thử 14 ngày\n→",
+          "ratio": 1.04,
+          "tag": "A"
+        },
+        {
+          "text": "✓ Không cần thẻ tín dụng • Hủy",
+          "ratio": 2.89,
+          "tag": "P"
+        },
+        {
+          "text": "⌕",
+          "ratio": 4.29,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "♢",
+          "ratio": 4.29,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Xem tất cả",
+          "ratio": 4.3,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (70x20px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 69.96875,
+            "h": 20
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (61x20px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 60.609375,
+            "h": 20
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (49x20px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 48.953125,
+            "h": 20
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "BUTTON",
+          "message": "Vùng bấm tương tác quá nhỏ (54x12px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 53.6976318359375,
+            "h": 12.238433837890625
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Dùng thử 14 ngày\n→",
+          "ratio": 1.04,
+          "tag": "A"
+        },
+        {
+          "text": "✓ Không cần thẻ tín dụng • Hủy",
+          "ratio": 2.89,
+          "tag": "P"
+        },
+        {
+          "text": "⌕",
+          "ratio": 4.29,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "♢",
+          "ratio": 4.29,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Xem tất cả",
+          "ratio": 4.3,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

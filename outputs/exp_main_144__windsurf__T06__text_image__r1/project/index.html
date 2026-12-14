@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ người dùng & Cài đặt tài khoản</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="header-title">Hồ sơ người dùng & Cài đặt tài khoản</h1>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" data-tab="profile">
+                        <span class="tab-icon">👤</span>
+                        <span class="tab-label">Thông tin chung</span>
+                    </button>
+                    <button class="nav-tab" data-tab="security">
+                        <span class="tab-icon">🔒</span>
+                        <span class="tab-label">Bảo mật</span>
+                    </button>
+                    <button class="nav-tab" data-tab="notifications">
+                        <span class="tab-icon">🔔</span>
+                        <span class="tab-label">Thông báo</span>
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-area">
+                <!-- Profile Tab -->
+                <div class="tab-content active" id="profile">
+                    <!-- Avatar Section -->
+                    <div class="avatar-section">
+                        <div class="avatar-wrapper">
+                            <div class="avatar" id="avatarDisplay">
+                                <span class="avatar-initials">JD</span>
+                            </div>
+                            <input type="file" id="avatarInput" accept="image/*" hidden>
+                            <button class="change-avatar-btn" id="changeAvatarBtn">
+                                Đổi ảnh đại diện
+                            </button>
+                        </div>
+                        <div class="user-info">
+                            <h2 class="user-name" id="displayName">Johnathan Doe</h2>
+                            <p class="user-title" id="displayTitle">Senior AI Engineer & Benchmark Lead</p>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <form class="profile-form" id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">Họ</label>
+                                <input type="text" id="firstName" name="firstName" value="Johnathan" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Tên</label>
+                                <input type="text" id="lastName" name="lastName" value="Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" value="johnathan.doe@benchmark-ai.org" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobTitle">Tiêu đề công việc</label>
+                            <input type="text" id="jobTitle" name="jobTitle" value="Senior AI Engineer & Benchmark Lead">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bio">Giới thiệu bản thân</label>
+                            <textarea id="bio" name="bio" rows="4" placeholder="Nhập giới thiệu về bản thân...">Evaluating LLM-based autonomous coding agents across multi-turn responsive UI generation.</textarea>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-cancel" id="cancelBtn">Hủy</button>
+                            <button type="submit" class="btn btn-save" id="saveBtn">Lưu thay đổi</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Security Tab -->
+                <div class="tab-content" id="security">
+                    <h2 class="tab-heading">Bảo mật</h2>
+                    <p class="tab-description">Quản lý mật khẩu và cài đặt bảo mật tài khoản của bạn.</p>
+                    <div class="placeholder-content">
+                        <p>🔒 Nội dung bảo mật sẽ được hiển thị ở đây</p>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div class="tab-content" id="notifications">
+                    <h2 class="tab-heading">Thông báo</h2>
+                    <p class="tab-description">Cấu hình các tùy chọn thông báo của bạn.</p>
+                    <div class="placeholder-content">
+                        <p>🔔 Nội dung thông báo sẽ được hiển thị ở đây</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message">Đã lưu thay đổi thành công!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

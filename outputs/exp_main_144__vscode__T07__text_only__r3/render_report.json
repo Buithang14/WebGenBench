@@ -1,0 +1,118 @@
+{
+  "run_id": "exp_main_144__vscode__T07__text_only__r3",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:50880/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T07__text_only__r3/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T07__text_only__r3/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T07__text_only__r3/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Điền thông tin để chúng tôi gi",
+          "ratio": 4.27,
+          "tag": "P"
+        },
+        {
+          "text": "Tất cả giao dịch đều được mã h",
+          "ratio": 4.27,
+          "tag": "P"
+        },
+        {
+          "text": "Đơn hàng #NORU-2026-001 đã đượ",
+          "ratio": 4.27,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 14,
+        "top": 164,
+        "width": 347,
+        "height": 745
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Điền thông tin để chúng tôi gi",
+          "ratio": 4.27,
+          "tag": "P"
+        },
+        {
+          "text": "Tất cả giao dịch đều được mã h",
+          "ratio": 4.27,
+          "tag": "P"
+        },
+        {
+          "text": "Đơn hàng #NORU-2026-001 đã đượ",
+          "ratio": 4.27,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 24,
+        "top": 169,
+        "width": 720,
+        "height": 641
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và ASIDE",
+          "message": "Phần tử bị chồng lấn tọa độ (650px)",
+          "details": {
+            "el1": "form-column",
+            "el2": "summary-card"
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Điền thông tin để chúng tôi gi",
+          "ratio": 4.27,
+          "tag": "P"
+        },
+        {
+          "text": "Tất cả giao dịch đều được mã h",
+          "ratio": 4.27,
+          "tag": "P"
+        },
+        {
+          "text": "Đơn hàng #NORU-2026-001 đã đượ",
+          "ratio": 4.27,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 130,
+        "top": 158,
+        "width": 770,
+        "height": 650
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "run_id": "exp_main_144__vscode__T02__text_image__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:59158/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T02__text_image__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T02__text_image__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T02__text_image__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (13x13px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (100x15px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 100.453125,
+            "h": 15
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (57x15px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 57.390625,
+            "h": 15
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Tham gia cộng đồng và bắt đầu ",
+          "ratio": 3.19,
+          "tag": "P"
+        },
+        {
+          "text": "Bạn đã có tài khoản? Đăng nhập",
+          "ratio": 3.19,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 37,
+        "top": 160,
+        "width": 301,
+        "height": 606
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (13x13px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (100x15px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 100.453125,
+            "h": 15
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (137x15px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 136.609375,
+            "h": 15
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (57x15px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 57.390625,
+            "h": 15
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Tham gia cộng đồng và bắt đầu ",
+          "ratio": 3.19,
+          "tag": "P"
+        },
+        {
+          "text": "Bạn đã có tài khoản? Đăng nhập",
+          "ratio": 3.19,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 195,
+        "top": 321,
+        "width": 378,
+        "height": 499
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (13x13px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (100x15px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 100.453125,
+            "h": 15
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (137x15px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 136.609375,
+            "h": 15
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (57x15px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 57.390625,
+            "h": 15
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Tham gia cộng đồng và bắt đầu ",
+          "ratio": 3.19,
+          "tag": "P"
+        },
+        {
+          "text": "Bạn đã có tài khoản? Đăng nhập",
+          "ratio": 3.19,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 531,
+        "top": 259,
+        "width": 378,
+        "height": 499
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

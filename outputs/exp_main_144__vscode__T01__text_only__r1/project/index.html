@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trang đăng nhập tài khoản">
+  <title>Đăng nhập tài khoản</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-card" aria-labelledby="login-title">
+      <header class="card-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M12 2 4.5 5.8v6.1c0 4.7 3.2 9.1 7.5 10.1 4.3-1 7.5-5.4 7.5-10.1V5.8L12 2Zm3.7 8.2-4.5 4.5-2.1-2.1 1.1-1.1 1 1 3.4-3.4 1.1 1.1Z"/>
+          </svg>
+        </div>
+        <h1 id="login-title">Đăng nhập tài khoản</h1>
+        <p>Chào mừng trở lại. Vui lòng nhập thông tin của bạn.</p>
+      </header>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+            </svg>
+            <input id="email" name="email" type="email" placeholder="tenban@email.com" autocomplete="email" aria-describedby="email-error" required>
+          </div>
+          <p class="error-message" id="email-error" role="alert"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mật khẩu</label>
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v10h14V10a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V6Zm3 9.7V18h-2v-2.3a2 2 0 1 1 2 0Z"/>
+            </svg>
+            <input id="password" name="password" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" aria-describedby="password-error" required minlength="6">
+            <button class="password-toggle" id="password-toggle" type="button" aria-label="Hiện mật khẩu" aria-controls="password" aria-pressed="false">
+              <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5C7 5 2.7 8.1 1 12c1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7Zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9Zm0-7A2.5 2.5 0 1 0 12 14.5 2.5 2.5 0 0 0 12 9.5Z"/>
+              </svg>
+              <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3.3 2 18.7 18.7-1.3 1.3-3.1-3.1A11.8 11.8 0 0 1 12 20C7 20 2.7 16.9 1 13a12.5 12.5 0 0 1 4.1-4.8L2 3.3 3.3 2ZM12 7.5c.9 0 1.7.2 2.5.6l-1.2-1.2A4.4 4.4 0 0 0 7.9 11l-1.4-1.4A8.7 8.7 0 0 1 12 7.5Zm0 9.5c-1.2 0-2.3-.2-3.3-.5l-1.7-1.7A8.8 8.8 0 0 1 3.3 12c.7-1.2 1.6-2.3 2.8-3.1L4.6 7.4A10.5 10.5 0 0 0 1 12c1.7 3.9 6 7 11 7 1.1 0 2.1-.1 3-.4l-2.2-2.2H12Zm4.7-3.4 1.5 1.5a10 10 0 0 0 2.5-3.1c-1.7-3.9-6-7-11-7-.5 0-1 0-1.5.1L6.8 3.7A12.7 12.7 0 0 1 12 2c5 0 9.3 3.1 11 7a12 12 0 0 1-6.3 4.6Z"/>
+              </svg>
+            </button>
+          </div>
+          <p class="error-message" id="password-error" role="alert"></p>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-option" for="remember">
+            <input id="remember" name="remember" type="checkbox">
+            <span>Ghi nhớ đăng nhập</span>
+          </label>
+          <a href="#" class="forgot-link">Quên mật khẩu?</a>
+        </div>
+
+        <button class="submit-button" type="submit">Đăng nhập</button>
+        <p class="success-message" id="login-success" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

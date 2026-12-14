@@ -1,0 +1,21 @@
+{
+  "run_id": "exp_main_144__windsurf__T08__text_image__r1",
+  "ide": "windsurf",
+  "agent": "Cascade",
+  "model": "SWE-1.6 Slow",
+  "task_id": "T08",
+  "condition": "text_image",
+  "start_time": "2026-12-14T06:24:33.596354",
+  "duration_seconds": 37.26,
+  "status": "SUCCESS",
+  "files": [
+    "index.html",
+    "script.js",
+    "style.css"
+  ],
+  "entry_html": "index.html",
+  "total_loc": 763,
+  "sha256_hash": "992fa2e626246263e6965adacfb15754d1e23fcf1fb809786a34159ca0c99396",
+  "error_message": null,
+  "prompt": "Hãy xây dựng giao diện web cho 'Trang đích giới thiệu sản phẩm công nghệ' (Landing Page Hero Section).\nYêu cầu:\n1. Navbar trên cùng cố định (Sticky Header) với Logo thương hiệu, các liên kết (Tính năng, Bảng giá, Tài liệu) và nút 'Bắt đầu ngay'.\n2. Tiêu đề chính lớn (Headline), phụ đề thuyết phục và nhóm 2 nút CTA: 'Dùng thử 14 ngày' và 'Xem bản demo'.\n3. Khu vực hình ảnh minh họa sản phẩm hoặc mockup bảng điều khiển ứng dụng ấn tượng.\n4. Hàng logo đối tác tin cậy bên dưới để tăng độ uy tín.\n5. Menu Hamburger hoạt động trên điện thoại di động (375px).\n6. Tương thích responsive hoàn hảo trên Mobile, Tablet, Desktop.\n7. Đúng 3 file index.html, style.css, script.js tại thư mục gốc."
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURORA — Cửa hàng thiết kế</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Trang chủ Aurora">
+        <span class="brand-mark">A</span>
+        <span>AURORA</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a class="active" href="#">Cửa hàng</a>
+        <a href="#">Bộ sưu tập</a>
+        <a href="#">Về chúng tôi</a>
+      </nav>
+
+      <button class="cart-button" type="button" aria-label="Giỏ hàng, 0 sản phẩm">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3h2l2.4 11.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 7H6.2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/>
+        </svg>
+        <span>Giỏ hàng</span>
+        <b class="cart-count" aria-live="polite">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">BỘ SƯU TẬP MỚI</p>
+        <h1>Được chọn lọc<br><em>cho cuộc sống.</em></h1>
+      </div>
+      <p class="hero-copy">Những sản phẩm tinh tế cho không gian và phong cách riêng của bạn.</p>
+    </section>
+
+    <section class="catalog" aria-label="Danh sách sản phẩm">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Lọc theo phân loại">
+          <button class="filter-button active" type="button" data-category="all">Tất cả</button>
+          <button class="filter-button" type="button" data-category="electronics">Đồ điện tử</button>
+          <button class="filter-button" type="button" data-category="fashion">Thời trang</button>
+          <button class="filter-button" type="button" data-category="accessories">Phụ kiện</button>
+        </div>
+
+        <label class="sort-control">
+          <span>Sắp xếp:</span>
+          <select id="sort-select" aria-label="Sắp xếp sản phẩm theo giá">
+            <option value="featured">Nổi bật</option>
+            <option value="low">Giá thấp đến cao</option>
+            <option value="high">Giá cao đến thấp</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span id="toast-text">Đã thêm vào giỏ hàng</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

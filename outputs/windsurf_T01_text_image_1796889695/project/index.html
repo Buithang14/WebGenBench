@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Đăng nhập tài khoản - WebGenBench">
+    <title>Đăng nhập - WebGenBench</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="48" height="48" rx="12" fill="#3B82F6"/>
+                    <path d="M24 12L32 28H16L24 12Z" fill="white"/>
+                    <circle cx="24" cy="34" r="4" fill="white"/>
+                </svg>
+                <span class="logo-text">WebGenBench</span>
+            </div>
+            
+            <h1 class="login-title">Đăng nhập tài khoản</h1>
+            <p class="login-subtitle">Vui lòng nhập thông tin đăng nhập để truy cập bảng điều khiển của bạn.</p>
+            
+            <form id="loginForm" class="login-form" novalidate>
+                <div class="form-group">
+                    <label for="email" class="form-label">Địa chỉ Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="alex.morgan@company.com"
+                        aria-required="true"
+                        aria-describedby="email-error"
+                        autocomplete="email"
+                    >
+                    <span id="email-error" class="error-message" role="alert" aria-live="polite"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Mật khẩu</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="••••••••"
+                            aria-required="true"
+                            aria-describedby="password-error"
+                            autocomplete="current-password"
+                        >
+                        <button 
+                            type="button" 
+                            class="toggle-password" 
+                            id="togglePassword"
+                            aria-label="Hiện mật khẩu"
+                            aria-pressed="false"
+                        >
+                            <svg class="eye-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 3.75C5.83 3.75 2.25 6.25 0.75 10C2.25 13.75 5.83 16.25 10 16.25C14.17 16.25 17.75 13.75 19.25 10C17.75 6.25 14.17 3.75 10 3.75ZM10 14.17C7.67 14.17 5.83 12.33 5.83 10C5.83 7.67 7.67 5.83 10 5.83C12.33 5.83 14.17 7.67 14.17 10C14.17 12.33 12.33 14.17 10 14.17ZM10 7.5C8.62 7.5 7.5 8.62 7.5 10C7.5 11.38 8.62 12.5 10 12.5C11.38 12.5 12.5 11.38 12.5 10C12.5 8.62 11.38 7.5 10 7.5Z" fill="currentColor"/>
+                            </svg>
+                            <svg class="eye-off-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                                <path d="M10 3.75C5.83 3.75 2.25 6.25 0.75 10C2.25 13.75 5.83 16.25 10 16.25C14.17 16.25 17.75 13.75 19.25 10C17.75 6.25 14.17 3.75 10 3.75ZM10 14.17C7.67 14.17 5.83 12.33 5.83 10C5.83 7.67 7.67 5.83 10 5.83C12.33 5.83 14.17 7.67 14.17 10C14.17 12.33 12.33 14.17 10 14.17ZM10 7.5C8.62 7.5 7.5 8.62 7.5 10C7.5 11.38 8.62 12.5 10 12.5C11.38 12.5 12.5 11.38 12.5 10C12.5 8.62 11.38 7.5 10 7.5Z" fill="currentColor"/>
+                                <path d="M2.08 2.08L17.92 17.92" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <span id="password-error" class="error-message" role="alert" aria-live="polite"></span>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember" name="remember" class="checkbox-input">
+                        <span class="checkbox-text">Ghi nhớ đăng nhập</span>
+                    </label>
+                    <a href="#" class="forgot-link">Quên mật khẩu?</a>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <span class="btn-text">Đăng nhập</span>
+                    <svg class="btn-loader" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                        <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="32" stroke-dashoffset="32" class="loader-circle"/>
+                    </svg>
+                </button>
+            </form>
+            
+            <div class="success-message" id="successMessage" role="status" aria-live="polite">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="24" fill="#10B981"/>
+                    <path d="M15 24L21 30L33 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h2>Đăng nhập thành công!</h2>
+                <p>Chào mừng bạn quay trở lại.</p>
+            </div>
+            
+            <p class="signup-text">
+                Chưa có tài khoản? <a href="#" class="signup-link">Tạo tài khoản</a>
+            </p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

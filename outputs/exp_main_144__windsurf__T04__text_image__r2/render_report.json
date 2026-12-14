@@ -1,0 +1,132 @@
+{
+  "run_id": "exp_main_144__windsurf__T04__text_image__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:62173/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__windsurf__T04__text_image__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__windsurf__T04__text_image__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__windsurf__T04__text_image__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Lumina Shop",
+          "ratio": 4.47,
+          "tag": "H1"
+        },
+        {
+          "text": "0",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Tất cả",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thêm vào giỏ",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thêm vào giỏ",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Lumina Shop",
+          "ratio": 4.47,
+          "tag": "H1"
+        },
+        {
+          "text": "Giỏ hàng\n0",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Tất cả",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thêm vào giỏ",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thêm vào giỏ",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Lumina Shop",
+          "ratio": 4.47,
+          "tag": "H1"
+        },
+        {
+          "text": "Giỏ hàng\n0",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Tất cả",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thêm vào giỏ",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thêm vào giỏ",
+          "ratio": 4.47,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+      {
+        "url": "https://images.unsplash.com/photo-1587829741301-dc798b91add1?w=400&h=400&fit=crop",
+        "failure": "net::ERR_BLOCKED_BY_ORB"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1587829741301-dc798b91add1?w=400&h=400&fit=crop",
+        "failure": "net::ERR_BLOCKED_BY_ORB"
+      }
+    ]
+  }
+}

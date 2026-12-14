@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Giá Dịch Vụ SaaS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <span class="badge-transparent">TRANSPARENT PRICING</span>
+            <h1 class="title">Flexible Plans for Teams of All Sizes</h1>
+            <p class="subtitle">Deploy your AI benchmark pipelines with full confidence. Upgrade or cancel anytime.</p>
+        </div>
+
+        <!-- Toggle Switch -->
+        <div class="toggle-container">
+            <span class="toggle-label" id="monthly-label">Monthly billing</span>
+            <label class="toggle-switch">
+                <input type="checkbox" id="billing-toggle">
+                <span class="slider"></span>
+            </label>
+            <span class="toggle-label annual" id="annual-label">Annual billing <span class="save-badge">Save 20%</span></span>
+        </div>
+
+        <!-- Pricing Cards -->
+        <div class="pricing-cards">
+            <!-- Starter Plan -->
+            <div class="pricing-card starter">
+                <h2 class="plan-title">Starter</h2>
+                <p class="plan-description">Ideal for individual developers & small projects.</p>
+                <div class="price">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="19" data-annual="15">19</span>
+                    <span class="period">/ month</span>
+                </div>
+                <ul class="features">
+                    <li>Up to 5 benchmark tasks</li>
+                    <li>50 AI code executions/mo</li>
+                    <li>Standard 6-metric evaluation</li>
+                    <li>Community Discord support</li>
+                </ul>
+                <button class="btn btn-outline">Start Free 14-day Trial</button>
+            </div>
+
+            <!-- Professional Plan (Most Popular) -->
+            <div class="pricing-card professional">
+                <div class="popular-badge">MOST POPULAR</div>
+                <h2 class="plan-title">Professional</h2>
+                <p class="plan-description">For research labs & scaling engineering teams.</p>
+                <div class="price">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="49" data-annual="39">49</span>
+                    <span class="period">/ month</span>
+                </div>
+                <ul class="features">
+                    <li>Unlimited benchmark tasks</li>
+                    <li>500 AI executions/mo</li>
+                    <li>Multi-viewport (Desktop, Tab, Mob)</li>
+                    <li>Blind review & Fleiss' Kappa</li>
+                    <li>Priority email & chat support</li>
+                </ul>
+                <button class="btn btn-primary">Get Started Now</button>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="pricing-card enterprise">
+                <h2 class="plan-title">Enterprise</h2>
+                <p class="plan-description">Custom infrastructure & high-concurrency needs.</p>
+                <div class="price">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="99" data-annual="79">99</span>
+                    <span class="period">/ month</span>
+                </div>
+                <ul class="features">
+                    <li>Custom IDE adapters & runner</li>
+                    <li>Dedicated cloud batch runner</li>
+                    <li>Automated thesis PDF export</li>
+                    <li>99.9% uptime SLA</li>
+                    <li>Dedicated account manager</li>
+                </ul>
+                <button class="btn btn-outline">Contact Sales</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

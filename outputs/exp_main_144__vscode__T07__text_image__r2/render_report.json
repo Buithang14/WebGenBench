@@ -1,0 +1,132 @@
+{
+  "run_id": "exp_main_144__vscode__T07__text_image__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:59761/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T07__text_image__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T07__text_image__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T07__text_image__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "BUTTON_VERTICAL_MISALIGNMENT",
+          "target": "BUTTON.btn btn-secondary",
+          "message": "Nút con bị lệch tâm dọc 350.5px",
+          "details": {
+            "offset": 350.5
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.brand",
+          "message": "Vùng bấm tương tác quá nhỏ (118x20px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 117.828125,
+            "h": 20
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Cảm ơn bạn đã mua hàng. Đơn hà",
+          "ratio": 3.93,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 12,
+        "top": 510,
+        "width": 351,
+        "height": 502
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "BUTTON_VERTICAL_MISALIGNMENT",
+          "target": "BUTTON.btn btn-secondary",
+          "message": "Nút con bị lệch tâm dọc 280.5px",
+          "details": {
+            "offset": 280.5
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.brand",
+          "message": "Vùng bấm tương tác quá nhỏ (133x21px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 132.5625,
+            "h": 21
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Cảm ơn bạn đã mua hàng. Đơn hà",
+          "ratio": 3.93,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 20,
+        "top": 157,
+        "width": 444,
+        "height": 452
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "BUTTON_VERTICAL_MISALIGNMENT",
+          "target": "BUTTON.btn btn-secondary",
+          "message": "Nút con bị lệch tâm dọc 280.5px",
+          "details": {
+            "offset": 280.5
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.brand",
+          "message": "Vùng bấm tương tác quá nhỏ (133x21px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 132.5625,
+            "h": 21
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Cảm ơn bạn đã mua hàng. Đơn hà",
+          "ratio": 3.93,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 229,
+        "top": 157,
+        "width": 579,
+        "height": 452
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

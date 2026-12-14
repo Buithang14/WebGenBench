@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Nexus — Nền tảng vận hành thông minh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Điều hướng chính">
+      <a class="brand" href="#" aria-label="Nexus trang chủ">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>Nexus</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Mở menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-links">
+          <a href="#features">Tính năng</a>
+          <a href="#pricing">Bảng giá</a>
+          <a href="#docs">Tài liệu</a>
+        </div>
+        <a class="nav-cta" href="#trial">Bắt đầu ngay <span aria-hidden="true">→</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+
+      <div class="container hero-content">
+        <div class="eyebrow"><span></span> Nền tảng vận hành thế hệ mới</div>
+        <h1>Mọi dữ liệu.<br><span>Một nguồn duy nhất.</span></h1>
+        <p class="hero-subtitle">Kết nối đội ngũ, dữ liệu và quy trình vận hành trong một không gian duy nhất. Ra quyết định nhanh hơn, làm việc thông minh hơn.</p>
+
+        <div class="cta-group">
+          <a class="button button-primary" id="trial" href="#demo">Dùng thử 14 ngày <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="#demo"><span class="play-icon" aria-hidden="true">▶</span> Xem bản demo</a>
+        </div>
+
+        <div class="trust-note">
+          <div class="avatar-stack" aria-hidden="true">
+            <span class="avatar avatar-one">A</span>
+            <span class="avatar avatar-two">K</span>
+            <span class="avatar avatar-three">M</span>
+          </div>
+          <p><strong>4.9/5</strong> <span class="stars">★★★★★</span><br><small>Được tin dùng bởi 2.000+ đội nhóm</small></p>
+        </div>
+
+        <div class="product-shell" id="demo" aria-label="Giao diện bảng điều khiển Nexus">
+          <div class="window-bar">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <div class="window-address"><span class="lock">◆</span> app.nexus.io/dashboard</div>
+            <div class="window-tools">•••</div>
+          </div>
+
+          <div class="dashboard">
+            <aside class="sidebar">
+              <div class="mini-brand"><span class="mini-mark"></span><strong>Nexus</strong></div>
+              <div class="side-profile">
+                <span class="profile-avatar">LN</span>
+                <div><strong>Ly Nguyen</strong><small>Quản trị viên</small></div>
+              </div>
+              <div class="side-nav">
+                <span class="active"><b>▦</b> Tổng quan</span>
+                <span><b>◫</b> Phân tích</span>
+                <span><b>⌁</b> Tự động hóa</span>
+                <span><b>◎</b> Khách hàng</span>
+              </div>
+              <div class="side-footer"><span>⚙</span> Cài đặt</div>
+            </aside>
+
+            <div class="dashboard-main">
+              <header class="dash-header">
+                <div><small>Bảng điều khiển</small><h2>Chào buổi sáng, Ly</h2></div>
+                <div class="dash-actions"><button aria-label="Thông báo">♢</button><span class="header-avatar">LN</span></div>
+              </header>
+
+              <div class="metrics">
+                <article class="metric-card">
+                  <div class="metric-top"><span>Doanh thu</span><b class="trend up">↗ 12.5%</b></div>
+                  <strong>₫284.4M</strong>
+                  <div class="sparkline green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </article>
+                <article class="metric-card">
+                  <div class="metric-top"><span>Khách hàng mới</span><b class="trend up">↗ 8.2%</b></div>
+                  <strong>1,429</strong>
+                  <div class="people-row"><span>68%</span><div><i></i></div></div>
+                </article>
+                <article class="metric-card">
+                  <div class="metric-top"><span>Tỷ lệ chuyển đổi</span><b class="trend down">↘ 2.1%</b></div>
+                  <strong>24.8%</strong>
+                  <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </article>
+              </div>
+
+              <div class="dashboard-grid">
+                <article class="chart-card">
+                  <div class="card-heading"><div><small>Hiệu suất</small><h3>Tăng trưởng doanh thu</h3></div><button>Tháng này⌄</button></div>
+                  <div class="chart-area">
+                    <div class="y-axis"><span>80M</span><span>60M</span><span>40M</span><span>20M</span><span>0</span></div>
+                    <div class="chart">
+                      <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                      <svg viewBox="0 0 520 170" preserveAspectRatio="none" aria-label="Biểu đồ tăng trưởng">
+                        <defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c63ff" stop-opacity=".32"/><stop offset="1" stop-color="#6c63ff" stop-opacity="0"/></linearGradient></defs>
+                        <path class="area" d="M0,145 C55,140 70,118 115,126 C155,133 165,92 210,98 C250,104 272,69 310,76 C350,83 368,44 405,52 C445,60 478,24 520,18 L520,170 L0,170 Z"/>
+                        <path class="line" d="M0,145 C55,140 70,118 115,126 C155,133 165,92 210,98 C250,104 272,69 310,76 C350,83 368,44 405,52 C445,60 478,24 520,18"/>
+                        <circle cx="405" cy="52" r="5"/>
+                      </svg>
+                      <div class="chart-labels"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="activity-card">
+                  <div class="card-heading"><div><small>Hoạt động</small><h3>Gần đây</h3></div><button aria-label="Thêm">•••</button></div>
+                  <div class="activity-list">
+                    <div class="activity-item"><span class="activity-icon purple">✦</span><p><strong>Deal mới được tạo</strong><small>Vận hành · 5 phút trước</small></p></div>
+                    <div class="activity-item"><span class="activity-icon blue">↗</span><p><strong>Cam kết +15%</strong><small>Phân tích · 18 phút trước</small></p></div>
+                    <div class="activity-item"><span class="activity-icon orange">◎</span><p><strong>Khách hàng mới</strong><small>CRM · 42 phút trước</small></p></div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="partner-section" id="features">
+          <p>Được tin dùng bởi các đội ngũ hàng đầu</p>
+          <div class="partner-logos">
+            <span><b class="logo-symbol">◈</b> Vertex</span>
+            <span><b class="logo-symbol">◉</b> Northstar</span>
+            <span><b class="logo-symbol">◆</b> Acme</span>
+            <span><b class="logo-symbol">✣</b> Cloudly</span>
+            <span><b class="logo-symbol">⬡</b> Hexa</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

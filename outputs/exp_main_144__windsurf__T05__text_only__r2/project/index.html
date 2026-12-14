@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Giá Dịch Vụ SaaS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Bảng Giá Dịch Vụ Phần Mềm SaaS</h1>
+            <p class="subtitle">Chọn gói phù hợp nhất với nhu cầu kinh doanh của bạn</p>
+        </header>
+
+        <div class="toggle-container">
+            <span class="toggle-label monthly-label">Thanh toán hàng tháng</span>
+            <label class="switch">
+                <input type="checkbox" id="billingToggle">
+                <span class="slider round"></span>
+            </label>
+            <span class="toggle-label yearly-label">Thanh toán hàng năm <span class="save-badge">Tiết kiệm 20%</span></span>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="pricing-card starter">
+                <div class="card-header">
+                    <h2 class="plan-name">Starter</h2>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount" data-monthly="19" data-yearly="15">19</span>
+                        <span class="period">/tháng</span>
+                    </div>
+                    <p class="plan-description">Cho cá nhân và dự án nhỏ</p>
+                </div>
+                <ul class="features">
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>5 người dùng</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>10GB dung lượng</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Hỗ trợ email</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Báo cáo cơ bản</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>API cơ bản</span>
+                    </li>
+                </ul>
+                <button class="btn btn-outline">Bắt đầu sử dụng</button>
+            </div>
+
+            <div class="pricing-card professional popular">
+                <div class="popular-badge">Most Popular</div>
+                <div class="card-header">
+                    <h2 class="plan-name">Professional</h2>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount" data-monthly="49" data-yearly="39">49</span>
+                        <span class="period">/tháng</span>
+                    </div>
+                    <p class="plan-description">Cho doanh nghiệp đang phát triển</p>
+                </div>
+                <ul class="features">
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>25 người dùng</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>100GB dung lượng</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Hỗ trợ ưu tiên 24/7</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Báo cáo nâng cao</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>API đầy đủ</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Tích hợp</span>
+                    </li>
+                </ul>
+                <button class="btn btn-primary">Bắt đầu sử dụng</button>
+            </div>
+
+            <div class="pricing-card enterprise">
+                <div class="card-header">
+                    <h2 class="plan-name">Enterprise</h2>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount" data-monthly="99" data-yearly="79">99</span>
+                        <span class="period">/tháng</span>
+                    </div>
+                    <p class="plan-description">Cho doanh nghiệp lớn</p>
+                </div>
+                <ul class="features">
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Người dùng không giới hạn</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Dung lượng không giới hạn</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Quản lý khách hàng chuyên biệt</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Báo cáo tùy chỉnh</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>SLA 99.9%</span>
+                    </li>
+                    <li class="feature">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>On-site training</span>
+                    </li>
+                </ul>
+                <button class="btn btn-outline">Liên hệ chúng tôi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

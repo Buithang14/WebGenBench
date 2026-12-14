@@ -1,0 +1,21 @@
+{
+  "run_id": "exp_main_144__vscode__T07__text_image__r1",
+  "ide": "vscode",
+  "agent": "GitHub Copilot Agent",
+  "model": "gpt-4o",
+  "task_id": "T07",
+  "condition": "text_image",
+  "start_time": "2026-12-14T04:11:05.695183",
+  "duration_seconds": 103.49,
+  "status": "SUCCESS",
+  "files": [
+    "index.html",
+    "script.js",
+    "style.css"
+  ],
+  "entry_html": "index.html",
+  "total_loc": 429,
+  "sha256_hash": "cc8b305d1746c7a3b7a1ea94c5caf4ade2129bbb4802eee5248333aa2efe6612",
+  "error_message": null,
+  "prompt": "Hãy xây dựng giao diện web cho 'Quy trình thanh toán đa bước' (Multi-step Checkout Wizard).\nYêu cầu:\n1. Thanh chỉ báo tiến trình (Stepper Indicator) gồm 3 bước: 1. Địa chỉ nhận hàng -> 2. Thanh toán -> 3. Hoàn tất.\n2. Bước 1: Nhập thông tin người nhận (Họ tên, SĐT, Địa chỉ, Ghi chú giao hàng).\n3. Bước 2: Chọn phương thức thanh toán (Thẻ tín dụng / Ví điện tử / COD) với form nhập thẻ.\n4. Cột bên phải hiển thị Bảng tóm tắt đơn hàng (Sản phẩm, Phí vận chuyển, Thuế, Tổng tiền).\n5. Nút 'Quay lại' và 'Tiếp tục' có kiểm tra xác thực trước khi bước tiếp.\n6. Responsive trên Mobile (375px), Tablet (768px), Desktop (1440px).\n7. Đúng 3 file index.html, style.css, script.js tại thư mục gốc."
+}

@@ -1,0 +1,315 @@
+:root {
+  --navy: #0d1b33;
+  --text: #1a2a44;
+  --muted: #71809a;
+  --line: #e6eaf1;
+  --blue: #2f61d5;
+  --blue-dark: #244fb7;
+  --soft-blue: #f4f7ff;
+  --green: #dff4ea;
+  --green-text: #168b63;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(214, 225, 255, 0.5), transparent 22%),
+    linear-gradient(135deg, #fbfcff 0%, #f7f9fd 100%);
+}
+
+button { font: inherit; }
+
+.pricing-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 24px 64px;
+}
+
+.pricing-section { width: min(1120px, 100%); }
+
+.pricing-header { text-align: center; margin-bottom: 44px; }
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--blue);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.subtitle {
+  margin: 14px 0 26px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.billing-label {
+  color: #7c879a;
+  font-size: 14px;
+  transition: color 180ms ease;
+}
+
+.billing-label:first-child { color: var(--text); font-weight: 700; }
+
+.yearly-label strong {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--green-text);
+  background: var(--green);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  flex: 0 0 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #ccd4e2;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.toggle-switch:focus-visible {
+  outline: 3px solid rgba(47, 97, 213, 0.25);
+  outline-offset: 3px;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(26, 42, 68, 0.22);
+  transition: transform 220ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.toggle-switch[aria-checked="true"] { background: var(--blue); }
+.toggle-switch[aria-checked="true"] .toggle-thumb { transform: translateX(22px); }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.pricing-card {
+  position: relative;
+  min-height: 520px;
+  padding: 32px 30px 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 38px rgba(30, 52, 95, 0.07);
+}
+
+.pricing-card.featured {
+  border: 2px solid var(--blue);
+  box-shadow: 0 18px 42px rgba(47, 97, 213, 0.13);
+  transform: translateY(-8px);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 112px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  box-shadow: 0 5px 12px rgba(47, 97, 213, 0.22);
+}
+
+.card-header h2 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+
+.card-header p {
+  min-height: 40px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.price-wrap {
+  height: 70px;
+  display: flex;
+  align-items: baseline;
+  margin-top: 10px;
+}
+
+.currency {
+  align-self: flex-start;
+  margin-top: 10px;
+  margin-right: 4px;
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.price {
+  color: var(--navy);
+  font-size: 52px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -2.5px;
+}
+
+.period {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.billing-note {
+  min-height: 18px;
+  margin: -2px 0 17px;
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.cta-button {
+  width: 100%;
+  height: 46px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.cta-button:active { transform: translateY(1px); }
+
+.cta-primary {
+  border: 1px solid var(--blue);
+  color: #fff;
+  background: var(--blue);
+  box-shadow: 0 8px 16px rgba(47, 97, 213, 0.18);
+}
+
+.cta-primary:hover { background: var(--blue-dark); }
+
+.cta-secondary {
+  border: 1px solid #d4dbea;
+  color: var(--text);
+  background: #fff;
+}
+
+.cta-secondary:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--soft-blue);
+}
+
+.feature-list {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.feature-list h3 {
+  margin: 0 0 13px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.feature-list ul {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #536176;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.check {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--blue);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.featured .check { background: #315fd1; }
+
+@media (max-width: 900px) {
+  .pricing-page { align-items: flex-start; padding: 48px 24px; }
+  .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pricing-card.featured { transform: none; }
+  .pricing-card:last-child { grid-column: 1 / -1; width: calc(50% - 10px); justify-self: center; }
+}
+
+@media (max-width: 620px) {
+  .pricing-page { padding: 36px 16px 44px; }
+  .pricing-header { margin-bottom: 32px; }
+  h1 { font-size: 34px; }
+  .subtitle { max-width: 330px; margin-inline: auto; font-size: 14px; line-height: 1.5; }
+  .billing-toggle { gap: 8px; }
+  .billing-label { font-size: 12px; }
+  .yearly-label strong { display: block; margin: 3px 0 0; }
+  .toggle-switch { width: 44px; flex-basis: 44px; }
+  .toggle-switch[aria-checked="true"] .toggle-thumb { transform: translateX(18px); }
+  .pricing-grid { grid-template-columns: 1fr; gap: 18px; }
+  .pricing-card { min-height: auto; padding: 28px 24px 26px; }
+  .pricing-card:last-child { grid-column: auto; width: 100%; }
+  .popular-badge { top: -13px; }
+}

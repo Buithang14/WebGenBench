@@ -26,21 +26,9 @@ venv/
 ENV/
 env/
 
-# Project data directories (ignore all contents except .gitkeep)
-workspace/*
-!workspace/.gitkeep
-outputs/*
-!outputs/.gitkeep
-!outputs/run_001/
-!outputs/run_001/**
-logs/*
-!logs/.gitkeep
-
-# SQLite databases
-*.db
+# SQLite temporary WAL/SHM lock files (keep main .db tracked)
 *.db-wal
 *.db-shm
-*.sqlite3
 
 # Frontend React + Vite
 frontend/node_modules/

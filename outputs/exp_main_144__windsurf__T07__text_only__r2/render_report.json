@@ -1,0 +1,93 @@
+{
+  "run_id": "exp_main_144__windsurf__T07__text_only__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:51584/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__windsurf__T07__text_only__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__windsurf__T07__text_only__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__windsurf__T07__text_only__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Đặt hàng thành công!",
+          "ratio": 2.24,
+          "tag": "H2"
+        },
+        {
+          "text": "Áp dụng",
+          "ratio": 3.66,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 30,
+        "top": 857,
+        "width": 315,
+        "height": 464
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Đặt hàng thành công!",
+          "ratio": 2.24,
+          "tag": "H2"
+        },
+        {
+          "text": "Áp dụng",
+          "ratio": 3.66,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 30,
+        "top": 870,
+        "width": 708,
+        "height": 464
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Đặt hàng thành công!",
+          "ratio": 2.24,
+          "tag": "H2"
+        },
+        {
+          "text": "Áp dụng",
+          "ratio": 3.66,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 60,
+        "top": 324,
+        "width": 910,
+        "height": 464
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

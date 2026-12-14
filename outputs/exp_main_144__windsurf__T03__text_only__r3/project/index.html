@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - Bảng điều khiển số liệu KPI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Dashboard</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Tổng quan</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Phân tích</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Khách hàng</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-text">Đơn hàng</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Cài đặt</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="search-bar">
+                    <input type="text" placeholder="Tìm kiếm..." class="search-input">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <span>👤</span>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">Nguyễn Văn A</span>
+                        <span class="user-role">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <section class="kpi-cards">
+                <div class="kpi-card">
+                    <div class="kpi-icon revenue">💰</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Doanh thu</span>
+                        <span class="kpi-value">$45,230</span>
+                        <span class="kpi-change positive">+12%</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon customers">👥</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Khách hàng mới</span>
+                        <span class="kpi-value">1,240</span>
+                        <span class="kpi-change positive">+5%</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon completion">✅</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Tỷ lệ hoàn thành</span>
+                        <span class="kpi-value">89.4%</span>
+                        <span class="kpi-change neutral">-</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon orders">📦</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Đơn hàng đang xử lý</span>
+                        <span class="kpi-value">342</span>
+                        <span class="kpi-change neutral">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Table -->
+            <section class="transactions-section">
+                <h3 class="section-title">Giao dịch gần nhất</h3>
+                <div class="table-container">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Trạng thái</th>
+                                <th>Số tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-001</td>
+                                <td>Trần Thị B</td>
+                                <td><span class="status success">Thành công</span></td>
+                                <td>$1,250</td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-002</td>
+                                <td>Lê Văn C</td>
+                                <td><span class="status processing">Đang xử lý</span></td>
+                                <td>$890</td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-003</td>
+                                <td>Phạm Minh D</td>
+                                <td><span class="status success">Thành công</span></td>
+                                <td>$2,340</td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-004</td>
+                                <td>Hoàng Thanh E</td>
+                                <td><span class="status cancelled">Hủy</span></td>
+                                <td>$450</td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-005</td>
+                                <td>Ngô Quốc F</td>
+                                <td><span class="status processing">Đang xử lý</span></td>
+                                <td>$1,780</td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-006</td>
+                                <td>Đỗ Thị G</td>
+                                <td><span class="status success">Thành công</span></td>
+                                <td>$3,120</td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-007</td>
+                                <td>Vũ Văn H</td>
+                                <td><span class="status processing">Đang xử lý</span></td>
+                                <td>$670</td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-008</td>
+                                <td>Bùi Minh I</td>
+                                <td><span class="status success">Thành công</span></td>
+                                <td>$1,920</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

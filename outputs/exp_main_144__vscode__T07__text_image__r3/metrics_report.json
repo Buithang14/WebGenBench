@@ -1,0 +1,118 @@
+{
+  "run_id": "exp_main_144__vscode__T07__text_image__r3",
+  "task_id": "T07",
+  "total_score": 96.05,
+  "weights": {
+    "html_validity": 0.15,
+    "accessibility": 0.2,
+    "responsive": 0.2,
+    "design_similarity": 0.25,
+    "code_quality": 0.1,
+    "runtime_cleanliness": 0.1
+  },
+  "metrics": {
+    "html_validity": {
+      "score": 100.0,
+      "weight": 0.15,
+      "weighted_contribution": 15.0,
+      "raw_value": {
+        "has_doctype": true,
+        "has_lang": true,
+        "has_charset": true,
+        "has_viewport": true,
+        "has_title": true,
+        "duplicate_ids": [],
+        "semantic_tags_found": [
+          "main",
+          "section",
+          "header",
+          "nav",
+          "form"
+        ]
+      },
+      "issues": []
+    },
+    "accessibility": {
+      "score": 94.0,
+      "weight": 0.2,
+      "weighted_contribution": 18.8,
+      "raw_value": {
+        "total_inputs": 13,
+        "unlabeled_inputs_count": 0,
+        "total_images": 0,
+        "missing_alt_images_count": 0,
+        "total_buttons": 5,
+        "has_h1": true,
+        "aria_elements_count": 8
+      },
+      "issues": [
+        "[Độ tương phản thấp] Text '2' có tỷ lệ 2.64:1 (< 4.5:1 chuẩn WCAG AA)",
+        "[Độ tương phản thấp] Text '3' có tỷ lệ 2.64:1 (< 4.5:1 chuẩn WCAG AA)"
+      ]
+    },
+    "responsive": {
+      "score": 100.0,
+      "weight": 0.2,
+      "weighted_contribution": 20.0,
+      "raw_value": {
+        "has_media_query": true,
+        "has_flex": true,
+        "has_grid": true,
+        "viewports_evaluated": [
+          "375",
+          "768",
+          "1440"
+        ]
+      },
+      "issues": []
+    },
+    "design_similarity": {
+      "score": 89.02,
+      "weight": 0.25,
+      "weighted_contribution": 22.25,
+      "raw_value": {
+        "full_frame_score": 92.2,
+        "roi_ssim": 71.62,
+        "roi_hist": 99.98,
+        "roi_aspect_ratio_sim": 95.52,
+        "roi_composite_score": 87.66,
+        "card_bbox_detected": {
+          "x": 166,
+          "y": 230,
+          "w": 690,
+          "h": 581
+        }
+      },
+      "issues": [
+        "Cấu trúc nội dung chi tiết trong Card có sự khác biệt (ROI SSIM: 71.6%)."
+      ]
+    },
+    "code_quality": {
+      "score": 100.0,
+      "weight": 0.1,
+      "weighted_contribution": 10.0,
+      "raw_value": {
+        "has_html": true,
+        "has_css": true,
+        "has_js": true,
+        "inline_styles_count": 0,
+        "inline_events_count": 0,
+        "has_css_vars": true,
+        "has_event_listener": true
+      },
+      "issues": []
+    },
+    "runtime_cleanliness": {
+      "score": 100.0,
+      "weight": 0.1,
+      "weighted_contribution": 10.0,
+      "raw_value": {
+        "page_errors_count": 0,
+        "console_errors_count": 0,
+        "failed_requests_count": 0,
+        "console_warnings_count": 0
+      },
+      "issues": []
+    }
+  }
+}

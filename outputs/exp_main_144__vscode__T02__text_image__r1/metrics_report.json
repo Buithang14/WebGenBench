@@ -1,0 +1,121 @@
+{
+  "run_id": "exp_main_144__vscode__T02__text_image__r1",
+  "task_id": "T02",
+  "total_score": 93.71,
+  "weights": {
+    "html_validity": 0.15,
+    "accessibility": 0.2,
+    "responsive": 0.2,
+    "design_similarity": 0.25,
+    "code_quality": 0.1,
+    "runtime_cleanliness": 0.1
+  },
+  "metrics": {
+    "html_validity": {
+      "score": 100.0,
+      "weight": 0.15,
+      "weighted_contribution": 15.0,
+      "raw_value": {
+        "has_doctype": true,
+        "has_lang": true,
+        "has_charset": true,
+        "has_viewport": true,
+        "has_title": true,
+        "duplicate_ids": [],
+        "semantic_tags_found": [
+          "main",
+          "section",
+          "header",
+          "form"
+        ]
+      },
+      "issues": []
+    },
+    "accessibility": {
+      "score": 86.0,
+      "weight": 0.2,
+      "weighted_contribution": 17.2,
+      "raw_value": {
+        "total_inputs": 6,
+        "unlabeled_inputs_count": 0,
+        "total_images": 0,
+        "missing_alt_images_count": 0,
+        "total_buttons": 3,
+        "has_h1": true,
+        "aria_elements_count": 7
+      },
+      "issues": [
+        "[Kích thước vùng bấm] Vùng bấm tương tác quá nhỏ (12x12px < 24x24px chuẩn WCAG) tại INPUT#agreement",
+        "[Kích thước vùng bấm] Vùng bấm tương tác quá nhỏ (89x14px < 24x24px chuẩn WCAG) tại A",
+        "[Độ tương phản thấp] Text 'Join thousands of developers b' có tỷ lệ 3.23:1 (< 4.5:1 chuẩn WCAG AA)",
+        "[Độ tương phản thấp] Text 'Already have an account? Log i' có tỷ lệ 4.49:1 (< 4.5:1 chuẩn WCAG AA)"
+      ]
+    },
+    "responsive": {
+      "score": 100.0,
+      "weight": 0.2,
+      "weighted_contribution": 20.0,
+      "raw_value": {
+        "has_media_query": true,
+        "has_flex": true,
+        "has_grid": true,
+        "viewports_evaluated": [
+          "375",
+          "768",
+          "1440"
+        ]
+      },
+      "issues": [
+        "Bị tràn thanh cuộn ngang ở màn hình di động 375px (+91px)."
+      ]
+    },
+    "design_similarity": {
+      "score": 86.05,
+      "weight": 0.25,
+      "weighted_contribution": 21.51,
+      "raw_value": {
+        "full_frame_score": 95.37,
+        "roi_ssim": 62.16,
+        "roi_hist": 99.77,
+        "roi_aspect_ratio_sim": 95.29,
+        "roi_composite_score": 82.06,
+        "card_bbox_detected": {
+          "x": 467,
+          "y": 125,
+          "w": 508,
+          "h": 679
+        }
+      },
+      "issues": [
+        "Cấu trúc nội dung chi tiết trong Card có sự khác biệt (ROI SSIM: 62.2%)."
+      ]
+    },
+    "code_quality": {
+      "score": 100.0,
+      "weight": 0.1,
+      "weighted_contribution": 10.0,
+      "raw_value": {
+        "has_html": true,
+        "has_css": true,
+        "has_js": true,
+        "inline_styles_count": 0,
+        "inline_events_count": 0,
+        "has_css_vars": true,
+        "has_event_listener": true
+      },
+      "issues": []
+    },
+    "runtime_cleanliness": {
+      "score": 100.0,
+      "weight": 0.1,
+      "weighted_contribution": 10.0,
+      "raw_value": {
+        "page_errors_count": 0,
+        "console_errors_count": 0,
+        "failed_requests_count": 0,
+        "console_warnings_count": 0
+      },
+      "issues": []
+    }
+  }
+}

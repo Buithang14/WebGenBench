@@ -1,0 +1,102 @@
+{
+  "run_id": "exp_main_144__windsurf__T03__text_only__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:52565/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__windsurf__T03__text_only__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__windsurf__T03__text_only__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__windsurf__T03__text_only__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT.search-input",
+          "message": "Vùng bấm tương tác quá nhỏ (257x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 256.96875,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT.search-input",
+          "message": "Vùng bấm tương tác quá nhỏ (641x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 640.875,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và DIV",
+          "message": "Phần tử bị chồng lấn tọa độ (142px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và DIV",
+          "message": "Phần tử bị chồng lấn tọa độ (142px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và DIV",
+          "message": "Phần tử bị chồng lấn tọa độ (142px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT.search-input",
+          "message": "Vùng bấm tương tác quá nhỏ (258x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 257.953125,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

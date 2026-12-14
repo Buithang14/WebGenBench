@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ người dùng & Cài đặt tài khoản</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="avatar-section">
+                <div class="avatar-container">
+                    <img id="avatar-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect fill='%234F46E5' width='100' height='100'/%3E%3Ctext x='50' y='65' font-family='Arial' font-size='40' fill='white' text-anchor='middle'%3EJD%3C/text%3E%3C/svg%3E" alt="Avatar" class="avatar">
+                    <button class="change-avatar-btn" onclick="document.getElementById('avatar-input').click()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                        Đổi ảnh
+                    </button>
+                    <input type="file" id="avatar-input" accept="image/*" style="display: none;" onchange="handleAvatarChange(event)">
+                </div>
+                <div class="user-info">
+                    <h1 id="display-name">Johnathan Doe</h1>
+                    <p id="display-title">Senior AI Engineer & Benchmark Lead</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="profile">Thông tin chung</button>
+            <button class="tab" data-tab="security">Bảo mật</button>
+            <button class="tab" data-tab="notifications">Thông báo</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Profile Tab -->
+            <div class="tab-panel active" id="profile-panel">
+                <form id="profile-form" class="form">
+                    <div class="form-group">
+                        <label for="first-name">Họ</label>
+                        <input type="text" id="first-name" name="first-name" value="Johnathan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name">Tên</label>
+                        <input type="text" id="last-name" name="last-name" value="Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" value="johnathan.doe@benchmark-ai.org" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="job-title">Tiêu đề công việc</label>
+                        <input type="text" id="job-title" name="job-title" value="Senior AI Engineer & Benchmark Lead">
+                    </div>
+                    <div class="form-group">
+                        <label for="timezone">Múi giờ</label>
+                        <select id="timezone" name="timezone">
+                            <option value="(GMT+07:00) Hanoi, Bangkok, Jakarta" selected>(GMT+07:00) Hanoi, Bangkok, Jakarta</option>
+                            <option value="(GMT+08:00) Beijing, Singapore, Hong Kong">(GMT+08:00) Beijing, Singapore, Hong Kong</option>
+                            <option value="(GMT+09:00) Tokyo, Seoul">(GMT+09:00) Tokyo, Seoul</option>
+                            <option value="(GMT+00:00) London, Dublin">(GMT+00:00) London, Dublin</option>
+                            <option value="(GMT-05:00) New York, Eastern Time">(GMT-05:00) New York, Eastern Time</option>
+                            <option value="(GMT-08:00) Los Angeles, Pacific Time">(GMT-08:00) Los Angeles, Pacific Time</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bio">Giới thiệu bản thân</label>
+                        <textarea id="bio" name="bio" rows="4" placeholder="Viết giới thiệu về bản thân...">Evaluating LLM-based autonomous coding agents across multi-turn responsive UI generation.</textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">Hủy</button>
+                        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Security Tab -->
+            <div class="tab-panel" id="security-panel">
+                <div class="panel-placeholder">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <h3>Cài đặt bảo mật</h3>
+                    <p>Thay đổi mật khẩu và cài đặt bảo mật tài khoản của bạn.</p>
+                </div>
+            </div>
+
+            <!-- Notifications Tab -->
+            <div class="tab-panel" id="notifications-panel">
+                <div class="panel-placeholder">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <h3>Cài đặt thông báo</h3>
+                    <p>Quản lý cách bạn nhận thông báo từ hệ thống.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Đã lưu thay đổi thành công!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

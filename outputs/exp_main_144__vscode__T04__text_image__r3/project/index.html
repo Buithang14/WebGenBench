@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="Lumina Shop">
+      Lumina <span>Shop</span>
+    </a>
+    <button class="cart-button" id="cartButton" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 9.2a2 2 0 0 0 1.94 1.5h7.9a2 2 0 0 0 1.94-1.52L20 8H7M10 20h.01M17 20h.01"/></svg>
+      <span>Giỏ hàng (<b id="cartCount">0</b>)</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Bộ lọc và sắp xếp">
+      <div class="filters" id="filters">
+        <button class="filter active" type="button" data-category="all">Tất cả</button>
+        <button class="filter" type="button" data-category="electronics">Đồ điện tử</button>
+        <button class="filter" type="button" data-category="fashion">Thời trang</button>
+        <button class="filter" type="button" data-category="accessories">Phụ kiện</button>
+      </div>
+      <label class="sort-wrap" for="sortSelect">
+        <span>Sắp xếp:</span>
+        <select id="sortSelect" aria-label="Sắp xếp sản phẩm theo giá">
+          <option value="featured">Nổi bật</option>
+          <option value="price-asc">Giá tăng dần</option>
+          <option value="price-desc">Giá giảm dần</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="product-grid" id="productGrid" aria-live="polite"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status">Đã thêm vào giỏ hàng</div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "run_id": "exp_main_144__vscode__T08__text_only__r1",
+  "ide": "vscode",
+  "agent": "GitHub Copilot Agent",
+  "model": "gpt-4o",
+  "task_id": "T08",
+  "condition": "text_only",
+  "start_time": "2026-12-14T04:57:01.370160",
+  "duration_seconds": 182.0,
+  "status": "SUCCESS",
+  "files": [
+    "index.html",
+    "script.js",
+    "style.css"
+  ],
+  "entry_html": "index.html",
+  "total_loc": 326,
+  "sha256_hash": "86c592d47cacd906f190dd5ecaba8b2d2feb9cb5a2bafa53d6383b7b13630690",
+  "error_message": null,
+  "prompt": "Hãy xây dựng giao diện web cho 'Trang đích giới thiệu sản phẩm công nghệ' (Landing Page Hero Section).\nYêu cầu:\n1. Navbar trên cùng cố định (Sticky Header) với Logo thương hiệu, các liên kết (Tính năng, Bảng giá, Tài liệu) và nút 'Bắt đầu ngay'.\n2. Tiêu đề chính lớn (Headline), phụ đề thuyết phục và nhóm 2 nút CTA: 'Dùng thử 14 ngày' và 'Xem bản demo'.\n3. Khu vực hình ảnh minh họa sản phẩm hoặc mockup bảng điều khiển ứng dụng ấn tượng.\n4. Hàng logo đối tác tin cậy bên dưới để tăng độ uy tín.\n5. Menu Hamburger hoạt động trên điện thoại di động (375px).\n6. Tương thích responsive hoàn hảo trên Mobile, Tablet, Desktop.\n7. Đúng 3 file index.html, style.css, script.js tại thư mục gốc."
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaMart — Sản phẩm nổi bật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="NovaMart trang chủ">
+        <span class="brand-mark">N</span>
+        <span>NovaMart</span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a class="active" href="#">Cửa hàng</a>
+        <a href="#">Bộ sưu tập</a>
+        <a href="#">Về chúng tôi</a>
+      </nav>
+      <button class="cart-button" type="button" aria-label="Giỏ hàng">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="9" cy="20" r="1.25"/><circle cx="18" cy="20" r="1.25"/></svg>
+        <span>Giỏ hàng</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Bộ sưu tập mới</p>
+        <h1>Những món đồ<br><em>đáng yêu mỗi ngày</em></h1>
+      </div>
+      <p class="hero-copy">Chọn lựa tinh tế cho phong cách và cuộc sống của bạn — chất lượng bền bỉ, thiết kế đầy cảm hứng.</p>
+    </section>
+
+    <section class="shop" aria-label="Danh sách sản phẩm">
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="Lọc theo phân loại">
+          <button class="filter-button active" type="button" data-category="all">Tất cả</button>
+          <button class="filter-button" type="button" data-category="electronics">Đồ điện tử</button>
+          <button class="filter-button" type="button" data-category="fashion">Thời trang</button>
+          <button class="filter-button" type="button" data-category="accessories">Phụ kiện</button>
+        </div>
+        <label class="sort-control">
+          <span>Sắp xếp</span>
+          <select id="sortSelect" aria-label="Sắp xếp theo giá">
+            <option value="featured">Nổi bật</option>
+            <option value="price-asc">Giá: thấp đến cao</option>
+            <option value="price-desc">Giá: cao đến thấp</option>
+          </select>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+        </label>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-check">✓</span>
+    <span id="toastText">Đã thêm vào giỏ hàng</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

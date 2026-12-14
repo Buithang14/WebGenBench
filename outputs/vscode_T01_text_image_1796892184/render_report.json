@@ -1,0 +1,162 @@
+{
+  "run_id": "vscode_T01_text_image_1796892184",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:53467/index.html",
+  "screenshots": {
+    "375": "E:/WEBGENBENCH/outputs/vscode_T01_text_image_1796892184/screenshots/viewport_375px.png",
+    "768": "E:/WEBGENBENCH/outputs/vscode_T01_text_image_1796892184/screenshots/viewport_768px.png",
+    "1440": "E:/WEBGENBENCH/outputs/vscode_T01_text_image_1796892184/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (14x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 14,
+            "h": 14
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.forgot-link",
+          "message": "Vùng bấm tương tác quá nhỏ (96x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 96.359375,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (81x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 81.421875,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Don't have an account? Create ",
+          "ratio": 3.87,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 14,
+        "top": 146,
+        "width": 347,
+        "height": 521
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (14x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 14,
+            "h": 14
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.forgot-link",
+          "message": "Vùng bấm tương tác quá nhỏ (96x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 96.359375,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (81x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 81.421875,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Don't have an account? Create ",
+          "ratio": 3.87,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 179,
+        "top": 250,
+        "width": 410,
+        "height": 525
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (14x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 14,
+            "h": 14
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.forgot-link",
+          "message": "Vùng bấm tương tác quá nhỏ (96x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 96.359375,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (81x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 81.421875,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Don't have an account? Create ",
+          "ratio": 3.87,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 515,
+        "top": 188,
+        "width": 410,
+        "height": 525
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

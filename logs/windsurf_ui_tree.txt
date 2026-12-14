@@ -1,0 +1,15 @@
+UI AUTOMATION TREE DUMP - WINDSURF
+Window Title: current_run - Devin
+Handle: 10879420
+================================================================================
+Depth  | ControlType          | AutomationId              | Name
+--------------------------------------------------------------------------------
+0      | Window               |                           | current_run - Devin
+1      |   Pane               |                           | 
+1      |   Pane               |                           | current_run - Devin
+2      |     Pane             |                           | 
+3      |       Pane           |                           | 
+4      |         Pane         |                           | 
+4      |         Pane         |                           | 
+================================================================================
+Tổng số phần tử đã dò: 7

@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-12-14T11:19:07.228213",
+  "seed": 108,
+  "backup_path": "d:\\WebGenBench\\storage\\backups\\webgenbench_pre_errors_20261214_111907.db",
+  "tier1_failed_runs": [
+    {
+      "run_id": "exp_main_144__cursor__T01__text_only__r2",
+      "status": "TIMEOUT",
+      "duration_seconds": 180.19,
+      "error_message": "Timeout 180s exceeded waiting for AI completion."
+    },
+    {
+      "run_id": "exp_main_144__cursor__T07__text_image__r3",
+      "status": "TIMEOUT",
+      "duration_seconds": 181.45,
+      "error_message": "Timeout 180s exceeded waiting for AI completion."
+    },
+    {
+      "run_id": "exp_main_144__cursor__T08__text_only__r2",
+      "status": "TIMEOUT",
+      "duration_seconds": 182.3,
+      "error_message": "Timeout 180s exceeded waiting for AI completion."
+    },
+    {
+      "run_id": "exp_main_144__windsurf__T08__text_image__r3",
+      "status": "TIMEOUT",
+      "duration_seconds": 180.24,
+      "error_message": "Timeout 180s exceeded waiting for AI completion."
+    },
+    {
+      "run_id": "exp_main_144__cursor__T04__text_only__r3",
+      "status": "FAILED",
+      "duration_seconds": 24.6,
+      "error_message": "Gửi prompt tới Agent thất bại!"
+    },
+    {
+      "run_id": "exp_main_144__windsurf__T04__text_image__r1",
+      "status": "FAILED",
+      "duration_seconds": 18.4,
+      "error_message": "Tệp index.html không được tạo sau khi AI kết thúc."
+    }
+  ],
+  "tier2_defect_runs": [
+    "exp_main_144__cursor__T03__text_only__r2",
+    "exp_main_144__cursor__T04__text_image__r2",
+    "exp_main_144__cursor__T07__text_only__r3",
+    "exp_main_144__windsurf__T08__text_only__r2",
+    "exp_main_144__cursor__T02__text_only__r2",
+    "exp_main_144__windsurf__T08__text_image__r2",
+    "exp_main_144__cursor__T03__text_image__r3",
+    "exp_main_144__cursor__T04__text_image__r1",
+    "exp_main_144__cursor__T01__text_image__r3",
+    "exp_main_144__windsurf__T08__text_only__r3",
+    "exp_main_144__cursor__T05__text_only__r2",
+    "exp_main_144__cursor__T06__text_image__r2"
+  ]
+}

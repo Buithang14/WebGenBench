@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexCheckout — Thanh toán</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span>Apex</span>Checkout</div>
+    <div class="secure"><span class="lock">▣</span> 256-Bit SSL Encrypted</div>
+  </header>
+
+  <main class="checkout-shell">
+    <nav class="stepper" aria-label="Tiến trình thanh toán">
+      <div class="step active" data-step="1">
+        <span class="step-circle">1</span>
+        <span class="step-label">Địa chỉ nhận hàng</span>
+      </div>
+      <span class="step-line" data-line="1"></span>
+      <div class="step" data-step="2">
+        <span class="step-circle">2</span>
+        <span class="step-label">Thanh toán</span>
+      </div>
+      <span class="step-line" data-line="2"></span>
+      <div class="step" data-step="3">
+        <span class="step-circle">3</span>
+        <span class="step-label">Hoàn tất</span>
+      </div>
+    </nav>
+
+    <div class="checkout-grid">
+      <section class="form-card">
+        <form id="checkoutForm" novalidate>
+          <div class="form-step active" id="step-1">
+            <h1>Thông tin giao hàng</h1>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullName">Họ và tên</label>
+                <input id="fullName" name="fullName" type="text" value="An Nguyen" required autocomplete="name">
+                <span class="error">Vui lòng nhập họ và tên</span>
+              </div>
+              <div class="field">
+                <label for="phone">Số điện thoại</label>
+                <input id="phone" name="phone" type="tel" value="0912 345 678" required autocomplete="tel">
+                <span class="error">Vui lòng nhập số điện thoại hợp lệ</span>
+              </div>
+              <div class="field full">
+                <label for="address">Địa chỉ nhận hàng</label>
+                <input id="address" name="address" type="text" value="144 Xuan Thuy Street" required autocomplete="street-address">
+                <span class="error">Vui lòng nhập địa chỉ</span>
+              </div>
+              <div class="field full">
+                <label for="note">Ghi chú giao hàng <span>(không bắt buộc)</span></label>
+                <textarea id="note" name="note" rows="3" placeholder="Ví dụ: Gọi trước khi giao hàng"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-step" id="step-2">
+            <h1>Phương thức thanh toán</h1>
+            <div class="payment-options" role="radiogroup">
+              <label class="payment-option active">
+                <input type="radio" name="payment" value="card" checked>
+                <span class="radio-mark"></span>
+                <span class="payment-name">Thẻ tín dụng</span>
+                <span class="card-icons"><b>VISA</b><b>••••</b></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="wallet">
+                <span class="radio-mark"></span>
+                <span class="payment-name">Ví điện tử</span>
+                <span class="wallet-icon">◉</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod">
+                <span class="radio-mark"></span>
+                <span class="payment-name">Thanh toán khi nhận hàng (COD)</span>
+              </label>
+            </div>
+
+            <div class="card-form" id="cardForm">
+              <div class="field full">
+                <label for="cardNumber">Số thẻ</label>
+                <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456">
+                <span class="error">Vui lòng nhập số thẻ hợp lệ (16 chữ số)</span>
+              </div>
+              <div class="form-grid card-grid">
+                <div class="field">
+                  <label for="expiry">Ngày hết hạn</label>
+                  <input id="expiry" name="expiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY">
+                  <span class="error">Nhập theo MM/YY</span>
+                </div>
+                <div class="field">
+                  <label for="cvv">CVV</label>
+                  <input id="cvv" name="cvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••">
+                  <span class="error">Nhập 3–4 chữ số</span>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="cardName">Tên chủ thẻ</label>
+                <input id="cardName" name="cardName" type="text" placeholder="NGUYEN VAN AN">
+                <span class="error">Vui lòng nhập tên chủ thẻ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-step" id="step-3">
+            <div class="success-panel">
+              <div class="success-icon">✓</div>
+              <h1>Đặt hàng thành công!</h1>
+              <p>Cảm ơn bạn đã mua hàng. Đơn hàng <strong>#APX-2026-1842</strong> đang được xử lý.</p>
+              <div class="success-detail">
+                <span>Phương thức thanh toán</span>
+                <strong id="successPayment">Thẻ tín dụng</strong>
+              </div>
+              <div class="success-detail">
+                <span>Tổng thanh toán</span>
+                <strong>$291.58</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="backBtn">Quay lại</button>
+            <button type="submit" class="btn btn-primary" id="nextBtn">Tiếp tục <span>→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="summary-card">
+        <h2>Tóm tắt đơn hàng</h2>
+        <div class="product">
+          <div>
+            <span class="product-name">Studio Headphones</span>
+            <small>Số lượng: 1</small>
+          </div>
+          <strong>$179.99</strong>
+        </div>
+        <div class="product">
+          <div>
+            <span class="product-name">Mechanical Keyboard</span>
+            <small>Số lượng: 1</small>
+          </div>
+          <strong>$89.99</strong>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row"><span>Tạm tính</span><strong>$269.98</strong></div>
+        <div class="summary-row"><span>Phí vận chuyển</span><strong class="free">MIỄN PHÍ</strong></div>
+        <div class="summary-row"><span>Thuế ước tính</span><strong>$21.60</strong></div>
+        <div class="summary-divider strong"></div>
+        <div class="summary-total"><span>Tổng cộng</span><strong>$291.58</strong></div>
+      </aside>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+{
+  "run_id": "windsurf_T01_text_only_1796888447",
+  "task_id": "T01",
+  "total_score": 93.63,
+  "weights": {
+    "html_validity": 0.15,
+    "accessibility": 0.2,
+    "responsive": 0.2,
+    "design_similarity": 0.25,
+    "code_quality": 0.1,
+    "runtime_cleanliness": 0.1
+  },
+  "metrics": {
+    "html_validity": {
+      "score": 100.0,
+      "weight": 0.15,
+      "weighted_contribution": 15.0,
+      "raw_value": {
+        "has_doctype": true,
+        "has_lang": true,
+        "has_charset": true,
+        "has_viewport": true,
+        "has_title": true,
+        "duplicate_ids": [],
+        "semantic_tags_found": [
+          "main",
+          "section",
+          "header",
+          "footer",
+          "form"
+        ]
+      },
+      "issues": []
+    },
+    "accessibility": {
+      "score": 92.0,
+      "weight": 0.2,
+      "weighted_contribution": 18.4,
+      "raw_value": {
+        "total_inputs": 3,
+        "unlabeled_inputs_count": 0,
+        "total_images": 0,
+        "missing_alt_images_count": 0,
+        "total_buttons": 2,
+        "has_h1": true,
+        "aria_elements_count": 11
+      },
+      "issues": [
+        "[Kích thước vùng bấm] Vùng bấm tương tác quá nhỏ (104x19px < 24x24px chuẩn WCAG) tại A.forgot-link",
+        "[Kích thước vùng bấm] Vùng bấm tương tác quá nhỏ (87x19px < 24x24px chuẩn WCAG) tại A"
+      ]
+    },
+    "responsive": {
+      "score": 100.0,
+      "weight": 0.2,
+      "weighted_contribution": 20.0,
+      "raw_value": {
+        "has_media_query": true,
+        "has_flex": true,
+        "has_grid": false,
+        "viewports_evaluated": [
+          "375",
+          "768",
+          "1440"
+        ]
+      },
+      "issues": []
+    },
+    "design_similarity": {
+      "score": 89.91,
+      "weight": 0.25,
+      "weighted_contribution": 22.48,
+      "raw_value": {
+        "full_frame_score": 96.76,
+        "roi_ssim": 71.77,
+        "roi_hist": 99.6,
+        "roi_aspect_ratio_sim": 89.32,
+        "roi_composite_score": 86.97,
+        "card_bbox_detected": {
+          "x": 491,
+          "y": 152,
+          "w": 462,
+          "h": 615
+        }
+      },
+      "issues": [
+        "Cấu trúc nội dung chi tiết trong Card có sự khác biệt (ROI SSIM: 71.8%)."
+      ]
+    },
+    "code_quality": {
+      "score": 77.5,
+      "weight": 0.1,
+      "weighted_contribution": 7.75,
+      "raw_value": {
+        "has_html": true,
+        "has_css": true,
+        "has_js": true,
+        "inline_styles_count": 1,
+        "inline_events_count": 0,
+        "has_css_vars": true,
+        "has_event_listener": true
+      },
+      "issues": [
+        "Còn tồn tại 1 phần tử sử dụng inline style.",
+        "[Thiếu quy tắc ẩn trạng thái] Phần tử span.btn-loading mang thuộc tính 'hidden' nhưng CSS thiếu quy tắc [hidden] { display: none; } hoặc .btn-loading { display: none; }."
+      ]
+    },
+    "runtime_cleanliness": {
+      "score": 100.0,
+      "weight": 0.1,
+      "weighted_contribution": 10.0,
+      "raw_value": {
+        "page_errors_count": 0,
+        "console_errors_count": 0,
+        "failed_requests_count": 0,
+        "console_warnings_count": 0
+      },
+      "issues": []
+    }
+  }
+}

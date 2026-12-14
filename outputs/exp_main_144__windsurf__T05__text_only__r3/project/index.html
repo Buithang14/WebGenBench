@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Giá Dịch Vụ SaaS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Bảng Giá Minh Bạch</h1>
+            <p class="subtitle">Chọn gói phù hợp với nhu cầu kinh doanh của bạn</p>
+        </header>
+
+        <div class="toggle-container">
+            <span class="toggle-label" id="monthly-label">Thanh toán hàng tháng</span>
+            <label class="toggle-switch">
+                <input type="checkbox" id="billing-toggle">
+                <span class="slider"></span>
+            </label>
+            <span class="toggle-label" id="yearly-label">Thanh toán hàng năm <span class="save-badge">Tiết kiệm 20%</span></span>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- Starter Plan -->
+            <div class="pricing-card">
+                <div class="card-header">
+                    <h3 class="plan-name">Starter</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount" data-monthly="19" data-yearly="15">19</span>
+                        <span class="period">/tháng</span>
+                    </div>
+                    <p class="plan-description">Hoàn hảo cho cá nhân và dự án nhỏ</p>
+                </div>
+                <ul class="features">
+                    <li><span class="check-icon">✓</span> 5 người dùng</li>
+                    <li><span class="check-icon">✓</span> 10GB lưu trữ</li>
+                    <li><span class="check-icon">✓</span> Hỗ trợ email</li>
+                    <li><span class="check-icon">✓</span> 5 dự án</li>
+                    <li><span class="check-icon">✓</span> Basic analytics</li>
+                    <li><span class="check-icon">✓</span> API truy cập cơ bản</li>
+                </ul>
+                <button class="btn btn-starter">Bắt đầu sử dụng</button>
+            </div>
+
+            <!-- Professional Plan -->
+            <div class="pricing-card featured">
+                <div class="popular-badge">Most Popular</div>
+                <div class="card-header">
+                    <h3 class="plan-name">Professional</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount" data-monthly="49" data-yearly="39">49</span>
+                        <span class="period">/tháng</span>
+                    </div>
+                    <p class="plan-description">Tối ưu cho team đang phát triển</p>
+                </div>
+                <ul class="features">
+                    <li><span class="check-icon">✓</span> 25 người dùng</li>
+                    <li><span class="check-icon">✓</span> 100GB lưu trữ</li>
+                    <li><span class="check-icon">✓</span> Hỗ trợ ưu tiên</li>
+                    <li><span class="check-icon">✓</span> Dự án không giới hạn</li>
+                    <li><span class="check-icon">✓</span> Advanced analytics</li>
+                    <li><span class="check-icon">✓</span> API truy cập đầy đủ</li>
+                </ul>
+                <button class="btn btn-featured">Bắt đầu sử dụng</button>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="pricing-card">
+                <div class="card-header">
+                    <h3 class="plan-name">Enterprise</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount" data-monthly="99" data-yearly="79">99</span>
+                        <span class="period">/tháng</span>
+                    </div>
+                    <p class="plan-description">Giải pháp toàn diện cho doanh nghiệp lớn</p>
+                </div>
+                <ul class="features">
+                    <li><span class="check-icon">✓</span> Người dùng không giới hạn</li>
+                    <li><span class="check-icon">✓</span> 1TB lưu trữ</li>
+                    <li><span class="check-icon">✓</span> Hỗ trợ 24/7 qua điện thoại</li>
+                    <li><span class="check-icon">✓</span> Dự án không giới hạn</li>
+                    <li><span class="check-icon">✓</span> Custom analytics</li>
+                    <li><span class="check-icon">✓</span> API nâng cao & Webhooks</li>
+                </ul>
+                <button class="btn btn-enterprise">Bắt đầu sử dụng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

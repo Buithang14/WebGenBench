@@ -438,6 +438,7 @@ class BatchExperimentRunner:
         cooldown_seconds: Optional[int] = None,
         progress_callback: Optional[Callable[[int, int, Dict[str, Any]], None]] = None,
         stop_event: Optional[threading.Event] = None,
+        max_consecutive_ide_failures: int = 3,
     ) -> Dict[str, Any]:
         effective_cooldown = (
             cooldown_seconds if cooldown_seconds is not None else self.settings.timing.cooldown_seconds
@@ -477,6 +478,8 @@ class BatchExperimentRunner:
         timeout_cnt = 0
         interrupted = False
         results: List[Dict[str, Any]] = []
+        consecutive_failures_by_ide: Dict[str, int] = {}
+        tripped_ides: set[str] = set()
         current_run_id: Optional[str] = None
         current_ide: Optional[str] = None
 
@@ -487,6 +490,12 @@ class BatchExperimentRunner:
 
                 run_id = item["run_id"]
                 ide_name = item["ide_name"]
+                if ide_name in tripped_ides:
+                    logger.warning(
+                        f"[{idx}/{len(queue)}] Bỏ qua {run_id} vì IDE '{ide_name.upper()}' "
+                        f"đã kích hoạt ngắt mạch an toàn (Circuit Breaker)."
+                    )
+                    continue
                 task_id = item["task_id"]
                 condition = item["prompt_condition"]
                 blind_code = item["blind_code"]
@@ -612,13 +621,30 @@ class BatchExperimentRunner:
                 current_run_id = None
                 current_ide = None
 
+                # Cập nhật bộ đếm Circuit Breaker theo từng IDE để không bật-tắt vô hạn gây treo máy
+                if run_outcome["status"] == "FAILED":
+                    consecutive_failures_by_ide[ide_name] = consecutive_failures_by_ide.get(ide_name, 0) + 1
+                    if (
+                        max_consecutive_ide_failures > 0
+                        and consecutive_failures_by_ide[ide_name] >= max_consecutive_ide_failures
+                    ):
+                        tripped_ides.add(ide_name)
+                        logger.error(
+                            f"CIRCUIT BREAKER kích hoạt cho IDE '{ide_name.upper()}' sau "
+                            f"{consecutive_failures_by_ide[ide_name]} lỗi FAILED liên tiếp! "
+                            f"Tự động dừng các lượt còn lại của IDE này để tránh treo máy."
+                        )
+                else:
+                    consecutive_failures_by_ide[ide_name] = 0
+
                 if progress_callback is not None:
                     try:
                         progress_callback(idx, len(queue), run_outcome)
                     except Exception:
                         pass
 
-                if idx < len(queue):
+                has_more_active = any(q["ide_name"] not in tripped_ides for q in queue[idx:])
+                if idx < len(queue) and has_more_active:
                     self._sleep_cooldown(effective_cooldown, stop_event=stop_event)
 
         except KeyboardInterrupt:
@@ -644,6 +670,7 @@ class BatchExperimentRunner:
             "failed": failed,
             "timeout": timeout_cnt,
             "interrupted": interrupted,
+            "tripped_ides": sorted(tripped_ides),
             "results": results,
         }
         return summary

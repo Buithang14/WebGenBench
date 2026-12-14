@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Shop — Sản phẩm nổi bật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Trang chủ Nova Shop">
+        <span class="brand-mark"><span>N</span></span>
+        <span>NOVA<span class="brand-light">SHOP</span></span>
+      </a>
+
+      <button class="cart-button" type="button" aria-label="Giỏ hàng">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        <span class="cart-label">Giỏ hàng</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">BỘ SƯU TẬP MỚI</p>
+      <h1>Sản phẩm nổi bật</h1>
+    </section>
+
+    <section class="shop-controls" aria-label="Lọc và sắp xếp sản phẩm">
+      <div class="filters" id="filters">
+        <button class="filter active" type="button" data-category="all">Tất cả</button>
+        <button class="filter" type="button" data-category="electronics">Đồ điện tử</button>
+        <button class="filter" type="button" data-category="fashion">Thời trang</button>
+        <button class="filter" type="button" data-category="accessories">Phụ kiện</button>
+      </div>
+
+      <label class="sort-control">
+        <span>Sắp xếp:</span>
+        <select id="sortSelect" aria-label="Sắp xếp theo giá">
+          <option value="featured">Nổi bật</option>
+          <option value="low">Giá thấp đến cao</option>
+          <option value="high">Giá cao đến thấp</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="product-grid" id="productGrid" aria-live="polite"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-check">✓</span>
+    <span id="toastText">Đã thêm vào giỏ hàng</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+{
+  "run_id": "exp_main_144__vscode__T02__text_only__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:63031/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T02__text_only__r1/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T02__text_only__r1/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T02__text_only__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (1x1px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (113x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 113.046875,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Bắt đầu hành trình của bạn nga",
+          "ratio": 3.61,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 31,
+        "top": 191,
+        "width": 313,
+        "height": 606
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (1x1px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (113x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 113.046875,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (154x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 153.71875,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Bắt đầu hành trình của bạn nga",
+          "ratio": 3.61,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 69,
+        "top": 339,
+        "width": 630,
+        "height": 508
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (1x1px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (113x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 113.046875,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (154x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 153.71875,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Bắt đầu hành trình của bạn nga",
+          "ratio": 3.61,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 405,
+        "top": 278,
+        "width": 630,
+        "height": 508
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

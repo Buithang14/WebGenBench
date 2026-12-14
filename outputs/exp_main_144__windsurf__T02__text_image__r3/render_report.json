@@ -1,0 +1,210 @@
+{
+  "run_id": "exp_main_144__windsurf__T02__text_image__r3",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:59090/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__windsurf__T02__text_image__r3/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__windsurf__T02__text_image__r3/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__windsurf__T02__text_image__r3/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (13x13px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (114x17px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 113.546875,
+            "h": 17
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (70x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 69.875,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Điều khoản dịch vụ",
+          "ratio": 3.66,
+          "tag": "A"
+        },
+        {
+          "text": "Chính sách quyền riêng tư",
+          "ratio": 3.66,
+          "tag": "A"
+        },
+        {
+          "text": "Đăng nhập",
+          "ratio": 3.66,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 16,
+        "top": 32,
+        "width": 343,
+        "height": 859
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (13x13px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (122x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 122.28125,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (166x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 166.296875,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (70x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 69.875,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Điều khoản dịch vụ",
+          "ratio": 3.66,
+          "tag": "A"
+        },
+        {
+          "text": "Chính sách quyền riêng tư",
+          "ratio": 3.66,
+          "tag": "A"
+        },
+        {
+          "text": "Đăng nhập",
+          "ratio": 3.66,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 144,
+        "top": 57,
+        "width": 480,
+        "height": 911
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (13x13px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (122x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 122.28125,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (166x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 166.296875,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (70x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 69.875,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Điều khoản dịch vụ",
+          "ratio": 3.66,
+          "tag": "A"
+        },
+        {
+          "text": "Chính sách quyền riêng tư",
+          "ratio": 3.66,
+          "tag": "A"
+        },
+        {
+          "text": "Đăng nhập",
+          "ratio": 3.66,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 460,
+        "top": 20,
+        "width": 520,
+        "height": 979
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

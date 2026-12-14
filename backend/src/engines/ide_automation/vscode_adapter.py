@@ -46,6 +46,7 @@ class VSCodeAdapter(BaseIDEAdapter):
         )
         self._watcher_stop_event = threading.Event()
         self._watcher_thread: Optional[threading.Thread] = None
+        self._static_complete_streak: int = 0
 
     # ------------------------------------------------------------------
     # 1. Dò tìm đường dẫn thực thi Code.exe
@@ -155,6 +156,7 @@ class VSCodeAdapter(BaseIDEAdapter):
             str(exe),
             "--new-window",
             "--disable-workspace-trust",
+            "--disable-updates",
             "--force-renderer-accessibility",
             str(resolved_workspace),
         ]
@@ -790,6 +792,7 @@ class VSCodeAdapter(BaseIDEAdapter):
         self.capture_window_screenshot(after_file)
         logger.info(f"Đã chụp ảnh sau khi gửi lệnh lưu tại: {after_file}")
 
+        self._static_complete_streak = 0
         # 8. Bật luồng nền xử lý tự động các hộp thoại xác nhận (Allow/Skip lệnh terminal hoặc thư mục ngoài)
         self._start_confirmation_watcher()
 
@@ -845,11 +848,12 @@ class VSCodeAdapter(BaseIDEAdapter):
             hwnd = self.window.handle
             rect = win32gui.GetWindowRect(hwnd)
             w = max(rect[2] - rect[0], 1)
+            h = max(rect[3] - rect[1], 1)
             root_win = self.window
             if threading.current_thread() is not threading.main_thread():
                 root_win = Desktop(backend="uia").window(handle=hwnd).wrapper_object()
             btns = self._find_uia_elements(
-                control_types=("Button",),
+                control_types=("Button", "SplitButton", "MenuItem"),
                 name_keywords=("allow", "skip"),
                 root_win=root_win,
             )
@@ -859,10 +863,15 @@ class VSCodeAdapter(BaseIDEAdapter):
             for btn in btns:
                 try:
                     brect = btn.rectangle()
-                    if brect.left < rect[0] + int(w * 0.50) or not btn.is_visible() or not btn.is_enabled():
+                    if (
+                        brect.left < rect[0] + int(w * 0.68)
+                        or brect.top < rect[1] + int(h * 0.30)
+                        or not btn.is_visible()
+                        or not btn.is_enabled()
+                    ):
                         continue
                     name = (btn.element_info.name or "").strip().lower()
-                    if name == "allow" or name.startswith("allow "):
+                    if name == "allow" or name.startswith("allow ") or name.startswith("allow("):
                         has_allow = True
                     elif name == "skip" or name.startswith("skip(") or name.startswith("skip ("):
                         skip_btn = btn
@@ -872,7 +881,7 @@ class VSCodeAdapter(BaseIDEAdapter):
                 except Exception:
                     continue
 
-            if has_allow and skip_btn is not None:
+            if skip_btn is not None and (has_allow or skip_exact):
                 logger.info(
                     f"Phát hiện Copilot Agent đang chờ xác nhận ('{skip_btn.element_info.name}') "
                     "-> tự động bấm Skip để tiếp tục/hoàn tất."
@@ -891,10 +900,11 @@ class VSCodeAdapter(BaseIDEAdapter):
         return False
 
     def _has_stop_or_busy_ui_indicator(self) -> bool:
-        """Kiểm tra UIA xem Copilot Agent có đang hiển thị nút Stop/Cancel hay không."""
+        """Kiểm tra UIA xem Copilot Agent có đang hiển thị nút Stop/Cancel ở khung chat phải hay không."""
         try:
             rect = win32gui.GetWindowRect(self.window.handle)
             w = max(rect[2] - rect[0], 1)
+            h = max(rect[3] - rect[1], 1)
             btns = self._find_uia_elements(
                 control_types=("Button",),
                 name_keywords=("cancel", "stop"),
@@ -903,8 +913,17 @@ class VSCodeAdapter(BaseIDEAdapter):
             for btn in btns:
                 try:
                     brect = btn.rectangle()
-                    if brect.left >= rect[0] + int(w * 0.50) and btn.is_visible() and btn.is_enabled():
+                    # Chỉ xét nút Cancel/Stop nằm trong khu vực ô nhập Copilot Chat (góc dưới phải)
+                    # để tránh khớp nhầm nút 'Stop Sharing with Agent' của Simple Browser ở thanh trên!
+                    if (
+                        brect.left >= rect[0] + int(w * 0.72)
+                        and brect.top >= rect[1] + int(h * 0.65)
+                        and btn.is_visible()
+                        and btn.is_enabled()
+                    ):
                         name = (btn.element_info.name or "").strip().lower()
+                        if any(excl in name for excl in ("sharing", "debug", "server", "task", "browser")):
+                            continue
                         if (
                             name in ("cancel", "stop", "cancel request", "stop generating")
                             or name.startswith("cancel (")
@@ -919,21 +938,77 @@ class VSCodeAdapter(BaseIDEAdapter):
             pass
         return False
 
-    def is_agent_busy(self) -> bool:
-        """Phát hiện Copilot Agent đang suy luận/sinh code bằng kết hợp UIA và Visual RMS Diff."""
-        ensure_interactive_desktop()
-        if self.window is None:
+    def _has_idle_send_button(self) -> bool:
+        """Kiểm tra nút Send ở góc dưới phải Copilot Chat có đang sẵn sàng (không còn nút Stop) hay không."""
+        try:
+            rect = win32gui.GetWindowRect(self.window.handle)
+            w = max(rect[2] - rect[0], 1)
+            h = max(rect[3] - rect[1], 1)
+            btns = self._find_uia_elements(
+                control_types=("Button",),
+                name_keywords=("send",),
+                max_nodes=800,
+            )
+            for btn in btns:
+                try:
+                    brect = btn.rectangle()
+                    if (
+                        brect.left >= rect[0] + int(w * 0.72)
+                        and brect.top >= rect[1] + int(h * 0.72)
+                        and btn.is_visible()
+                    ):
+                        name = (btn.element_info.name or "").strip().lower()
+                        if name == "send" or name.startswith("send (") or name.startswith("send and "):
+                            return True
+                except Exception:
+                    continue
+        except Exception:
+            pass
+        return False
+
+    def _all_core_web_files_ready(self) -> bool:
+        """Kiểm tra xem cả 3 file cốt lõi index.html, style.css, script.js đã được sinh đầy đủ chưa."""
+        if not self.workspace_dir:
+            return False
+        try:
+            for fname in ("index.html", "style.css", "script.js"):
+                fpath = self.workspace_dir / fname
+                if not fpath.is_file() or fpath.stat().st_size < 80:
+                    return False
+            return True
+        except Exception:
             return False
 
-        # 1. Xử lý nếu Copilot đang tạm dừng chờ bấm Allow/Skip lệnh terminal kiểm thử
-        if self._handle_pending_confirmation_if_any():
-            return True
+    def _has_keep_changes_button(self) -> bool:
+        """Kiểm tra nút Keep / Accept của Copilot có đang hiển thị (chứng tỏ đã hoàn tất chỉnh sửa file)."""
+        try:
+            rect = win32gui.GetWindowRect(self.window.handle)
+            w = max(rect[2] - rect[0], 1)
+            btns = self._find_uia_elements(
+                control_types=("Button",),
+                name_keywords=("keep", "accept"),
+                max_nodes=800,
+            )
+            for btn in btns:
+                try:
+                    brect = btn.rectangle()
+                    if brect.left < rect[0] + int(w * 0.65) or not btn.is_visible() or not btn.is_enabled():
+                        continue
+                    name = (btn.element_info.name or "").strip().lower()
+                    if (
+                        name in ("keep", "keep all", "accept", "accept all", "keep changes")
+                        or name.startswith("keep (")
+                        or name.startswith("keep all")
+                    ):
+                        return True
+                except Exception:
+                    continue
+        except Exception:
+            pass
+        return False
 
-        # 2. Kiểm tra nút Cancel/Stop qua UIA
-        if self._has_stop_or_busy_ui_indicator():
-            return True
-
-        # 3. Đo biến thiên hình ảnh trên vùng phản hồi Copilot (loại trừ ô nhập có con trỏ nhấp nháy ở dưới)
+    def _measure_chat_visual_rms(self) -> float:
+        """Đo biến thiên hình ảnh (RMS diff) trên khung phản hồi Copilot trong 1.2 giây."""
         p1: Optional[Path] = None
         p2: Optional[Path] = None
         try:
@@ -950,27 +1025,67 @@ class VSCodeAdapter(BaseIDEAdapter):
                 im2 = img2.convert("RGB")
 
             w, h = im1.size
-            crop_box = (int(w * 0.75), int(h * 0.10), w, int(h * 0.80))
+            crop_box = (int(w * 0.75), int(h * 0.10), w, int(h * 0.70))
             panel1 = im1.crop(crop_box)
             panel2 = im2.crop(crop_box)
 
             diff = ImageChops.difference(panel1, panel2)
             stat = ImageStat.Stat(diff)
-            rms = sum(stat.rms) / max(len(stat.rms), 1)
-
-            is_busy = rms > 0.8
-            logger.debug(
-                f"VS Code is_agent_busy: visual RMS diff = {rms:.3f} -> busy = {is_busy}"
-            )
-            return is_busy
+            return float(sum(stat.rms) / max(len(stat.rms), 1))
         except Exception as e:
-            logger.warning(f"Lỗi khi kiểm tra VS Code is_agent_busy: {e}")
-            return False
+            logger.warning(f"Lỗi đo Visual RMS trên VS Code: {e}")
+            return 0.0
         finally:
             if p1 is not None:
                 p1.unlink(missing_ok=True)
             if p2 is not None:
                 p2.unlink(missing_ok=True)
+
+    def is_agent_busy(self) -> bool:
+        """Phát hiện Copilot Agent đang suy luận/sinh code bằng kết hợp UIA và Visual RMS Diff."""
+        ensure_interactive_desktop()
+        if self.window is None:
+            return False
+
+        # 1. Xử lý nếu Copilot đang tạm dừng chờ bấm Allow/Skip lệnh terminal/browser kiểm thử
+        if self._handle_pending_confirmation_if_any():
+            self._static_complete_streak = 0
+            return True
+
+        # 2. Kiểm tra nút Cancel/Stop qua UIA (chỉ trong vùng Copilot Chat dưới phải)
+        if self._has_stop_or_busy_ui_indicator():
+            # Nếu cả 3 file index.html/style.css/script.js đã có đủ, nút Keep đã hiện
+            # VÀ vùng Chat đứng im hoàn toàn (đang bị khựng ở hộp thoại xác nhận phụ như Open Browser / pwsh)
+            if self._all_core_web_files_ready() and self._has_keep_changes_button():
+                rms = self._measure_chat_visual_rms()
+                if rms < 1.2:
+                    self._static_complete_streak += 1
+                    logger.info(
+                        f"Copilot đã sinh đủ 3 file & hiện nút Keep, màn hình tĩnh (RMS={rms:.3f}) "
+                        f"[{self._static_complete_streak}/3]."
+                    )
+                    if self._static_complete_streak >= 3:
+                        logger.info(
+                            "Xác nhận Copilot đã hoàn tất sinh code (chỉ đang chờ xác nhận công cụ phụ) -> kết thúc chờ!"
+                        )
+                        return False
+                    return True
+            self._static_complete_streak = 0
+            return True
+
+        # 3. Nếu đã hiện nút Send (không còn nút Cancel/Stop và không có xác nhận chờ) -> đã xong hẳn
+        if self._has_idle_send_button():
+            self._static_complete_streak = 0
+            logger.debug("VS Code UIA xác nhận nút Send đã hiện lại (không còn nút Cancel/Stop) -> busy = False")
+            return False
+
+        # 4. Đo biến thiên hình ảnh trên vùng phản hồi Copilot
+        rms = self._measure_chat_visual_rms()
+        is_busy = rms > 0.8
+        logger.debug(
+            f"VS Code is_agent_busy: visual RMS diff = {rms:.3f} -> busy = {is_busy}"
+        )
+        return is_busy
 
     # ------------------------------------------------------------------
     # 8. Chấp nhận thay đổi (Keep / Accept) & Lưu toàn bộ file xuống đĩa

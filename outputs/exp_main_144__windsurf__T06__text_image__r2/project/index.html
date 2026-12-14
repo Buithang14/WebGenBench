@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ người dùng & Cài đặt tài khoản</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Hồ sơ người dùng & Cài đặt tài khoản</h1>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <nav class="nav">
+                    <button class="nav-item active" data-tab="profile">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 10a4 4 0 100-8 4 4 0 000 8z"/>
+                            <path d="M10 12c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5z"/>
+                        </svg>
+                        Thông tin chung
+                    </button>
+                    <button class="nav-item" data-tab="security">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="14" height="8" rx="2"/>
+                            <path d="M7 11V7a3 3 0 016 0v4"/>
+                        </svg>
+                        Bảo mật
+                    </button>
+                    <button class="nav-item" data-tab="notifications">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 2a7 7 0 00-7 7v3l-2 2v2h18v-2l-2-2V9a7 7 0 00-7-7z"/>
+                            <path d="M8 17a2 2 0 004 0"/>
+                        </svg>
+                        Thông báo
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content">
+                <!-- Profile Tab -->
+                <div class="tab-content active" id="profile">
+                    <div class="profile-header">
+                        <div class="avatar-section">
+                            <div class="avatar">
+                                <img id="avatar-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect fill='%234F46E5' width='120' height='120' rx='60'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='48' font-family='Arial, sans-serif'%3EJD%3C/text%3E%3C/svg%3E" alt="Avatar">
+                            </div>
+                            <div class="avatar-info">
+                                <h2 id="display-name">Johnathan Doe</h2>
+                                <p id="display-title">Senior AI Engineer & Benchmark Lead</p>
+                            </div>
+                        </div>
+                        <button class="btn-change-avatar" id="change-avatar-btn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2.5 8h11M9.5 4l4 4-4 4"/>
+                            </svg>
+                            Đổi ảnh
+                        </button>
+                        <input type="file" id="avatar-input" accept="image/*" hidden>
+                    </div>
+
+                    <form class="profile-form" id="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first-name">Họ</label>
+                                <input type="text" id="first-name" name="firstName" value="Johnathan" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name">Tên</label>
+                                <input type="text" id="last-name" name="lastName" value="Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" value="johnathan.doe@benchmark-ai.org" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="job-title">Tiêu đề công việc</label>
+                            <input type="text" id="job-title" name="jobTitle" value="Senior AI Engineer & Benchmark Lead">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="timezone">Múi giờ</label>
+                            <select id="timezone" name="timezone">
+                                <option value="GMT+07:00" selected>GMT+07:00 (Hanoi, Bangkok, Jakarta)</option>
+                                <option value="GMT+08:00">GMT+08:00 (Beijing, Singapore, Hong Kong)</option>
+                                <option value="GMT+09:00">GMT+09:00 (Tokyo, Seoul)</option>
+                                <option value="UTC">UTC (Universal Coordinated Time)</option>
+                                <option value="GMT-05:00">GMT-05:00 (New York, Toronto)</option>
+                                <option value="GMT-08:00">GMT-08:00 (Los Angeles, San Francisco)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bio">Giới thiệu bản thân</label>
+                            <textarea id="bio" name="bio" rows="4" placeholder="Nhập giới thiệu về bản thân..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancel-btn">Hủy</button>
+                            <button type="submit" class="btn btn-primary" id="save-btn">Lưu thay đổi</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Security Tab -->
+                <div class="tab-content" id="security">
+                    <h2>Bảo mật</h2>
+                    <p class="placeholder-text">Cài đặt bảo mật sẽ được hiển thị ở đây.</p>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div class="tab-content" id="notifications">
+                    <h2>Thông báo</h2>
+                    <p class="placeholder-text">Cài đặt thông báo sẽ được hiển thị ở đây.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 2a8 8 0 100 16 8 8 0 000-16z"/>
+            <path d="M7 10l2 2 4-4"/>
+        </svg>
+        <span>Đã lưu thay đổi thành công!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

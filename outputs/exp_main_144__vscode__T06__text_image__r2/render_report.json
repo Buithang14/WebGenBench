@@ -1,0 +1,78 @@
+{
+  "run_id": "exp_main_144__vscode__T06__text_image__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:60463/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T06__text_image__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T06__text_image__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T06__text_image__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Senior AI Engineer & Benchmark",
+          "ratio": 1.28,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 33,
+        "top": 289,
+        "width": 309,
+        "height": 554
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Senior AI Engineer & Benchmark",
+          "ratio": 2.61,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 57,
+        "top": 425,
+        "width": 654,
+        "height": 396
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Senior AI Engineer & Benchmark",
+          "ratio": 2.61,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 341,
+        "top": 363,
+        "width": 758,
+        "height": 396
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

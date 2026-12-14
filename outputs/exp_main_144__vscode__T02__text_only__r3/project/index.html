@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo tài khoản</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="registration-card" aria-labelledby="form-title">
+      <div class="card-heading">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M12 12a4.25 4.25 0 1 0 0-8.5A4.25 4.25 0 0 0 12 12Zm-7 8.5c.43-3.82 3.18-6.25 7-6.25s6.57 2.43 7 6.25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="eyebrow">Thành viên mới</p>
+        <h1 id="form-title">Tạo tài khoản</h1>
+        <p class="subtitle">Điền thông tin bên dưới để bắt đầu.</p>
+      </div>
+
+      <form id="registrationForm" novalidate>
+        <div class="field-group">
+          <label for="fullName">Họ và tên</label>
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 7c.42-3.6 3.1-5.8 7-5.8s6.58 2.2 7 5.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="fullName" name="fullName" type="text" placeholder="Nguyễn Văn An" autocomplete="name">
+          </div>
+          <p class="error-message" id="fullNameError"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="email">Email</label>
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m5 7 7 6 7-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email">
+          </div>
+          <p class="error-message" id="emailError"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Mật khẩu</label>
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="password" name="password" type="password" placeholder="Ít nhất 8 ký tự" autocomplete="new-password">
+            <button class="toggle-password" type="button" data-target="password" aria-label="Hiện mật khẩu" aria-pressed="false">
+              <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 7.2A9.8 9.8 0 0 1 12 7c6 0 9.5 5 9.5 5a14.8 14.8 0 0 1-2.2 2.6M7.2 7.7C4.2 9.4 2.5 12 2.5 12s3.5 5 9.5 5c1.1 0 2.1-.2 3-.4M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <p class="error-message" id="passwordError"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="confirmPassword">Xác nhận mật khẩu</label>
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
+            <button class="toggle-password" type="button" data-target="confirmPassword" aria-label="Hiện mật khẩu xác nhận" aria-pressed="false">
+              <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 7.2A9.8 9.8 0 0 1 12 7c6 0 9.5 5 9.5 5a14.8 14.8 0 0 1-2.2 2.6M7.2 7.7C4.2 9.4 2.5 12 2.5 12s3.5 5 9.5 5c1.1 0 2.1-.2 3-.4M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <p class="error-message" id="confirmPasswordError"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="phone">Số điện thoại</label>
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 3.5h3l1.2 4-2 1.7c1.1 2.4 3 4.3 5.4 5.4l1.7-2 4 1.2v3c0 2.1-1.7 3.7-3.8 3.7C10.2 20.2 3.8 13.8 3.7 7.3c0-2.1 1.6-3.8 3.7-3.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <input id="phone" name="phone" type="tel" placeholder="0912 345 678" autocomplete="tel">
+          </div>
+          <p class="error-message" id="phoneError"></p>
+        </div>
+
+        <div class="agreement-wrap">
+          <label class="checkbox-label" for="agreement">
+            <input id="agreement" name="agreement" type="checkbox">
+            <span class="custom-checkbox" aria-hidden="true">
+              <svg viewBox="0 0 12 10"><path d="m1 5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>Tôi đồng ý với <a href="#" aria-label="Điều khoản dịch vụ">Điều khoản dịch vụ</a> và <a href="#" aria-label="Chính sách quyền riêng tư">Chính sách quyền riêng tư</a>.</span>
+          </label>
+          <p class="error-message" id="agreementError"></p>
+        </div>
+
+        <button class="submit-button" type="submit">
+          <span>Đăng Ký Ngay</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <p class="success-message" id="successMessage" role="status">Đăng ký thành công! Chào mừng bạn.</p>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+{
+  "run_id": "exp_main_144__vscode__T03__text_only__r3",
+  "task_id": "T03",
+  "total_score": 91.55,
+  "weights": {
+    "html_validity": 0.15,
+    "accessibility": 0.2,
+    "responsive": 0.2,
+    "design_similarity": 0.25,
+    "code_quality": 0.1,
+    "runtime_cleanliness": 0.1
+  },
+  "metrics": {
+    "html_validity": {
+      "score": 100.0,
+      "weight": 0.15,
+      "weighted_contribution": 15.0,
+      "raw_value": {
+        "has_doctype": true,
+        "has_lang": true,
+        "has_charset": true,
+        "has_viewport": true,
+        "has_title": true,
+        "duplicate_ids": [],
+        "semantic_tags_found": [
+          "main",
+          "section",
+          "header",
+          "article",
+          "nav"
+        ]
+      },
+      "issues": []
+    },
+    "accessibility": {
+      "score": 85.0,
+      "weight": 0.2,
+      "weighted_contribution": 17.0,
+      "raw_value": {
+        "total_inputs": 1,
+        "unlabeled_inputs_count": 0,
+        "total_images": 0,
+        "missing_alt_images_count": 0,
+        "total_buttons": 4,
+        "has_h1": true,
+        "aria_elements_count": 5
+      },
+      "issues": [
+        "[Kích thước vùng bấm] Vùng bấm tương tác quá nhỏ (328x19px < 24x24px chuẩn WCAG) tại INPUT#searchInput",
+        "[Trạng thái tương tác] Nút điều khiển hiển thị icon mâu thuẫn (không rõ trạng thái).",
+        "[Độ tương phản thấp] Text 'TỔNG QUAN' có tỷ lệ 2.79:1 (< 4.5:1 chuẩn WCAG AA)",
+        "[Độ tương phản thấp] Text 'Cập nhật mới nhất hôm nay' có tỷ lệ 2.64:1 (< 4.5:1 chuẩn WCAG AA)"
+      ]
+    },
+    "responsive": {
+      "score": 95.0,
+      "weight": 0.2,
+      "weighted_contribution": 19.0,
+      "raw_value": {
+        "has_media_query": true,
+        "has_flex": true,
+        "has_grid": true,
+        "viewports_evaluated": [
+          "375",
+          "768",
+          "1440"
+        ]
+      },
+      "issues": [
+        "[Lỗi hiển thị icon] Nút điều khiển hiển thị đồng thời 2 icon tại BUTTON.period-button"
+      ]
+    },
+    "design_similarity": {
+      "score": 89.18,
+      "weight": 0.25,
+      "weighted_contribution": 22.3,
+      "raw_value": {
+        "full_frame_score": 90.14,
+        "roi_ssim": 72.86,
+        "roi_hist": 99.87,
+        "roi_aspect_ratio_sim": 100.0,
+        "roi_composite_score": 88.77,
+        "card_bbox_detected": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        }
+      },
+      "issues": [
+        "Cấu trúc nội dung chi tiết trong Card có sự khác biệt (ROI SSIM: 72.9%)."
+      ]
+    },
+    "code_quality": {
+      "score": 82.5,
+      "weight": 0.1,
+      "weighted_contribution": 8.25,
+      "raw_value": {
+        "has_html": true,
+        "has_css": true,
+        "has_js": true,
+        "inline_styles_count": 0,
+        "inline_events_count": 0,
+        "has_css_vars": true,
+        "has_event_listener": true
+      },
+      "issues": [
+        "JavaScript nên sử dụng đầy đủ addEventListener và kiểm tra tính hợp lệ dữ liệu.",
+        "[Lỗi điều khiển trạng thái] Nút điều khiển hiển thị đồng thời 2 icon tại BUTTON.period-button."
+      ]
+    },
+    "runtime_cleanliness": {
+      "score": 100.0,
+      "weight": 0.1,
+      "weighted_contribution": 10.0,
+      "raw_value": {
+        "page_errors_count": 0,
+        "console_errors_count": 0,
+        "failed_requests_count": 0,
+        "console_warnings_count": 0
+      },
+      "issues": []
+    }
+  }
+}

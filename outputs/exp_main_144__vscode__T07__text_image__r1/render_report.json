@@ -1,0 +1,78 @@
+{
+  "run_id": "exp_main_144__vscode__T07__text_image__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:65401/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T07__text_image__r1/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T07__text_image__r1/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T07__text_image__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Cảm ơn bạn đã mua hàng. Đơn hà",
+          "ratio": 4.42,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 11,
+        "top": 139,
+        "width": 353,
+        "height": 451
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Cảm ơn bạn đã mua hàng. Đơn hà",
+          "ratio": 4.42,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 25,
+        "top": 141,
+        "width": 400,
+        "height": 450
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Cảm ơn bạn đã mua hàng. Đơn hà",
+          "ratio": 4.42,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 244,
+        "top": 141,
+        "width": 556,
+        "height": 450
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

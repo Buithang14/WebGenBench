@@ -107,6 +107,7 @@ class CursorAdapter(BaseIDEAdapter):
             str(exe),
             "--classic",
             "--new-window",
+            "--disable-updates",
             "--force-renderer-accessibility",
             str(resolved_workspace),
         ]
@@ -288,16 +289,16 @@ class CursorAdapter(BaseIDEAdapter):
             else:
                 # Classic Editor mode:
                 # Nhấp nút '+' (New Agent) ở header panel chat để luôn mở phiên chat sạch mới
-                plus_x = int(w * 0.956)
-                plus_y = 70
+                plus_x = int(w * 0.932)
+                plus_y = 72
                 lParam_plus = (plus_y << 16) | (plus_x & 0xFFFF)
                 win32gui.PostMessage(target_hwnd, win32con.WM_LBUTTONDOWN, win32con.MK_LBUTTON, lParam_plus)
                 time.sleep(0.05)
                 win32gui.PostMessage(target_hwnd, win32con.WM_LBUTTONUP, 0, lParam_plus)
-                time.sleep(0.5)
+                time.sleep(0.6)
 
                 rel_x = int(w * 0.87)
-                rel_y = int(h_len * 0.18)
+                rel_y = int(h_len * 0.89)
 
             # 1. Click vào ô nhập liệu qua PostMessage
             lParam = (rel_y << 16) | (rel_x & 0xFFFF)

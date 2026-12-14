@@ -1,0 +1,170 @@
+{
+  "run_id": "exp_main_144__vscode__T04__text_only__r3",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:58654/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T04__text_only__r3/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T04__text_only__r3/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T04__text_only__r3/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Bộ sưu tập",
+          "ratio": 4.37,
+          "tag": "A"
+        },
+        {
+          "text": "Về chúng tôi",
+          "ratio": 4.37,
+          "tag": "A"
+        },
+        {
+          "text": "BỘ SƯU TẬP MỚI",
+          "ratio": 3.54,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn lựa tinh tế cho phong các",
+          "ratio": 4.37,
+          "tag": "P"
+        },
+        {
+          "text": "Đồ điện tử",
+          "ratio": 4.37,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và P",
+          "message": "Phần tử bị chồng lấn tọa độ (54px)",
+          "details": {
+            "el1": "",
+            "el2": "hero-copy"
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Bộ sưu tập",
+          "ratio": 4.37,
+          "tag": "A"
+        },
+        {
+          "text": "Về chúng tôi",
+          "ratio": 4.37,
+          "tag": "A"
+        },
+        {
+          "text": "BỘ SƯU TẬP MỚI",
+          "ratio": 3.54,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn lựa tinh tế cho phong các",
+          "ratio": 4.37,
+          "tag": "P"
+        },
+        {
+          "text": "Đồ điện tử",
+          "ratio": 4.37,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và P",
+          "message": "Phần tử bị chồng lấn tọa độ (54px)",
+          "details": {
+            "el1": "",
+            "el2": "hero-copy"
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.active",
+          "message": "Vùng bấm tương tác quá nhỏ (65x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 64.984375,
+            "h": 18
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (73x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 72.828125,
+            "h": 18
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (84x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 84.1875,
+            "h": 18
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Bộ sưu tập",
+          "ratio": 4.37,
+          "tag": "A"
+        },
+        {
+          "text": "Về chúng tôi",
+          "ratio": 4.37,
+          "tag": "A"
+        },
+        {
+          "text": "BỘ SƯU TẬP MỚI",
+          "ratio": 3.54,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn lựa tinh tế cho phong các",
+          "ratio": 4.37,
+          "tag": "P"
+        },
+        {
+          "text": "Đồ điện tử",
+          "ratio": 4.37,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

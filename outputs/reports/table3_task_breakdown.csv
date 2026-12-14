@@ -1,0 +1,9 @@
+﻿Task ID,Tên bài toán,Tổng N,Cursor (Mean ± SD),Cursor (N),Windsurf (Mean ± SD),Windsurf (N),Visual Studio Code (Mean ± SD),Visual Studio Code (N),Trung bình chung (Mean ± SD)
+T01,Giao diện đăng nhập hiện đại,14,95.23 ± 0.62,2,91.03 ± 2.95,6,94.00 ± 2.36,6,92.90 ± 2.92
+T02,Biểu mẫu đăng ký thành viên đa trường,12,N/A,0,83.89 ± 2.51,6,92.87 ± 0.97,6,88.38 ± 5.03
+T03,Bảng điều khiển phân tích số liệu KPI,12,N/A,0,82.04 ± 4.67,6,90.42 ± 2.17,6,86.23 ± 5.58
+T04,Lưới danh sách sản phẩm thương mại điện tử,11,N/A,0,84.16 ± 0.91,5,87.44 ± 1.03,6,85.95 ± 1.95
+T05,Bảng giá dịch vụ và so sánh các gói cước,12,N/A,0,84.98 ± 1.16,6,91.56 ± 0.66,6,88.27 ± 3.56
+T06,Hồ sơ người dùng và cài đặt tài khoản,12,N/A,0,88.00 ± 2.50,6,94.22 ± 1.20,6,91.11 ± 3.75
+T07,Quy trình đặt hàng và thanh toán đa bước,12,N/A,0,85.11 ± 1.48,6,95.06 ± 0.85,6,90.08 ± 5.32
+T08,Trang đích giới thiệu sản phẩm công nghệ,8,N/A,0,91.04 ± 4.09,2,89.36 ± 4.77,6,89.78 ± 4.39

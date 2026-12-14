@@ -1,0 +1,150 @@
+{
+  "run_id": "exp_main_144__vscode__T03__text_only__r3",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:58300/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T03__text_only__r3/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T03__text_only__r3/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T03__text_only__r3/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (242x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 241.78125,
+            "h": 18
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "TỔNG QUAN",
+          "ratio": 2.79,
+          "tag": "P"
+        },
+        {
+          "text": "Cập nhật mới nhất hôm nay",
+          "ratio": 2.64,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "MULTIPLE_VISIBLE_ICONS",
+          "target": "BUTTON.period-button",
+          "message": "Nút điều khiển hiển thị đồng thời 2 icon",
+          "details": [
+            {
+              "tag": "svg",
+              "className": {},
+              "w": 16,
+              "h": 16,
+              "top": 122
+            },
+            {
+              "tag": "svg",
+              "className": "period-chevron",
+              "w": 14,
+              "h": 16,
+              "top": 122
+            }
+          ]
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (220x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 220.40625,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "TỔNG QUAN",
+          "ratio": 2.79,
+          "tag": "P"
+        },
+        {
+          "text": "Cập nhật mới nhất hôm nay",
+          "ratio": 2.64,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "MULTIPLE_VISIBLE_ICONS",
+          "target": "BUTTON.period-button",
+          "message": "Nút điều khiển hiển thị đồng thời 2 icon",
+          "details": [
+            {
+              "tag": "svg",
+              "className": {},
+              "w": 16,
+              "h": 16,
+              "top": 122
+            },
+            {
+              "tag": "svg",
+              "className": "period-chevron",
+              "w": 14,
+              "h": 16,
+              "top": 122
+            }
+          ]
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (328x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 328.21875,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "TỔNG QUAN",
+          "ratio": 2.79,
+          "tag": "P"
+        },
+        {
+          "text": "Cập nhật mới nhất hôm nay",
+          "ratio": 2.64,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

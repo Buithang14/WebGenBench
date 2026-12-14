@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quy trình thanh toán đa bước</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="checkout-wrapper">
+            <!-- Left Column - Checkout Form -->
+            <div class="checkout-form">
+                <!-- Stepper Indicator -->
+                <div class="stepper">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Địa chỉ nhận hàng</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Thanh toán</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Hoàn tất</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Shipping Address -->
+                <div class="form-step active" data-step="1">
+                    <h2>Thông tin người nhận</h2>
+                    <form id="shipping-form">
+                        <div class="form-group">
+                            <label for="fullName">Họ tên *</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Nhập họ tên của bạn" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Số điện thoại *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Nhập số điện thoại" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Địa chỉ nhận hàng *</label>
+                            <input type="text" id="address" name="address" placeholder="Nhập địa chỉ nhận hàng" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Ghi chú giao hàng</label>
+                            <textarea id="notes" name="notes" rows="3" placeholder="Ví dụ: Giao hàng giờ hành chính..."></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2: Payment Method -->
+                <div class="form-step" data-step="2">
+                    <h2>Phương thức thanh toán</h2>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="credit-card" checked>
+                            <div class="payment-card">
+                                <div class="payment-icon">💳</div>
+                                <div class="payment-info">
+                                    <span class="payment-title">Thẻ tín dụng / Ghi nợ</span>
+                                    <span class="payment-desc">Visa, Mastercard, JCB</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="e-wallet">
+                            <div class="payment-card">
+                                <div class="payment-icon">📱</div>
+                                <div class="payment-info">
+                                    <span class="payment-title">Ví điện tử</span>
+                                    <span class="payment-desc">Momo, ZaloPay, ShopeePay</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="cod">
+                            <div class="payment-card">
+                                <div class="payment-icon">💵</div>
+                                <div class="payment-info">
+                                    <span class="payment-title">Thanh toán khi nhận hàng (COD)</span>
+                                    <span class="payment-desc">Tiền mặt khi giao hàng</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Credit Card Form -->
+                    <div class="credit-card-form" id="creditCardForm">
+                        <h3>Thông tin thẻ</h3>
+                        <div class="form-group">
+                            <label for="cardNumber">Số thẻ *</label>
+                            <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Ngày hết hạn *</label>
+                                <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5">
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV *</label>
+                                <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4">
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardName">Tên trên thẻ *</label>
+                            <input type="text" id="cardName" name="cardName" placeholder="NGUYEN VAN A">
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Complete -->
+                <div class="form-step" data-step="3">
+                    <div class="success-content">
+                        <div class="success-icon">✓</div>
+                        <h2>Đặt hàng thành công!</h2>
+                        <p>Cảm ơn bạn đã đặt hàng. Đơn hàng của bạn đang được xử lý.</p>
+                        <div class="order-summary-mini">
+                            <p><strong>Mã đơn hàng:</strong> #ORD-2024-001234</p>
+                            <p><strong>Thời gian đặt:</strong> <span id="orderTime"></span></p>
+                        </div>
+                        <button class="btn-primary" onclick="location.reload()">Tiếp tục mua sắm</button>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-navigation" id="formNavigation">
+                    <button type="button" class="btn-secondary" id="prevBtn" disabled>Quay lại</button>
+                    <button type="button" class="btn-primary" id="nextBtn">Tiếp tục</button>
+                </div>
+            </div>
+
+            <!-- Right Column - Order Summary -->
+            <div class="order-summary">
+                <h2>Tóm tắt đơn hàng</h2>
+                <div class="order-items">
+                    <div class="order-item">
+                        <div class="item-image">
+                            <div class="placeholder-image">📦</div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">Áo thun nam Basic</div>
+                            <div class="item-variant">Màu: Đen / Size: L</div>
+                            <div class="item-quantity">Số lượng: 2</div>
+                        </div>
+                        <div class="item-price">450.000đ</div>
+                    </div>
+                    <div class="order-item">
+                        <div class="item-image">
+                            <div class="placeholder-image">👟</div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">Giày sneaker thể thao</div>
+                            <div class="item-variant">Màu: Trắng / Size: 42</div>
+                            <div class="item-quantity">Số lượng: 1</div>
+                        </div>
+                        <div class="item-price">890.000đ</div>
+                    </div>
+                    <div class="order-item">
+                        <div class="item-image">
+                            <div class="placeholder-image">🎒</div>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">Ba lô du lịch</div>
+                            <div class="item-variant">Màu: Xám / Size: M</div>
+                            <div class="item-quantity">Số lượng: 1</div>
+                        </div>
+                        <div class="item-price">320.000đ</div>
+                    </div>
+                </div>
+
+                <div class="order-totals">
+                    <div class="total-row">
+                        <span>Tạm tính</span>
+                        <span>1.660.000đ</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Phí vận chuyển</span>
+                        <span>30.000đ</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Thuế (10%)</span>
+                        <span>166.000đ</span>
+                    </div>
+                    <div class="total-row total-row-final">
+                        <span>Tổng tiền</span>
+                        <span>1.856.000đ</span>
+                    </div>
+                </div>
+
+                <div class="promo-code">
+                    <input type="text" placeholder="Nhập mã giảm giá">
+                    <button type="button">Áp dụng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

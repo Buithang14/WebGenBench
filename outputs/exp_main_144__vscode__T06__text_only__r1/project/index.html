@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ người dùng</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg>
+        </span>
+        <span>Workspace</span>
+      </a>
+      <button class="topbar-profile" type="button" aria-label="Tài khoản">
+        <img src="https://i.pravatar.cc/80?img=47" alt="Ảnh đại diện">
+      </button>
+    </header>
+
+    <section class="profile-layout">
+      <aside class="settings-sidebar" aria-label="Cài đặt tài khoản">
+        <p class="eyebrow">Cài đặt</p>
+        <nav class="settings-nav">
+          <button class="nav-item active" type="button" data-tab="profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 8a7 7 0 0 0-14 0"/></svg>
+            <span>Thông tin chung</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="security">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <span>Bảo mật</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 20h4"/></svg>
+            <span>Thông báo</span>
+          </button>
+        </nav>
+      </aside>
+
+      <section class="content-card">
+        <div class="tab-panel" id="profile-panel">
+          <div class="card-header">
+            <h1>Thông tin cá nhân</h1>
+            <p>Cập nhật ảnh đại diện và thông tin cá nhân của bạn.</p>
+          </div>
+
+          <form id="profile-form">
+            <div class="avatar-section">
+              <img id="avatar-preview" class="avatar-preview" src="https://i.pravatar.cc/160?img=47" alt="Ảnh đại diện hiện tại">
+              <div class="avatar-actions">
+                <label class="upload-button" for="avatar-input">Đổi ảnh</label>
+                <input id="avatar-input" type="file" accept="image/*" hidden>
+                <p>JPG hoặc PNG. Kích thước tối đa 5MB.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullname">Họ và tên</label>
+                <input id="fullname" name="fullname" type="text" value="Nguyễn Minh Anh" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" value="minhanh.nguyen@example.com" autocomplete="email">
+              </div>
+              <div class="field field-full">
+                <label for="jobtitle">Tiêu đề công việc</label>
+                <input id="jobtitle" name="jobtitle" type="text" value="Product Designer" autocomplete="organization-title">
+              </div>
+              <div class="field field-full">
+                <label for="bio">Giới thiệu bản thân</label>
+                <textarea id="bio" name="bio" rows="5">Tôi là một nhà thiết kế sản phẩm yêu thích tạo ra những trải nghiệm số đơn giản, dễ dùng và giàu cảm hứng.</textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="button button-secondary" id="cancel-button" type="button">Hủy</button>
+              <button class="button button-primary" type="submit">Lưu thay đổi</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tab-panel hidden" id="security-panel">
+          <div class="card-header"><h1>Bảo mật</h1><p>Quản lý mật khẩu và các tùy chọn bảo vệ tài khoản.</p></div>
+          <div class="placeholder-panel"><strong>Mật khẩu</strong><span>Đổi mật khẩu tài khoản của bạn</span><button type="button">Cập nhật</button></div>
+        </div>
+
+        <div class="tab-panel hidden" id="notifications-panel">
+          <div class="card-header"><h1>Thông báo</h1><p>Chọn cách bạn muốn nhận thông báo.</p></div>
+          <div class="placeholder-panel"><strong>Thông báo qua email</strong><span>Nhận bản tin và cập nhật tài khoản</span><button type="button">Thiết lập</button></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+    </span>
+    <span>Đã lưu thay đổi thành công!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

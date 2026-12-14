@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trang đăng nhập tài khoản">
+    <title>Đăng nhập - WebGenBench</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="48" height="48" rx="12" fill="#4F46E5"/>
+                    <path d="M24 12L32 28H16L24 12Z" fill="white"/>
+                    <path d="M16 32H32V36H16V32Z" fill="white"/>
+                </svg>
+            </div>
+            
+            <h1 class="login-title">Đăng nhập tài khoản</h1>
+            <p class="login-subtitle">Chào mừng trở lại! Vui lòng nhập thông tin đăng nhập của bạn.</p>
+            
+            <form id="loginForm" class="login-form" novalidate>
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="email@example.com"
+                        aria-describedby="email-error"
+                        required
+                    >
+                    <span id="email-error" class="error-message" role="alert" aria-live="polite"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Mật khẩu</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Nhập mật khẩu của bạn"
+                            aria-describedby="password-error"
+                            required
+                        >
+                        <button 
+                            type="button" 
+                            class="toggle-password" 
+                            id="togglePassword"
+                            aria-label="Hiện mật khẩu"
+                            aria-pressed="false"
+                        >
+                            <svg class="eye-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 3.5C5.5 3.5 1.75 6.25 0 10C1.75 13.75 5.5 16.5 10 16.5C14.5 16.5 18.25 13.75 20 10C18.25 6.25 14.5 3.5 10 3.5ZM10 14C7.5 14 5.5 12 5.5 10C5.5 8 7.5 6 10 6C12.5 6 14.5 8 14.5 10C14.5 12 12.5 14 10 14ZM10 8C8.75 8 7.75 9 7.75 10C7.75 11 8.75 12 10 12C11.25 12 12.25 11 12.25 10C12.25 9 11.25 8 10 8Z" fill="currentColor"/>
+                            </svg>
+                            <svg class="eye-off-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                                <path d="M10 3.5C5.5 3.5 1.75 6.25 0 10C1.75 13.75 5.5 16.5 10 16.5C14.5 16.5 18.25 13.75 20 10C18.25 6.25 14.5 3.5 10 3.5ZM10 14C7.5 14 5.5 12 5.5 10C5.5 8 7.5 6 10 6C12.5 6 14.5 8 14.5 10C14.5 12 12.5 14 10 14ZM10 8C8.75 8 7.75 9 7.75 10C7.75 11 8.75 12 10 12C11.25 12 12.25 11 12.25 10C12.25 9 11.25 8 10 8Z" fill="currentColor"/>
+                                <path d="M17.5 2.5L2.5 17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <span id="password-error" class="error-message" role="alert" aria-live="polite"></span>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember" name="remember" class="checkbox-input">
+                        <span class="checkbox-text">Ghi nhớ đăng nhập</span>
+                    </label>
+                    <a href="#" class="forgot-link">Quên mật khẩu?</a>
+                </div>
+                
+                <button type="submit" class="submit-btn">Đăng nhập</button>
+            </form>
+            
+            <div class="signup-link">
+                <span>Chưa có tài khoản?</span>
+                <a href="#">Tạo tài khoản</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

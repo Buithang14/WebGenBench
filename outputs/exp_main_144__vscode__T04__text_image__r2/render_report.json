@@ -1,0 +1,207 @@
+{
+  "run_id": "exp_main_144__vscode__T04__text_image__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:60028/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T04__text_image__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T04__text_image__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T04__text_image__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (296px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (296px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (296px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (296px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Nổi bật\nGiá tăng dần\nGiá giảm ",
+          "ratio": 4.38,
+          "tag": "LABEL"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 8,
+        "top": 164,
+        "width": 176,
+        "height": 296
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (328px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (328px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (328px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (328px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Sắp xếp:\nNổi bật\nGiá tăng dần\n",
+          "ratio": 4.38,
+          "tag": "LABEL"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 16,
+        "top": 154,
+        "width": 357,
+        "height": 328
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (328px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (328px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (328px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (328px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (328px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (328px)",
+          "details": {
+            "el1": "card",
+            "el2": "card"
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Sắp xếp:\nNổi bật\nGiá tăng dần\n",
+          "ratio": 4.38,
+          "tag": "LABEL"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 152,
+        "top": 154,
+        "width": 268,
+        "height": 328
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

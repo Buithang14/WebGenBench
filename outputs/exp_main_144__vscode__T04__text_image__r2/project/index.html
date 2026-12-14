@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="Lumina Shop"><span>Lumina</span> <strong>Shop</strong></a>
+    <button class="cart-button" id="cartButton" type="button" aria-label="Giỏ hàng">
+      <span class="cart-icon" aria-hidden="true">🛒</span>
+      <span>Giỏ hàng</span>
+      <span class="cart-count">(<b id="cartCount">3</b> món)</span>
+    </button>
+  </header>
+
+  <main class="catalog">
+    <div class="toolbar">
+      <nav class="filters" aria-label="Lọc theo danh mục">
+        <button class="filter active" data-category="all" type="button">Tất cả</button>
+        <button class="filter" data-category="electronics" type="button">Đồ điện tử</button>
+        <button class="filter" data-category="fashion" type="button">Thời trang</button>
+        <button class="filter" data-category="accessories" type="button">Phụ kiện</button>
+      </nav>
+      <label class="sort-wrap">
+        <span>Sắp xếp:</span>
+        <select id="sortSelect" aria-label="Sắp xếp theo giá">
+          <option value="featured">Nổi bật</option>
+          <option value="low">Giá tăng dần</option>
+          <option value="high">Giá giảm dần</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="product-grid" id="productGrid" aria-live="polite"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán — Shopwise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Shopwise trang chủ">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6.5 8.5h11l-1 11h-9l-1-11Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
+      </span>
+      <span>Shopwise</span>
+    </a>
+    <div class="secure"><span class="lock-dot">✓</span> Thanh toán an toàn</div>
+  </header>
+
+  <main class="checkout-shell">
+    <nav class="stepper" aria-label="Tiến trình thanh toán">
+      <div class="step active" data-step="1">
+        <span class="step-circle">1</span>
+        <span class="step-label">Địa chỉ nhận hàng</span>
+      </div>
+      <div class="step-line"><span></span></div>
+      <div class="step" data-step="2">
+        <span class="step-circle">2</span>
+        <span class="step-label">Thanh toán</span>
+      </div>
+      <div class="step-line"><span></span></div>
+      <div class="step" data-step="3">
+        <span class="step-circle">3</span>
+        <span class="step-label">Hoàn tất</span>
+      </div>
+    </nav>
+
+    <div class="checkout-grid">
+      <section class="form-column">
+        <form id="checkoutForm" novalidate>
+          <div class="wizard-panel active" data-panel="1">
+            <div class="panel-heading">
+              <p class="eyebrow">Bước 1 / 3</p>
+              <h1>Thông tin nhận hàng</h1>
+              <p>Vui lòng điền đầy đủ thông tin để chúng tôi giao hàng chính xác.</p>
+            </div>
+
+            <div class="field-grid">
+              <div class="field full">
+                <label for="fullName">Họ và tên <b>*</b></label>
+                <input id="fullName" name="fullName" type="text" placeholder="Nguyễn Văn An" autocomplete="name">
+                <small class="error">Vui lòng nhập họ và tên.</small>
+              </div>
+              <div class="field full">
+                <label for="phone">Số điện thoại <b>*</b></label>
+                <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="0912 345 678" autocomplete="tel">
+                <small class="error">Vui lòng nhập số điện thoại hợp lệ (10–11 số).</small>
+              </div>
+              <div class="field full">
+                <label for="address">Địa chỉ <b>*</b></label>
+                <input id="address" name="address" type="text" placeholder="Số nhà, tên đường, phường/xã, quận/huyện" autocomplete="street-address">
+                <small class="error">Vui lòng nhập địa chỉ nhận hàng.</small>
+              </div>
+              <div class="field full">
+                <label for="note">Ghi chú giao hàng <span>(không bắt buộc)</span></label>
+                <textarea id="note" name="note" rows="4" placeholder="Ví dụ: Gọi trước 15 phút khi giao hàng..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-panel" data-panel="2">
+            <div class="panel-heading">
+              <p class="eyebrow">Bước 2 / 3</p>
+              <h1>Phương thức thanh toán</h1>
+              <p>Chọn cách thanh toán phù hợp với bạn.</p>
+            </div>
+
+            <div class="payment-options" role="radiogroup" aria-label="Phương thức thanh toán">
+              <label class="payment-option selected">
+                <input type="radio" name="payment" value="card" checked>
+                <span class="radio-mark"></span>
+                <span class="payment-icon card-icon">
+                  <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 9h18M6 15h4"/></svg>
+                </span>
+                <span><strong>Thẻ tín dụng</strong><small>Visa, Mastercard, JCB</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="wallet">
+                <span class="radio-mark"></span>
+                <span class="payment-icon wallet-icon">
+                  <svg viewBox="0 0 24 24"><path d="M3 6.5h15a2 2 0 0 1 2 2v9H5a2 2 0 0 1-2-2v-9Z"/><path d="M3 6.5V5h13v3M15 11h5v4h-5a2 2 0 0 1 0-4Z"/></svg>
+                </span>
+                <span><strong>Ví điện tử</strong><small>MoMo, ZaloPay, VNPay</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod">
+                <span class="radio-mark"></span>
+                <span class="payment-icon cod-icon">
+                  <svg viewBox="0 0 24 24"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+                </span>
+                <span><strong>Thanh toán khi nhận hàng</strong><small>COD</small></span>
+              </label>
+            </div>
+
+            <div class="card-form" id="cardForm">
+              <div class="field full">
+                <label for="cardName">Tên chủ thẻ <b>*</b></label>
+                <input id="cardName" type="text" placeholder="NGUYEN VAN AN">
+                <small class="error">Vui lòng nhập tên chủ thẻ.</small>
+              </div>
+              <div class="field full">
+                <label for="cardNumber">Số thẻ <b>*</b></label>
+                <div class="input-with-icon">
+                  <input id="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">
+                  <span class="card-mini">VISA</span>
+                </div>
+                <small class="error">Số thẻ phải có 16 chữ số.</small>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="expiry">Ngày hết hạn <b>*</b></label>
+                  <input id="expiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY">
+                  <small class="error">Nhập theo định dạng MM/YY.</small>
+                </div>
+                <div class="field">
+                  <label for="cvv">CVV <b>*</b></label>
+                  <input id="cvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••">
+                  <small class="error">CVV gồm 3–4 chữ số.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-panel" data-panel="3">
+            <div class="success-panel">
+              <div class="success-icon">
+                <svg viewBox="0 0 24 24"><path d="m5 12 4.3 4.3L19 7"/></svg>
+              </div>
+              <p class="eyebrow">Hoàn tất</p>
+              <h1>Đặt hàng thành công!</h1>
+              <p>Cảm ơn bạn đã mua sắm. Đơn hàng <strong>#SW240168</strong> đang được xử lý.</p>
+              <div class="order-meta">
+                <div><span>Mã đơn hàng</span><strong>#SW240168</strong></div>
+                <div><span>Dự kiến giao</span><strong>18–20/12/2026</strong></div>
+              </div>
+              <button type="button" class="shop-button" id="newOrderBtn">Tiếp tục mua sắm</button>
+            </div>
+          </div>
+
+          <div class="form-actions" id="formActions">
+            <button type="button" class="back-button" id="backBtn">
+              <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+              Quay lại
+            </button>
+            <button type="submit" class="continue-button" id="continueBtn">
+              Tiếp tục
+              <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="summary-column" aria-label="Tóm tắt đơn hàng">
+        <div class="summary-card">
+          <h2>Tóm tắt đơn hàng</h2>
+          <div class="summary-products">
+            <article class="product">
+              <div class="product-image shoes" aria-label="Giày thể thao trắng">
+                <svg viewBox="0 0 120 90"><path d="M20 58c16-2 26-12 35-28 5-8 10-8 15-2l15 18c7 8 18 12 19 19 1 5-4 9-10 9H27c-8 0-11-15-7-16Z"/><path d="M25 67h79M43 39l18 14M51 31l17 13M34 48l18 12"/></svg>
+              </div>
+              <div class="product-info">
+                <h3>Giày thể thao Runner</h3>
+                <p>Trắng / Size 42</p>
+                <span>x1</span>
+              </div>
+              <strong>1.290.000₫</strong>
+            </article>
+            <article class="product">
+              <div class="product-image cap" aria-label="Mũ lưỡi trai">
+                <svg viewBox="0 0 120 90"><path d="M34 55c0-20 12-34 31-34 17 0 28 12 28 30-13 6-43 8-59 4Z"/><path d="M34 55c-13 3-20 8-20 13 15 7 39 5 52-1M64 22v31"/></svg>
+              </div>
+              <div class="product-info">
+                <h3>Mũ lưỡi trai Basic</h3>
+                <p>Đen / Freesize</p>
+                <span>x1</span>
+              </div>
+              <strong>290.000₫</strong>
+            </article>
+          </div>
+
+          <div class="summary-totals">
+            <div><span>Tạm tính</span><strong>1.580.000₫</strong></div>
+            <div><span>Phí vận chuyển</span><strong>30.000₫</strong></div>
+            <div><span>Thuế (VAT)</span><strong>158.000₫</strong></div>
+            <div class="grand-total"><span>Tổng tiền</span><strong>1.768.000₫</strong></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

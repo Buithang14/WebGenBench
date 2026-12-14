@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ người dùng</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="profile-card" aria-label="Cài đặt tài khoản">
+      <div class="card-cover"></div>
+
+      <header class="profile-header">
+        <div class="avatar-wrap">
+          <div class="avatar" id="avatarPreview" aria-label="Ảnh đại diện">JD</div>
+          <input type="file" id="avatarInput" accept="image/*" hidden>
+        </div>
+        <div class="profile-heading">
+          <h1>Johnathan Doe</h1>
+          <p>Senior AI Engineer &amp; Benchmark Lead</p>
+        </div>
+        <button class="avatar-button" id="changeAvatar" type="button">Đổi ảnh đại diện</button>
+      </header>
+
+      <nav class="tabs" aria-label="Cài đặt tài khoản">
+        <button class="tab active" type="button" data-tab="profile">Thông tin chung</button>
+        <button class="tab" type="button" data-tab="security">Bảo mật</button>
+        <button class="tab" type="button" data-tab="notifications">Thông báo</button>
+      </nav>
+
+      <div class="tab-panel active" id="profile-panel">
+        <form id="profileForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Họ và tên</label>
+              <input id="fullName" name="fullName" type="text" value="Johnathan Doe">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" value="johnathan.doe@benchmark-ai.org">
+            </div>
+            <div class="field">
+              <label for="jobTitle">Tiêu đề công việc</label>
+              <input id="jobTitle" name="jobTitle" type="text" value="Senior AI Engineer &amp; Benchmark Lead">
+            </div>
+            <div class="field">
+              <label for="timezone">Múi giờ</label>
+              <select id="timezone" name="timezone">
+                <option>GMT+7 (Việt Nam, Bangkok, Jakarta)</option>
+                <option>GMT+8 (Singapore, Kuala Lumpur)</option>
+                <option>GMT+9 (Seoul, Tokyo)</option>
+                <option>GMT+0 (London)</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="bio">Giới thiệu bản thân</label>
+              <textarea id="bio" name="bio" rows="5">Evaluating LLM-based autonomous coding agents across multi-turn responsive UI generation.</textarea>
+            </div>
+          </div>
+          <footer class="form-actions">
+            <button class="button button-secondary" id="cancelButton" type="button">Hủy</button>
+            <button class="button button-primary" type="submit">Lưu thay đổi</button>
+          </footer>
+        </form>
+      </div>
+
+      <div class="tab-panel" id="security-panel">
+        <div class="settings-list">
+          <div><h2>Mật khẩu</h2><p>Cập nhật mật khẩu của bạn</p><button class="button button-secondary" type="button">Đổi mật khẩu</button></div>
+          <div><h2>Xác thực hai bước</h2><p>Thêm một lớp bảo mật cho tài khoản</p><button class="toggle" type="button" aria-label="Bật xác thực hai bước"><span></span></button></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="notifications-panel">
+        <div class="settings-list">
+          <div><h2>Thông báo email</h2><p>Nhận cập nhật quan trọng qua email</p><button class="toggle active" type="button" aria-label="Bật thông báo email"><span></span></button></div>
+          <div><h2>Báo cáo hàng tuần</h2><p>Nhận tóm tắt hoạt động mỗi tuần</p><button class="toggle active" type="button" aria-label="Bật báo cáo hàng tuần"><span></span></button></div>
+          <div><h2>Thông báo sản phẩm</h2><p>Nhận tin tức và tính năng mới</p><button class="toggle" type="button" aria-label="Bật thông báo sản phẩm"><span></span></button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span>Đã lưu thay đổi thành công!</span>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
