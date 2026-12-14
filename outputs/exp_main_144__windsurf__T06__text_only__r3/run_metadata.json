@@ -1,0 +1,21 @@
+{
+  "run_id": "exp_main_144__windsurf__T06__text_only__r3",
+  "ide": "windsurf",
+  "agent": "Cascade",
+  "model": "SWE-1.6 Slow",
+  "task_id": "T06",
+  "condition": "text_only",
+  "start_time": "2026-12-14T06:10:49.588258",
+  "duration_seconds": 36.15,
+  "status": "SUCCESS",
+  "files": [
+    "index.html",
+    "script.js",
+    "style.css"
+  ],
+  "entry_html": "index.html",
+  "total_loc": 719,
+  "sha256_hash": "84bf5fab3b70059cce26ba368ad1b3e273035d9fcc883df85d62dae16456aeff",
+  "error_message": null,
+  "prompt": "Hãy xây dựng giao diện web cho 'Hồ sơ người dùng & Cài đặt tài khoản' (User Profile & Settings).\nYêu cầu:\n1. Sidebar hoặc Tab điều hướng: Thông tin chung (Profile), Bảo mật (Security), Thông báo (Notifications).\n2. Phần ảnh đại diện (Avatar) với nút đổi ảnh và xem trước ảnh.\n3. Form nhập thông tin: Họ và tên, Email, Tiêu đề công việc, Giới thiệu bản thân (Bio textarea).\n4. Nhóm nút thao tác: 'Lưu thay đổi' (Save Changes) và 'Hủy' (Cancel).\n5. Khi bấm Lưu, hiện thông báo Toast 'Đã lưu thay đổi thành công!'.\n6. Responsive mượt mà từ 375px đến 1440px.\n7. Đúng 3 file index.html, style.css, script.js tại thư mục gốc."
+}

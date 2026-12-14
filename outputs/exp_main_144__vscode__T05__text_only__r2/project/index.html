@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng giá SaaS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="pricing-page">
+    <header class="hero">
+      <p class="eyebrow"><span></span> Bảng giá linh hoạt</p>
+      <h1>Chọn gói phù hợp với<br><strong>đội ngũ của bạn</strong></h1>
+      <p class="subtitle">Giải pháp minh bạch, không phí ẩn. Nâng cấp hoặc hủy bất cứ lúc nào.</p>
+
+      <div class="billing-toggle" role="group" aria-label="Chu kỳ thanh toán">
+        <button class="billing-option active" type="button" data-period="monthly" aria-pressed="true">Thanh toán hàng tháng</button>
+        <button class="billing-option" type="button" data-period="yearly" aria-pressed="false">
+          Thanh toán hàng năm <span>Tiết kiệm 20%</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="pricing-grid" aria-label="Các gói dịch vụ">
+      <article class="pricing-card">
+        <div class="card-header">
+          <div class="plan-icon starter-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.7L21 9.5l-4.6 4.3 1.2 6.2-5.6-3-5.6 3 1.2-6.2L3 9.5l6.3-.8L12 3z"/></svg>
+          </div>
+          <h2>Starter</h2>
+          <p>Dành cho cá nhân và dự án nhỏ</p>
+        </div>
+        <div class="price-wrap">
+          <div class="price"><span class="currency">$</span><span class="amount" data-monthly="19" data-yearly="15">19</span></div>
+          <span class="period">/ tháng</span>
+        </div>
+        <p class="billing-note">Thanh toán hàng tháng</p>
+        <a class="cta secondary" href="#starter">Bắt đầu sử dụng</a>
+        <div class="features">
+          <p class="features-title">Tính năng bao gồm:</p>
+          <ul>
+            <li><span class="check">✓</span> Tối đa 3 dự án</li>
+            <li><span class="check">✓</span> 5 GB dung lượng lưu trữ</li>
+            <li><span class="check">✓</span> Phân tích cơ bản</li>
+            <li><span class="check">✓</span> Hỗ trợ qua email</li>
+            <li><span class="check">✓</span> Tích hợp API</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="pricing-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <div class="card-header">
+          <div class="plan-icon professional-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3-5.9 3 1.1-6.4L2.5 9 9 8l3-6z"/></svg>
+          </div>
+          <h2>Professional</h2>
+          <p>Dành cho đội nhóm đang phát triển</p>
+        </div>
+        <div class="price-wrap">
+          <div class="price"><span class="currency">$</span><span class="amount" data-monthly="49" data-yearly="39">49</span></div>
+          <span class="period">/ tháng</span>
+        </div>
+        <p class="billing-note">Thanh toán hàng tháng</p>
+        <a class="cta primary" href="#professional">Bắt đầu sử dụng</a>
+        <div class="features">
+          <p class="features-title">Tính năng bao gồm:</p>
+          <ul>
+            <li><span class="check">✓</span> Dự án không giới hạn</li>
+            <li><span class="check">✓</span> 100 GB dung lượng lưu trữ</li>
+            <li><span class="check">✓</span> Phân tích nâng cao</li>
+            <li><span class="check">✓</span> Hỗ trợ ưu tiên 24/7</li>
+            <li><span class="check">✓</span> Tích hợp không giới hạn</li>
+            <li><span class="check">✓</span> Quản lý nhóm & quyền truy cập</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="pricing-card">
+        <div class="card-header">
+          <div class="plan-icon enterprise-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13h-6v-6h-4v6H4zm3-9h2v-2H7v2zm0 4h2v-2H7v2zm8-4h2v-2h-2v2zm0 4h2v-2h-2v2z"/></svg>
+          </div>
+          <h2>Enterprise</h2>
+          <p>Dành cho doanh nghiệp quy mô lớn</p>
+        </div>
+        <div class="price-wrap">
+          <div class="price"><span class="currency">$</span><span class="amount" data-monthly="99" data-yearly="79">99</span></div>
+          <span class="period">/ tháng</span>
+        </div>
+        <p class="billing-note">Thanh toán hàng tháng</p>
+        <a class="cta dark" href="#enterprise">Bắt đầu sử dụng</a>
+        <div class="features">
+          <p class="features-title">Tính năng bao gồm:</p>
+          <ul>
+            <li><span class="check">✓</span> Mọi tính năng Professional</li>
+            <li><span class="check">✓</span> Dung lượng lưu trữ không giới hạn</li>
+            <li><span class="check">✓</span> Bảo mật nâng cao & SSO</li>
+            <li><span class="check">✓</span> Quản lý tài khoản chuyên biệt</li>
+            <li><span class="check">✓</span> SLA cam kết 99.99%</li>
+            <li><span class="check">✓</span> Đào tạo & triển khai tùy chỉnh</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

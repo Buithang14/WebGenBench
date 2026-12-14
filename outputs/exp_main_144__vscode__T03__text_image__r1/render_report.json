@@ -1,0 +1,279 @@
+{
+  "run_id": "exp_main_144__vscode__T03__text_image__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:51060/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T03__text_image__r1/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T03__text_image__r1/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T03__text_image__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và BUTTON",
+          "message": "Phần tử bị chồng lấn tọa độ (42px)",
+          "details": {
+            "el1": "",
+            "el2": "period-button"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (108px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (108px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (196x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 195.84375,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "BUTTON.view-button",
+          "message": "Vùng bấm tương tác quá nhỏ (75x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 75.15625,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "▦\nDashboard",
+          "ratio": 1.07,
+          "tag": "A"
+        },
+        {
+          "text": "◫\nHiệu suất",
+          "ratio": 2.06,
+          "tag": "A"
+        },
+        {
+          "text": "♙\nNgười dùng & lưu lượng",
+          "ratio": 2.06,
+          "tag": "A"
+        },
+        {
+          "text": "▣\nChuyển đổi",
+          "ratio": 2.06,
+          "tag": "A"
+        },
+        {
+          "text": "⚙\nCài đặt",
+          "ratio": 2.06,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và BUTTON",
+          "message": "Phần tử bị chồng lấn tọa độ (39px)",
+          "details": {
+            "el1": "",
+            "el2": "period-button"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (126px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (126px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (191x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 190.84375,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "BUTTON.view-button",
+          "message": "Vùng bấm tương tác quá nhỏ (75x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 75.15625,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "▦\nDashboard",
+          "ratio": 1.07,
+          "tag": "A"
+        },
+        {
+          "text": "◫\nHiệu suất",
+          "ratio": 2.06,
+          "tag": "A"
+        },
+        {
+          "text": "♙\nNgười dùng & lưu lượng",
+          "ratio": 2.06,
+          "tag": "A"
+        },
+        {
+          "text": "▣\nChuyển đổi",
+          "ratio": 2.06,
+          "tag": "A"
+        },
+        {
+          "text": "⚙\nCài đặt",
+          "ratio": 2.06,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và BUTTON",
+          "message": "Phần tử bị chồng lấn tọa độ (39px)",
+          "details": {
+            "el1": "",
+            "el2": "period-button"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (126px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (126px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (126px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (300px)",
+          "details": {
+            "el1": "panel chart-panel",
+            "el2": "panel traffic-panel"
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (471x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 470.609375,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "BUTTON.view-button",
+          "message": "Vùng bấm tương tác quá nhỏ (75x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 75.15625,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "▦\nDashboard",
+          "ratio": 1.07,
+          "tag": "A"
+        },
+        {
+          "text": "◫\nHiệu suất",
+          "ratio": 2.06,
+          "tag": "A"
+        },
+        {
+          "text": "♙\nNgười dùng & lưu lượng",
+          "ratio": 2.06,
+          "tag": "A"
+        },
+        {
+          "text": "▣\nChuyển đổi",
+          "ratio": 2.06,
+          "tag": "A"
+        },
+        {
+          "text": "⚙\nCài đặt",
+          "ratio": 2.06,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

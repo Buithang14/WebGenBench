@@ -1,0 +1,78 @@
+{
+  "run_id": "exp_main_144__windsurf__T07__text_image__r3",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:61863/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__windsurf__T07__text_image__r3/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__windsurf__T07__text_image__r3/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__windsurf__T07__text_image__r3/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Đặt hàng thành công!",
+          "ratio": 2.28,
+          "tag": "H2"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 26,
+        "top": 223,
+        "width": 323,
+        "height": 897
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Đặt hàng thành công!",
+          "ratio": 2.28,
+          "tag": "H2"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 26,
+        "top": 214,
+        "width": 716,
+        "height": 897
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Đặt hàng thành công!",
+          "ratio": 2.28,
+          "tag": "H2"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 50,
+        "top": 280,
+        "width": 959,
+        "height": 655
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

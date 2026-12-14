@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexCheckout — Thanh toán</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ApexCheckout"><span>Apex</span>Checkout</a>
+    <div class="secure"><span class="lock">🔒</span> 256-Bit SSL Encrypted</div>
+  </header>
+
+  <main class="checkout-shell">
+    <nav class="stepper" aria-label="Tiến trình thanh toán">
+      <div class="step active" data-step-indicator="1">
+        <span class="step-number">1</span>
+        <span class="step-label">Địa chỉ nhận hàng</span>
+      </div>
+      <span class="step-line"></span>
+      <div class="step" data-step-indicator="2">
+        <span class="step-number">2</span>
+        <span class="step-label">Thanh toán</span>
+      </div>
+      <span class="step-line"></span>
+      <div class="step" data-step-indicator="3">
+        <span class="step-number">3</span>
+        <span class="step-label">Hoàn tất</span>
+      </div>
+    </nav>
+
+    <div class="checkout-grid">
+      <section class="card form-card">
+        <form id="checkoutForm" novalidate>
+          <div class="wizard-step active" data-step="1">
+            <h1>Thông tin người nhận</h1>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullName">Họ và tên</label>
+                <input id="fullName" name="fullName" type="text" value="An Nguyen" autocomplete="name" required>
+                <span class="error">Vui lòng nhập họ và tên</span>
+              </div>
+              <div class="field">
+                <label for="phone">Số điện thoại</label>
+                <input id="phone" name="phone" type="tel" value="0901 234 567" autocomplete="tel" required>
+                <span class="error">Vui lòng nhập số điện thoại hợp lệ</span>
+              </div>
+              <div class="field field-full">
+                <label for="address">Địa chỉ nhận hàng</label>
+                <input id="address" name="address" type="text" value="144 Xuan Thuy Street" autocomplete="street-address" required>
+                <span class="error">Vui lòng nhập địa chỉ nhận hàng</span>
+              </div>
+              <div class="field field-full">
+                <label for="note">Ghi chú giao hàng <span>(Không bắt buộc)</span></label>
+                <textarea id="note" name="note" rows="3" placeholder="Ví dụ: Gọi trước khi giao hàng"></textarea>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-secondary" type="button" id="returnCart">Quay lại giỏ hàng</button>
+              <button class="btn btn-primary" type="button" data-next="2">Tiếp tục <span>→</span></button>
+            </div>
+          </div>
+
+          <div class="wizard-step" data-step="2">
+            <h1>Phương thức thanh toán</h1>
+
+            <div class="payment-options" role="radiogroup" aria-label="Phương thức thanh toán">
+              <label class="payment-option active">
+                <input type="radio" name="payment" value="card" checked>
+                <span class="radio-mark"></span>
+                <span class="payment-icon">💳</span>
+                <span><strong>Thẻ tín dụng</strong><small>Visa, Mastercard, JCB</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="wallet">
+                <span class="radio-mark"></span>
+                <span class="payment-icon">◉</span>
+                <span><strong>Ví điện tử</strong><small>Momo, ZaloPay, VNPay</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod">
+                <span class="radio-mark"></span>
+                <span class="payment-icon">₫</span>
+                <span><strong>Thanh toán khi nhận hàng</strong><small>COD</small></span>
+              </label>
+            </div>
+
+            <div class="card-fields" id="cardFields">
+              <div class="form-grid">
+                <div class="field field-full">
+                  <label for="cardNumber">Số thẻ</label>
+                  <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">
+                  <span class="error">Vui lòng nhập số thẻ hợp lệ</span>
+                </div>
+                <div class="field">
+                  <label for="cardName">Tên chủ thẻ</label>
+                  <input id="cardName" name="cardName" type="text" placeholder="NGUYEN VAN AN">
+                  <span class="error">Vui lòng nhập tên chủ thẻ</span>
+                </div>
+                <div class="field card-mini">
+                  <div>
+                    <label for="expiry">Ngày hết hạn</label>
+                    <input id="expiry" name="expiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY">
+                  </div>
+                  <div>
+                    <label for="cvv">CVV</label>
+                    <input id="cvv" name="cvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••">
+                  </div>
+                  <span class="error field-full">Vui lòng nhập đầy đủ thông tin thẻ</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wallet-message" id="walletMessage">
+              Bạn sẽ được chuyển đến ví điện tử đã chọn để hoàn tất thanh toán.
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-secondary" type="button" data-back="1">Quay lại</button>
+              <button class="btn btn-primary" type="button" data-next="3">Tiếp tục <span>→</span></button>
+            </div>
+          </div>
+
+          <div class="wizard-step" data-step="3">
+            <div class="complete-state">
+              <div class="complete-icon">✓</div>
+              <h1>Hoàn tất đơn hàng</h1>
+              <p>Cảm ơn bạn đã mua hàng. Đơn hàng <strong>#APX-2026-1048</strong> đang được xử lý.</p>
+              <div class="complete-details">
+                <div><span>Người nhận</span><strong id="confirmName">An Nguyen</strong></div>
+                <div><span>Số điện thoại</span><strong id="confirmPhone">0901 234 567</strong></div>
+              </div>
+              <div class="actions complete-actions">
+                <button class="btn btn-secondary" type="button" data-back="2">Quay lại</button>
+                <button class="btn btn-primary" type="button" id="finishOrder">Hoàn tất đặt hàng</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="card summary-card" aria-label="Tóm tắt đơn hàng">
+        <h2>Tóm tắt đơn hàng</h2>
+        <div class="product">
+          <div class="product-art headphones" aria-label="Tai nghe"></div>
+          <div class="product-info"><strong>Studio Headphones</strong><small>Số lượng: 1</small></div>
+          <strong>$179.99</strong>
+        </div>
+        <div class="product">
+          <div class="product-art keyboard" aria-label="Bàn phím"></div>
+          <div class="product-info"><strong>Mechanical Keyboard</strong><small>Số lượng: 1</small></div>
+          <strong>$89.99</strong>
+        </div>
+        <div class="totals">
+          <div><span>Tạm tính</span><strong>$269.98</strong></div>
+          <div><span>Phí vận chuyển</span><strong class="free">MIỄN PHÍ</strong></div>
+          <div><span>Thuế ước tính</span><strong>$21.60</strong></div>
+          <div class="grand-total"><span>Tổng cộng</span><strong>$291.58</strong></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

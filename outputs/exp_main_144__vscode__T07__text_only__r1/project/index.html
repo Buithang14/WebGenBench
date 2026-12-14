@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán đơn hàng</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="checkout-shell">
+    <header class="brand-bar">
+      <a class="brand" href="#" aria-label="Trang chủ">
+        <span class="brand-mark">M</span>
+        <span>Maison</span>
+      </a>
+      <div class="secure-label"><span class="lock-icon">▣</span> Thanh toán an toàn</div>
+    </header>
+
+    <nav class="stepper" aria-label="Tiến trình thanh toán">
+      <div class="step active" data-step="1">
+        <div class="step-number">1</div>
+        <div class="step-text"><strong>Địa chỉ nhận hàng</strong><span>Thông tin giao hàng</span></div>
+      </div>
+      <div class="step-line"><span></span></div>
+      <div class="step" data-step="2">
+        <div class="step-number">2</div>
+        <div class="step-text"><strong>Thanh toán</strong><span>Phương thức</span></div>
+      </div>
+      <div class="step-line"><span></span></div>
+      <div class="step" data-step="3">
+        <div class="step-number">3</div>
+        <div class="step-text"><strong>Hoàn tất</strong><span>Xác nhận đơn hàng</span></div>
+      </div>
+    </nav>
+
+    <div class="checkout-grid">
+      <section class="content-card">
+        <form id="checkout-form" novalidate>
+          <div class="form-step active" data-step="1">
+            <div class="section-heading">
+              <p class="eyebrow">BƯỚC 1 / 3</p>
+              <h1>Địa chỉ nhận hàng</h1>
+              <p>Nhập thông tin người nhận để chúng tôi giao đơn hàng của bạn.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="field full">
+                <label for="fullName">Họ và tên <span>*</span></label>
+                <input id="fullName" name="fullName" type="text" placeholder="Nguyễn Văn An" autocomplete="name">
+                <small class="error">Vui lòng nhập họ và tên</small>
+              </div>
+              <div class="field full">
+                <label for="phone">Số điện thoại <span>*</span></label>
+                <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="090 123 4567" autocomplete="tel">
+                <small class="error">Vui lòng nhập số điện thoại hợp lệ</small>
+              </div>
+              <div class="field full">
+                <label for="address">Địa chỉ <span>*</span></label>
+                <input id="address" name="address" type="text" placeholder="Số nhà, tên đường, phường/xã, quận/huyện" autocomplete="street-address">
+                <small class="error">Vui lòng nhập địa chỉ nhận hàng</small>
+              </div>
+              <div class="field full">
+                <label for="note">Ghi chú giao hàng <em>(Không bắt buộc)</em></label>
+                <textarea id="note" name="note" rows="4" placeholder="Ví dụ: Gọi trước khi giao 15 phút..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="2">
+            <div class="section-heading">
+              <p class="eyebrow">BƯỚC 2 / 3</p>
+              <h1>Phương thức thanh toán</h1>
+              <p>Chọn cách thanh toán phù hợp nhất với bạn.</p>
+            </div>
+
+            <div class="payment-options" role="radiogroup" aria-label="Phương thức thanh toán">
+              <label class="payment-option selected">
+                <input type="radio" name="payment" value="card" checked>
+                <span class="radio-dot"></span>
+                <span class="payment-icon card-icon">▰</span>
+                <span class="payment-copy"><strong>Thẻ tín dụng</strong><small>Visa, Mastercard, JCB</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="wallet">
+                <span class="radio-dot"></span>
+                <span class="payment-icon wallet-icon">◉</span>
+                <span class="payment-copy"><strong>Ví điện tử</strong><small>Momo, ZaloPay, VNPay</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod">
+                <span class="radio-dot"></span>
+                <span class="payment-icon cod-icon">$</span>
+                <span class="payment-copy"><strong>Thanh toán khi nhận hàng</strong><small>Thanh toán bằng tiền mặt</small></span>
+              </label>
+            </div>
+
+            <div class="card-form" id="card-form">
+              <div class="field full">
+                <label for="cardName">Tên trên thẻ <span>*</span></label>
+                <input id="cardName" type="text" placeholder="NGUYEN VAN AN">
+                <small class="error">Vui lòng nhập tên trên thẻ</small>
+              </div>
+              <div class="field full">
+                <label for="cardNumber">Số thẻ <span>*</span></label>
+                <div class="input-with-icon">
+                  <input id="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">
+                  <span class="card-brand">VISA</span>
+                </div>
+                <small class="error">Số thẻ phải có ít nhất 16 chữ số</small>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="expiry">Ngày hết hạn <span>*</span></label>
+                  <input id="expiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY">
+                  <small class="error">Nhập theo định dạng MM/YY</small>
+                </div>
+                <div class="field">
+                  <label for="cvv">Mã bảo mật <span>*</span></label>
+                  <input id="cvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••">
+                  <small class="error">Nhập mã CVV</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-step" data-step="3">
+            <div class="success-wrap">
+              <div class="success-icon">✓</div>
+              <p class="eyebrow">BƯỚC 3 / 3</p>
+              <h1>Đặt hàng thành công!</h1>
+              <p>Cảm ơn bạn đã mua sắm. Đơn hàng <strong>#MSN26084</strong> đang được xử lý.</p>
+              <div class="success-details">
+                <div><span>Mã đơn hàng</span><strong>#MSN26084</strong></div>
+                <div><span>Dự kiến giao</span><strong>18–20/12/2026</strong></div>
+              </div>
+              <button type="button" class="primary-action continue-action" id="continue-shopping">Tiếp tục mua sắm</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="form-actions" id="form-actions">
+          <button type="button" class="back-action" id="backBtn">
+            <span>←</span> Quay lại
+          </button>
+          <button type="button" class="continue-action" id="nextBtn">Tiếp tục <span>→</span></button>
+        </div>
+      </section>
+
+      <aside class="order-summary">
+        <h2>Tóm tắt đơn hàng</h2>
+        <div class="product">
+          <div class="product-image">
+            <div class="bag-illustration"><span></span></div>
+          </div>
+          <div class="product-info">
+            <strong>Túi tote da mềm</strong>
+            <small>Màu nâu · 1 ×</small>
+            <span>1.290.000₫</span>
+          </div>
+        </div>
+        <div class="summary-lines">
+          <div><span>Tạm tính</span><strong>1.290.000₫</strong></div>
+          <div><span>Phí vận chuyển</span><strong>30.000₫</strong></div>
+          <div><span>Thuế</span><strong>129.000₫</strong></div>
+        </div>
+        <div class="summary-total">
+          <span>Tổng cộng</span>
+          <strong>1.449.000₫</strong>
+        </div>
+        <div class="promo-line"><span>%</span> Miễn phí đổi trả trong 30 ngày</div>
+      </aside>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

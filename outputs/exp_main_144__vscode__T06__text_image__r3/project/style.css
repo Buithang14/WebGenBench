@@ -1,0 +1,415 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #1f67d8;
+  --blue-dark: #174a9e;
+  --text: #1f2937;
+  --muted: #697386;
+  --border: #dfe3e8;
+  --soft-blue: #edf4ff;
+}
+
+body {
+  margin: 0;
+  min-width: 375px;
+  min-height: 100vh;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text);
+  background: #fbfcfe;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+}
+
+.profile-card {
+  width: 836px;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid #f0f1f3;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(24, 39, 75, 0.14);
+  overflow: hidden;
+}
+
+.profile-header {
+  height: 138px;
+  background: linear-gradient(115deg, #155fe2 0%, #145fbd 58%, #123b78 100%);
+}
+
+.profile-overview {
+  height: 108px;
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  padding: 10px 40px 0 85px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.avatar-wrap {
+  position: absolute;
+  left: 40px;
+  bottom: 30px;
+  width: 82px;
+  height: 82px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #3d7de8;
+  box-shadow: 0 2px 5px rgba(21, 39, 78, 0.12);
+  overflow: hidden;
+}
+
+.avatar,
+.avatar-fallback {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar {
+  display: none;
+  object-fit: cover;
+}
+
+.avatar.loaded {
+  display: block;
+}
+
+.avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.avatar-fallback.hidden {
+  display: none;
+}
+
+.identity {
+  padding-top: 11px;
+}
+
+.identity h1 {
+  margin: 0 0 5px;
+  font-size: 21px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.identity p {
+  margin: 0;
+  color: #7b8391;
+  font-size: 12px;
+}
+
+.change-avatar-btn {
+  margin: 11px 0 0 auto;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid #dfe4ea;
+  border-radius: 7px;
+  background: #fff;
+  color: #0f61d6;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 35, 70, 0.03);
+}
+
+.tabs {
+  height: 68px;
+  display: flex;
+  align-items: flex-end;
+  gap: 32px;
+  padding: 0 40px;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.tab {
+  position: relative;
+  height: 43px;
+  border: 0;
+  background: transparent;
+  color: #747e91;
+  padding: 0;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab.active {
+  color: #1768db;
+  font-weight: 500;
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #1e67d7;
+}
+
+.profile-form {
+  padding: 30px 40px 32px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 27px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field > span {
+  color: #687386;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid #dde2e7;
+  border-radius: 7px;
+  background: #fff;
+  color: #2d3748;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field input,
+.field select {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 12px;
+}
+
+.field select {
+  appearance: auto;
+}
+
+.field textarea {
+  height: 72px;
+  padding: 12px 13px;
+  resize: none;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #75a4ed;
+  box-shadow: 0 0 0 3px rgba(31, 103, 216, 0.08);
+}
+
+.bio-field {
+  margin-top: 34px;
+}
+
+.empty-settings {
+  min-height: 220px;
+}
+
+.empty-settings h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.empty-settings p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 29px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f3;
+}
+
+.btn {
+  height: 38px;
+  border-radius: 7px;
+  padding: 0 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  border: 1px solid #dfe4ea;
+  background: #fff;
+  color: #4f5c70;
+}
+
+.btn-primary {
+  border: 1px solid #1762c9;
+  background: #1d64c9;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(19, 74, 151, 0.12);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 10px;
+  background: #18324f;
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(10, 25, 45, 0.24);
+  opacity: 0;
+  transform: translate(-50%, 20px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast-check {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #2ca66f;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .page-shell {
+    align-items: flex-start;
+    padding: 18px 12px;
+  }
+
+  .profile-card {
+    border-radius: 12px;
+  }
+
+  .profile-header {
+    height: 110px;
+  }
+
+  .profile-overview {
+    height: 112px;
+    padding: 14px 18px 0 112px;
+  }
+
+  .avatar-wrap {
+    left: 18px;
+    bottom: 16px;
+  }
+
+  .identity h1 {
+    font-size: 18px;
+  }
+
+  .change-avatar-btn {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+  }
+
+  .tabs {
+    height: 58px;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 0 18px;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+  }
+
+  .profile-form {
+    padding: 24px 18px 22px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .bio-field {
+    margin-top: 20px;
+  }
+
+  .field textarea {
+    height: 100px;
+  }
+}
+
+@media (max-width: 450px) {
+  .profile-overview {
+    padding-left: 112px;
+  }
+
+  .identity {
+    max-width: 155px;
+  }
+
+  .change-avatar-btn {
+    width: 82px;
+    height: 34px;
+    padding: 0 8px;
+  }
+
+  .tabs {
+    gap: 20px;
+  }
+
+  .tab {
+    font-size: 12px;
+  }
+}

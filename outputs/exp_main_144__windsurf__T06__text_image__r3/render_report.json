@@ -1,0 +1,93 @@
+{
+  "run_id": "exp_main_144__windsurf__T06__text_image__r3",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:51580/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__windsurf__T06__text_image__r3/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__windsurf__T06__text_image__r3/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__windsurf__T06__text_image__r3/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Bảo mật",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thông báo",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 26,
+        "top": 322,
+        "width": 323,
+        "height": 717
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Bảo mật",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thông báo",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 30,
+        "top": 319,
+        "width": 708,
+        "height": 748
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Bảo mật",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thông báo",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 280,
+        "top": 363,
+        "width": 880,
+        "height": 733
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

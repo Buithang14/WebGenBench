@@ -1,0 +1,123 @@
+{
+  "run_id": "exp_main_144__windsurf__T06__text_only__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:57736/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__windsurf__T06__text_only__r1/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__windsurf__T06__text_only__r1/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__windsurf__T06__text_only__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Thông tin chung",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Lưu thay đổi",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Đổi mật khẩu",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Lưu cài đặt",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 16,
+        "top": 352,
+        "width": 343,
+        "height": 563
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Thông tin chung",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Lưu thay đổi",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Đổi mật khẩu",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Lưu cài đặt",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 24,
+        "top": 425,
+        "width": 720,
+        "height": 572
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Thông tin chung",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Lưu thay đổi",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Đổi mật khẩu",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Lưu cài đặt",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 328,
+        "top": 298,
+        "width": 1064,
+        "height": 572
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

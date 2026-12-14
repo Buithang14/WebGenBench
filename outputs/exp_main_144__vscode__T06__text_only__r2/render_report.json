@@ -1,0 +1,138 @@
+{
+  "run_id": "exp_main_144__vscode__T06__text_only__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:50958/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T06__text_only__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T06__text_only__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T06__text_only__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Cài đặt tài khoản",
+          "ratio": 2.5,
+          "tag": "P"
+        },
+        {
+          "text": "Cập nhật ảnh đại diện và thông",
+          "ratio": 4.36,
+          "tag": "P"
+        },
+        {
+          "text": "JPG, PNG hoặc GIF. Tối đa 5 MB",
+          "ratio": 2.82,
+          "tag": "P"
+        },
+        {
+          "text": "Quản lý mật khẩu và xác thực t",
+          "ratio": 4.36,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn cách bạn muốn nhận cập nh",
+          "ratio": 4.36,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 17,
+        "top": 297,
+        "width": 341,
+        "height": 664
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "CÀI ĐẶT TÀI KHOẢN",
+          "ratio": 2.5,
+          "tag": "P"
+        },
+        {
+          "text": "Cập nhật ảnh đại diện và thông",
+          "ratio": 4.36,
+          "tag": "P"
+        },
+        {
+          "text": "JPG, PNG hoặc GIF. Tối đa 5 MB",
+          "ratio": 2.82,
+          "tag": "P"
+        },
+        {
+          "text": "Quản lý mật khẩu và xác thực t",
+          "ratio": 4.36,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn cách bạn muốn nhận cập nh",
+          "ratio": 4.36,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 239,
+        "top": 212,
+        "width": 500,
+        "height": 606
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "CÀI ĐẶT TÀI KHOẢN",
+          "ratio": 2.5,
+          "tag": "P"
+        },
+        {
+          "text": "Cập nhật ảnh đại diện và thông",
+          "ratio": 4.36,
+          "tag": "P"
+        },
+        {
+          "text": "JPG, PNG hoặc GIF. Tối đa 5 MB",
+          "ratio": 2.82,
+          "tag": "P"
+        },
+        {
+          "text": "Quản lý mật khẩu và xác thực t",
+          "ratio": 4.36,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn cách bạn muốn nhận cập nh",
+          "ratio": 4.36,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 354,
+        "top": 220,
+        "width": 982,
+        "height": 606
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

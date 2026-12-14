@@ -1,0 +1,179 @@
+{
+  "run_id": "exp_main_144__vscode__T08__text_only__r3",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:59785/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T08__text_only__r3/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T08__text_only__r3/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T08__text_only__r3/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "▶\nXem bản demo",
+          "ratio": 1.23,
+          "tag": "A"
+        },
+        {
+          "text": "♢",
+          "ratio": 2.8,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Tháng này⌄",
+          "ratio": 2.87,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "•••",
+          "ratio": 2.87,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "ĐƯỢC TIN DÙNG BỞI CÁC ĐỘI NGŨ ",
+          "ratio": 4.09,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (64x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 63.5,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (56x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 55.625,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (44x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 44.109375,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "▶\nXem bản demo",
+          "ratio": 1.23,
+          "tag": "A"
+        },
+        {
+          "text": "♢",
+          "ratio": 2.8,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Tháng này⌄",
+          "ratio": 2.87,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "•••",
+          "ratio": 2.87,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "ĐƯỢC TIN DÙNG BỞI CÁC ĐỘI NGŨ ",
+          "ratio": 4.09,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (64x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 63.5,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (56x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 55.625,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (44x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 44.109375,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "▶\nXem bản demo",
+          "ratio": 1.23,
+          "tag": "A"
+        },
+        {
+          "text": "♢",
+          "ratio": 2.8,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Tháng này⌄",
+          "ratio": 2.87,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "•••",
+          "ratio": 2.87,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "ĐƯỢC TIN DÙNG BỞI CÁC ĐỘI NGŨ ",
+          "ratio": 4.09,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

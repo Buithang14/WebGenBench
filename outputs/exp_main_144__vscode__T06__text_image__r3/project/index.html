@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ &amp; Cài đặt tài khoản</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="profile-card" aria-label="Cài đặt hồ sơ">
+      <header class="profile-header"></header>
+
+      <div class="profile-overview">
+        <div class="avatar-wrap">
+          <img id="avatarPreview" class="avatar" src="" alt="Ảnh đại diện">
+          <span id="avatarFallback" class="avatar-fallback">JD</span>
+        </div>
+        <div class="identity">
+          <h1 id="displayName">Johnathan Doe</h1>
+          <p id="displayTitle">Senior AI Engineer &amp; Benchmark Lead</p>
+        </div>
+        <label class="change-avatar-btn" for="avatarInput">Change Avatar</label>
+        <input id="avatarInput" type="file" accept="image/*" hidden>
+      </div>
+
+      <nav class="tabs" aria-label="Cài đặt tài khoản">
+        <button class="tab active" type="button" data-tab="profile">Personal Information</button>
+        <button class="tab" type="button" data-tab="security">Password &amp; Security</button>
+        <button class="tab" type="button" data-tab="notifications">Notifications</button>
+      </nav>
+
+      <form id="profileForm" class="profile-form">
+        <div id="profilePanel" class="tab-panel active">
+          <div class="form-grid">
+            <label class="field">
+              <span>First Name</span>
+              <input id="firstName" name="firstName" type="text" value="Johnathan">
+            </label>
+            <label class="field">
+              <span>Last Name</span>
+              <input id="lastName" name="lastName" type="text" value="Doe">
+            </label>
+            <label class="field">
+              <span>Email Address</span>
+              <input id="email" name="email" type="email" value="johnathan.doe@benchmark-ai.org">
+            </label>
+            <label class="field">
+              <span>Timezone</span>
+              <select id="timezone" name="timezone">
+                <option selected>(GMT+07:00) Hanoi, Bangkok, Jakarta</option>
+                <option>(GMT+08:00) Singapore, Kuala Lumpur</option>
+                <option>(GMT+09:00) Tokyo, Seoul</option>
+                <option>(GMT+00:00) London, Dublin</option>
+              </select>
+            </label>
+          </div>
+          <label class="field bio-field">
+            <span>Biography</span>
+            <textarea id="bio" name="bio" rows="4">Evaluating LLM-based autonomous coding agents across multi-turn responsive UI generation.</textarea>
+          </label>
+        </div>
+
+        <div id="securityPanel" class="tab-panel">
+          <div class="empty-settings">
+            <h2>Password &amp; Security</h2>
+            <p>Manage your password and account security settings.</p>
+          </div>
+        </div>
+
+        <div id="notificationsPanel" class="tab-panel">
+          <div class="empty-settings">
+            <h2>Notifications</h2>
+            <p>Choose how you receive updates and account alerts.</p>
+          </div>
+        </div>
+
+        <footer class="form-actions">
+          <button id="cancelBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Changes</button>
+        </footer>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-check">✓</span>
+    <span>Đã lưu thay đổi thành công!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>Nexora — Nền tảng vận hành thông minh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="navbar container" aria-label="Điều hướng chính">
+      <a class="brand" href="#" aria-label="Nexora — Trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M8 29V11l12 18 12-18v18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>Nexora</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <a href="#features">Tính năng</a>
+        <a href="#pricing">Bảng giá</a>
+        <a href="#docs">Tài liệu</a>
+        <a class="nav-cta" href="#trial">Bắt đầu ngay <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> Nền tảng vận hành thế hệ mới</div>
+          <h1>Biến dữ liệu thành<br><em>hiệu quả vượt trội.</em></h1>
+          <p class="hero-subtitle">Nexora kết nối toàn bộ quy trình vận hành, giúp đội ngũ của bạn ra quyết định nhanh hơn và tăng trưởng bền vững.</p>
+          <div class="cta-group" id="trial">
+            <a class="btn btn-primary" href="#demo">Dùng thử 14 ngày <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#demo"><span class="play" aria-hidden="true">▶</span> Xem bản demo</a>
+          </div>
+          <div class="proof"><div class="avatars"><span>NA</span><span>LM</span><span>KT</span></div><p><strong>4.9/5</strong> từ hơn 2.000 doanh nghiệp</p></div>
+        </div>
+
+        <div class="visual-wrap" id="demo">
+          <div class="glow"></div>
+          <div class="dashboard">
+            <aside class="sidebar">
+              <div class="mini-brand"><span></span>N</div>
+              <div class="side-icons"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+              <div class="side-avatar">VN</div>
+            </aside>
+            <div class="dash-main">
+              <div class="dash-top">
+                <div><small>Tổng quan</small><h3>Xin chào, Văn Nam <span>👋</span></h3></div>
+                <div class="dash-actions"><button>30 ngày⌄</button><div class="notification">●</div></div>
+              </div>
+              <div class="metric-row">
+                <article><div class="metric-label"><span>Doanh thu</span><b>•••</b></div><strong>2.84 tỷ</strong><small class="up">↗ 12.8%</small></article>
+                <article><div class="metric-label"><span>Khách hàng</span><b>•••</b></div><strong>18,429</strong><small class="up">↗ 8.2%</small></article>
+                <article><div class="metric-label"><span>Chuyển đổi</span><b>•••</b></div><strong>24.6%</strong><small class="up">↗ 4.1%</small></article>
+              </div>
+              <div class="chart-card">
+                <div class="chart-head"><div><small>Doanh thu theo thời gian</small><strong>₫2.840.000.000</strong></div><div class="legend"><span class="actual"></span> Thực tế <span class="forecast"></span> Dự kiến</div></div>
+                <div class="chart">
+                  <div class="grid-lines"><i></i><i></i><i></i><i></i></div>
+                  <svg viewBox="0 0 620 210" preserveAspectRatio="none" aria-label="Biểu đồ tăng trưởng doanh thu">
+                    <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff7a45" stop-opacity=".25"/><stop offset="100%" stop-color="#ff7a45" stop-opacity="0"/></linearGradient></defs>
+                    <path d="M0 180 C45 170 65 145 105 155 S165 118 210 132 S260 85 310 102 S375 60 420 78 S480 42 520 55 S575 25 620 34 L620 210 L0 210 Z" fill="url(#area)"/>
+                    <path d="M0 180 C45 170 65 145 105 155 S165 118 210 132 S260 85 310 102 S375 60 420 78 S480 42 520 55 S575 25 620 34" fill="none" stroke="#ff7950" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="420" cy="78" r="7" fill="#fff" stroke="#ff7950" stroke-width="4"/>
+                  </svg>
+                  <div class="chart-tip"><small>Tháng 10</small><strong>₫642M</strong></div>
+                  <div class="months"><span>T1</span><span>T3</span><span>T5</span><span>T7</span><span>T9</span><span>T11</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="partners container" id="features">
+        <p>Được tin dùng bởi các đội ngũ hàng đầu</p>
+        <div class="partner-list">
+          <div class="partner"><b>◈</b> vertex</div>
+          <div class="partner"><b>◉</b> lumon</div>
+          <div class="partner"><b>✦</b> Northstar</div>
+          <div class="partner"><b>⬡</b> CLOUDWAY</div>
+          <div class="partner"><b>◒</b> capsule</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "run_id": "exp_main_144__windsurf__T05__text_image__r3",
+  "ide": "windsurf",
+  "agent": "Cascade",
+  "model": "SWE-1.6 Slow",
+  "task_id": "T05",
+  "condition": "text_image",
+  "start_time": "2026-12-14T06:03:52.816588",
+  "duration_seconds": 31.04,
+  "status": "SUCCESS",
+  "files": [
+    "index.html",
+    "script.js",
+    "style.css"
+  ],
+  "entry_html": "index.html",
+  "total_loc": 449,
+  "sha256_hash": "eaea1d5daec0dfa7ece26f11708634456fcb7d6e802c5df46020f7ec57b8ec05",
+  "error_message": null,
+  "prompt": "Hãy xây dựng giao diện web cho 'Bảng giá dịch vụ phần mềm SaaS' (Pricing Table).\nYêu cầu:\n1. Tiêu đề và phụ đề giới thiệu các gói giá minh bạch.\n2. Công tắc gạt (Toggle Switch) chuyển đổi giữa 'Thanh toán hàng tháng' và 'Thanh toán hàng năm (Tiết kiệm 20%)'.\n3. 3 thẻ bảng giá: Starter ($19/tháng), Professional ($49/tháng - gói nổi bật với badge 'Most Popular'), Enterprise ($99/tháng).\n4. Mỗi gói liệt kê 5-6 tính năng với dấu kiểm tích hợp.\n5. Nút 'Bắt đầu sử dụng' phù hợp với từng gói.\n6. Thay đổi giá tự động khi gạt switch hàng tháng/hàng năm.\n7. Responsive 375px, 768px, 1440px.\n8. Đúng 3 file index.html, style.css, script.js tại thư mục gốc."
+}

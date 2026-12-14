@@ -1,0 +1,113 @@
+{
+  "run_id": "exp_main_144__vscode__T06__text_only__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:61718/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T06__text_only__r1/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T06__text_only__r1/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T06__text_only__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Cài đặt",
+          "ratio": 2.72,
+          "tag": "P"
+        },
+        {
+          "text": "JPG hoặc PNG. Kích thước tối đ",
+          "ratio": 2.9,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 20,
+        "top": 233,
+        "width": 335,
+        "height": 674
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ASIDE và SECTION",
+          "message": "Phần tử bị chồng lấn tọa độ (872px)",
+          "details": {
+            "el1": "settings-sidebar",
+            "el2": "content-card"
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "CÀI ĐẶT",
+          "ratio": 2.72,
+          "tag": "P"
+        },
+        {
+          "text": "JPG hoặc PNG. Kích thước tối đ",
+          "ratio": 2.9,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 235,
+        "top": 227,
+        "width": 488,
+        "height": 726
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ASIDE và SECTION",
+          "message": "Phần tử bị chồng lấn tọa độ (789px)",
+          "details": {
+            "el1": "settings-sidebar",
+            "el2": "content-card"
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "CÀI ĐẶT",
+          "ratio": 2.72,
+          "tag": "P"
+        },
+        {
+          "text": "JPG hoặc PNG. Kích thước tối đ",
+          "ratio": 2.9,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 413,
+        "top": 231,
+        "width": 852,
+        "height": 635
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

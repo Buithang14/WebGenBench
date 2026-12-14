@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng giá SaaS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="pricing-page">
+    <header class="pricing-header">
+      <span class="eyebrow">TRANSPARENT PRICING</span>
+      <h1>Flexible Plans for Teams of All Sizes</h1>
+      <p>Deploy your AI benchmark pipelines with full confidence. Upgrade or cancel anytime.</p>
+
+      <div class="billing-control" role="group" aria-label="Chọn chu kỳ thanh toán">
+        <button class="billing-option active" id="monthlyBtn" type="button" aria-pressed="true">Monthly billing</button>
+        <button class="billing-option" id="annualBtn" type="button" aria-pressed="false">
+          Annual billing <span>Save 20%</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="pricing-grid" aria-label="Các gói dịch vụ">
+      <article class="price-card">
+        <div class="card-body">
+          <h2>Starter</h2>
+          <p class="description">Ideal for individual developers &amp; small projects.</p>
+          <div class="price-row"><span class="price" data-monthly="19" data-annual="15">$19</span><span class="period">/ month</span></div>
+          <ul>
+            <li><span class="check">✓</span><span>Up to 5 benchmark tasks</span></li>
+            <li><span class="check">✓</span><span>50 AI code executions/mo</span></li>
+            <li><span class="check">✓</span><span>Standard 6-metric evaluation</span></li>
+            <li><span class="check">✓</span><span>Community Discord support</span></li>
+          </ul>
+        </div>
+        <button class="card-button secondary" type="button">Start Free 14-day Trial</button>
+      </article>
+
+      <article class="price-card featured">
+        <div class="popular-badge">MOST POPULAR</div>
+        <div class="card-body">
+          <h2>Professional</h2>
+          <p class="description">For research labs &amp; scaling engineering teams.</p>
+          <div class="price-row"><span class="price" data-monthly="49" data-annual="39">$49</span><span class="period">/ month</span></div>
+          <ul>
+            <li><span class="check">✓</span><span>Unlimited benchmark tasks</span></li>
+            <li><span class="check">✓</span><span>500 AI executions/mo</span></li>
+            <li><span class="check">✓</span><span>Multi-viewport (Desktop, Tab, Mob)</span></li>
+            <li><span class="check">✓</span><span>Blind review &amp; Fleiss' Kappa</span></li>
+            <li><span class="check">✓</span><span>Priority email &amp; chat support</span></li>
+          </ul>
+        </div>
+        <button class="card-button primary" type="button">Get Started Now</button>
+      </article>
+
+      <article class="price-card">
+        <div class="card-body">
+          <h2>Enterprise</h2>
+          <p class="description">Custom infrastructure &amp; high-concurrency needs.</p>
+          <div class="price-row"><span class="price" data-monthly="99" data-annual="79">$99</span><span class="period">/ month</span></div>
+          <ul>
+            <li><span class="check">✓</span><span>Custom IDE adapters &amp; runners</span></li>
+            <li><span class="check">✓</span><span>Dedicated cloud batch runner</span></li>
+            <li><span class="check">✓</span><span>Automated thesis PDF export</span></li>
+            <li><span class="check">✓</span><span>99.9% uptime SLA</span></li>
+            <li><span class="check">✓</span><span>Dedicated account manager</span></li>
+          </ul>
+        </div>
+        <button class="card-button secondary" type="button">Contact Sales</button>
+      </article>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

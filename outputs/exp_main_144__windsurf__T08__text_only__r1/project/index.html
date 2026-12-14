@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFlow - Nền tảng công nghệ số 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sticky Header / Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <!-- Logo -->
+                <a href="#" class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="#6366f1"/>
+                        <path d="M20 10L28 18L20 26L12 18L20 10Z" fill="white"/>
+                        <path d="M14 26L20 32L26 26" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>TechFlow</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-links">
+                    <a href="#features">Tính năng</a>
+                    <a href="#pricing">Bảng giá</a>
+                    <a href="#docs">Tài liệu</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="nav-cta">
+                    <a href="#" class="btn btn-primary">Bắt đầu ngay</a>
+                </div>
+
+                <!-- Hamburger Menu Button -->
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <nav class="mobile-nav-links">
+                <a href="#features">Tính năng</a>
+                <a href="#pricing">Bảng giá</a>
+                <a href="#docs">Tài liệu</a>
+                <a href="#" class="btn btn-primary mobile-cta">Bắt đầu ngay</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Left: Text Content -->
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Nâng tầm doanh nghiệp của bạn với
+                        <span class="gradient-text">công nghệ đột phá</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Tự động hóa quy trình, tối ưu hiệu suất và tăng trưởng doanh thu với nền tảng all-in-one tích hợp AI tiên tiến nhất. Tham gia hàng ngàn doanh nghiệp đang tin dùng.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#" class="btn btn-primary btn-large">
+                            Dùng thử 14 ngày
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="btn btn-secondary btn-large">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Xem bản demo
+                        </a>
+                    </div>
+                    <div class="hero-trust">
+                        <span class="trust-label">Tin dùng bởi:</span>
+                        <div class="trust-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">10K+</span>
+                                <span class="stat-label">Doanh nghiệp</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">4.9/5</span>
+                                <span class="stat-label">Đánh giá</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">99.9%</span>
+                                <span class="stat-label">Uptime</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Product Mockup -->
+                <div class="hero-visual">
+                    <div class="mockup-container">
+                        <div class="mockup-window">
+                            <div class="mockup-header">
+                                <div class="window-controls">
+                                    <span class="control red"></span>
+                                    <span class="control yellow"></span>
+                                    <span class="control green"></span>
+                                </div>
+                                <div class="window-title">Dashboard - TechFlow</div>
+                            </div>
+                            <div class="mockup-body">
+                                <div class="mockup-sidebar">
+                                    <div class="sidebar-item active"></div>
+                                    <div class="sidebar-item"></div>
+                                    <div class="sidebar-item"></div>
+                                    <div class="sidebar-item"></div>
+                                </div>
+                                <div class="mockup-main">
+                                    <div class="mockup-chart">
+                                        <div class="chart-bar" style="height: 60%"></div>
+                                        <div class="chart-bar" style="height: 80%"></div>
+                                        <div class="chart-bar" style="height: 45%"></div>
+                                        <div class="chart-bar" style="height: 90%"></div>
+                                        <div class="chart-bar" style="height: 70%"></div>
+                                        <div class="chart-bar" style="height: 85%"></div>
+                                        <div class="chart-bar" style="height: 95%"></div>
+                                    </div>
+                                    <div class="mockup-cards">
+                                        <div class="mockup-card"></div>
+                                        <div class="mockup-card"></div>
+                                        <div class="mockup-card"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Floating Elements -->
+                        <div class="floating-card float-1">
+                            <div class="float-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13 7L18 12L13 17" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M6 12H18" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="float-content">
+                                <span class="float-label">Tăng trưởng</span>
+                                <span class="float-value">+127%</span>
+                            </div>
+                        </div>
+                        <div class="floating-card float-2">
+                            <div class="float-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L12 22M2 12L22 12" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="float-content">
+                                <span class="float-label">Người dùng mới</span>
+                                <span class="float-value">+2,456</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Logos Section -->
+    <section class="partners">
+        <div class="container">
+            <p class="partners-title">Được tin dùng bởi các thương hiệu hàng đầu</p>
+            <div class="partners-logos">
+                <div class="partner-logo">
+                    <svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="0" y="28" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#64748b">SPOTIFY</text>
+                    </svg>
+                </div>
+                <div class="partner-logo">
+                    <svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="0" y="28" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#64748b">SLACK</text>
+                    </svg>
+                </div>
+                <div class="partner-logo">
+                    <svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="0" y="28" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#64748b">NOTION</text>
+                    </svg>
+                </div>
+                <div class="partner-logo">
+                    <svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="0" y="28" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#64748b">FIGMA</text>
+                    </svg>
+                </div>
+                <div class="partner-logo">
+                    <svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="0" y="28" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#64748b">INTER</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

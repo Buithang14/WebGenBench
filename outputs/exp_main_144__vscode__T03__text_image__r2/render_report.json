@@ -1,0 +1,153 @@
+{
+  "run_id": "exp_main_144__vscode__T03__text_image__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:64041/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T03__text_image__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T03__text_image__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T03__text_image__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (150x17px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 150.3125,
+            "h": 17
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Theo dõi chỉ số kinh doanh the",
+          "ratio": 3.74,
+          "tag": "P"
+        },
+        {
+          "text": "So với tháng trước",
+          "ratio": 2.51,
+          "tag": "P"
+        },
+        {
+          "text": "Trong 30 ngày qua",
+          "ratio": 2.51,
+          "tag": "P"
+        },
+        {
+          "text": "Mục tiêu: 90%",
+          "ratio": 2.51,
+          "tag": "P"
+        },
+        {
+          "text": "Cần xử lý trong hôm nay",
+          "ratio": 2.51,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (236x17px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 236.09375,
+            "h": 17
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Theo dõi chỉ số kinh doanh the",
+          "ratio": 3.74,
+          "tag": "P"
+        },
+        {
+          "text": "So với tháng trước",
+          "ratio": 2.51,
+          "tag": "P"
+        },
+        {
+          "text": "Trong 30 ngày qua",
+          "ratio": 2.51,
+          "tag": "P"
+        },
+        {
+          "text": "Mục tiêu: 90%",
+          "ratio": 2.51,
+          "tag": "P"
+        },
+        {
+          "text": "Cần xử lý trong hôm nay",
+          "ratio": 2.51,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (370x17px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 370.3125,
+            "h": 17
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Theo dõi chỉ số kinh doanh the",
+          "ratio": 3.74,
+          "tag": "P"
+        },
+        {
+          "text": "So với tháng trước",
+          "ratio": 2.51,
+          "tag": "P"
+        },
+        {
+          "text": "Trong 30 ngày qua",
+          "ratio": 2.51,
+          "tag": "P"
+        },
+        {
+          "text": "Mục tiêu: 90%",
+          "ratio": 2.51,
+          "tag": "P"
+        },
+        {
+          "text": "Cần xử lý trong hôm nay",
+          "ratio": 2.51,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

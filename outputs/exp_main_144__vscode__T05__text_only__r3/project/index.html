@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bảng giá dịch vụ phần mềm SaaS">
+  <title>Bảng giá dịch vụ SaaS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="pricing-page">
+    <section class="pricing-section" aria-labelledby="pricing-title">
+      <header class="pricing-header">
+        <p class="eyebrow">BẢNG GIÁ ĐƠN GIẢN</p>
+        <h1 id="pricing-title">Chọn gói phù hợp với bạn</h1>
+        <p class="subtitle">Giá minh bạch, tính năng đầy đủ. Nâng cấp hoặc hạ cấp bất kỳ lúc nào.</p>
+
+        <div class="billing-toggle" role="group" aria-label="Chu kỳ thanh toán">
+          <span class="billing-label" id="monthly-label">Thanh toán hàng tháng</span>
+          <button class="toggle-switch" id="billing-toggle" type="button" role="switch" aria-checked="false" aria-labelledby="monthly-label yearly-label">
+            <span class="toggle-thumb"></span>
+          </button>
+          <span class="billing-label yearly-label" id="yearly-label">Thanh toán hàng năm <strong>Tiết kiệm 20%</strong></span>
+        </div>
+      </header>
+
+      <div class="pricing-grid">
+        <article class="pricing-card">
+          <div class="card-header">
+            <h2>Starter</h2>
+            <p>Dành cho cá nhân và dự án nhỏ</p>
+          </div>
+          <div class="price-wrap">
+            <span class="currency">$</span>
+            <span class="price" data-monthly="19" data-yearly="15.20">19</span>
+            <span class="period">/tháng</span>
+          </div>
+          <p class="billing-note">Thanh toán hàng tháng</p>
+          <button class="cta-button cta-secondary" type="button">Bắt đầu sử dụng</button>
+          <div class="feature-list">
+            <h3>Tính năng bao gồm</h3>
+            <ul>
+              <li><span class="check" aria-hidden="true">✓</span><span>1 workspace</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>5 thành viên</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>10 GB dung lượng lưu trữ</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Báo cáo cơ bản</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Hỗ trợ qua email</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="pricing-card featured">
+          <div class="popular-badge">Most Popular</div>
+          <div class="card-header">
+            <h2>Professional</h2>
+            <p>Dành cho nhóm đang phát triển</p>
+          </div>
+          <div class="price-wrap">
+            <span class="currency">$</span>
+            <span class="price" data-monthly="49" data-yearly="39.20">49</span>
+            <span class="period">/tháng</span>
+          </div>
+          <p class="billing-note">Thanh toán hàng tháng</p>
+          <button class="cta-button cta-primary" type="button">Bắt đầu sử dụng</button>
+          <div class="feature-list">
+            <h3>Tính năng bao gồm</h3>
+            <ul>
+              <li><span class="check" aria-hidden="true">✓</span><span>10 workspace</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>25 thành viên</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>100 GB dung lượng lưu trữ</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Báo cáo nâng cao</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Tích hợp API</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Hỗ trợ ưu tiên</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="pricing-card">
+          <div class="card-header">
+            <h2>Enterprise</h2>
+            <p>Dành cho doanh nghiệp quy mô lớn</p>
+          </div>
+          <div class="price-wrap">
+            <span class="currency">$</span>
+            <span class="price" data-monthly="99" data-yearly="79.20">99</span>
+            <span class="period">/tháng</span>
+          </div>
+          <p class="billing-note">Thanh toán hàng tháng</p>
+          <button class="cta-button cta-secondary" type="button">Bắt đầu sử dụng</button>
+          <div class="feature-list">
+            <h3>Tính năng bao gồm</h3>
+            <ul>
+              <li><span class="check" aria-hidden="true">✓</span><span>Workspace không giới hạn</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Thành viên không giới hạn</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>1 TB dung lượng lưu trữ</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Báo cáo tùy chỉnh</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>SSO & bảo mật nâng cao</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Quản lý tài khoản riêng</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

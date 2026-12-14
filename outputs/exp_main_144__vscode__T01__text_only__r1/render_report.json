@@ -1,0 +1,117 @@
+{
+  "run_id": "exp_main_144__vscode__T01__text_only__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:59749/index.html",
+  "screenshots": {
+    "375": "E:/WEBGENBENCH/outputs/exp_main_144__vscode__T01__text_only__r1/screenshots/viewport_375px.png",
+    "768": "E:/WEBGENBENCH/outputs/exp_main_144__vscode__T01__text_only__r1/screenshots/viewport_768px.png",
+    "1440": "E:/WEBGENBENCH/outputs/exp_main_144__vscode__T01__text_only__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (17x17px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 17,
+            "h": 17
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.forgot-link",
+          "message": "Vùng bấm tương tác quá nhỏ (107x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 107.0625,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [],
+      "main_card_bbox": {
+        "left": 16,
+        "top": 109,
+        "width": 343,
+        "height": 595
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (17x17px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 17,
+            "h": 17
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.forgot-link",
+          "message": "Vùng bấm tương tác quá nhỏ (107x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 107.0625,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [],
+      "main_card_bbox": {
+        "left": 164,
+        "top": 205,
+        "width": 440,
+        "height": 615
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (17x17px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 17,
+            "h": 17
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.forgot-link",
+          "message": "Vùng bấm tương tác quá nhỏ (107x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 107.0625,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [],
+      "main_card_bbox": {
+        "left": 500,
+        "top": 143,
+        "width": 440,
+        "height": 615
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

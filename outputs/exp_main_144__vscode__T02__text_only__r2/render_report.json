@@ -1,0 +1,219 @@
+{
+  "run_id": "exp_main_144__vscode__T02__text_only__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:50981/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T02__text_only__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T02__text_only__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T02__text_only__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "BUTTON_VERTICAL_MISALIGNMENT",
+          "target": "BUTTON.toggle-password",
+          "message": "Nút con bị lệch tâm dọc 206.0px",
+          "details": {
+            "offset": 206
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (13x13px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (113x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 113.046875,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (67x17px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 66.828125,
+            "h": 17
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Tạo tài khoản để bắt đầu trải ",
+          "ratio": 4.11,
+          "tag": "P"
+        },
+        {
+          "text": "Đã có tài khoản? Đăng nhập",
+          "ratio": 4.11,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 31,
+        "top": 196,
+        "width": 313,
+        "height": 667
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "BUTTON_VERTICAL_MISALIGNMENT",
+          "target": "BUTTON.toggle-password",
+          "message": "Nút con bị lệch tâm dọc 210.0px",
+          "details": {
+            "offset": 210
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (13x13px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (113x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 113.046875,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (154x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 153.71875,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (67x17px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 66.828125,
+            "h": 17
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Tạo tài khoản để bắt đầu trải ",
+          "ratio": 4.11,
+          "tag": "P"
+        },
+        {
+          "text": "Đã có tài khoản? Đăng nhập",
+          "ratio": 4.11,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 133,
+        "top": 327,
+        "width": 502,
+        "height": 549
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "BUTTON_VERTICAL_MISALIGNMENT",
+          "target": "BUTTON.toggle-password",
+          "message": "Nút con bị lệch tâm dọc 210.0px",
+          "details": {
+            "offset": 210
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#terms",
+          "message": "Vùng bấm tương tác quá nhỏ (13x13px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (113x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 113.046875,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (154x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 153.71875,
+            "h": 16
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (67x17px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 66.828125,
+            "h": 17
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Tạo tài khoản để bắt đầu trải ",
+          "ratio": 4.11,
+          "tag": "P"
+        },
+        {
+          "text": "Đã có tài khoản? Đăng nhập",
+          "ratio": 4.11,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 483,
+        "top": 265,
+        "width": 474,
+        "height": 549
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

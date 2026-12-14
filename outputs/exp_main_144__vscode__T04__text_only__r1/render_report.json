@@ -1,0 +1,170 @@
+{
+  "run_id": "exp_main_144__vscode__T04__text_only__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:62458/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T04__text_only__r1/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T04__text_only__r1/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T04__text_only__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "BỘ SƯU TẬP MỚI",
+          "ratio": 3.48,
+          "tag": "P"
+        },
+        {
+          "text": "Những sản phẩm tinh tế cho khô",
+          "ratio": 4.11,
+          "tag": "P"
+        },
+        {
+          "text": "Đồ điện tử",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thời trang",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Phụ kiện",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và P",
+          "message": "Phần tử bị chồng lấn tọa độ (58px)",
+          "details": {
+            "el1": "",
+            "el2": "hero-copy"
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "BỘ SƯU TẬP MỚI",
+          "ratio": 3.48,
+          "tag": "P"
+        },
+        {
+          "text": "Những sản phẩm tinh tế cho khô",
+          "ratio": 4.11,
+          "tag": "P"
+        },
+        {
+          "text": "Đồ điện tử",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thời trang",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Phụ kiện",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và P",
+          "message": "Phần tử bị chồng lấn tọa độ (58px)",
+          "details": {
+            "el1": "",
+            "el2": "hero-copy"
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.active",
+          "message": "Vùng bấm tương tác quá nhỏ (59x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 58.796875,
+            "h": 18
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (65x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 65.015625,
+            "h": 18
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (77x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 76.9375,
+            "h": 18
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "BỘ SƯU TẬP MỚI",
+          "ratio": 3.48,
+          "tag": "P"
+        },
+        {
+          "text": "Những sản phẩm tinh tế cho khô",
+          "ratio": 4.11,
+          "tag": "P"
+        },
+        {
+          "text": "Đồ điện tử",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Thời trang",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Phụ kiện",
+          "ratio": 4.39,
+          "tag": "BUTTON"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

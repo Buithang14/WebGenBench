@@ -1,0 +1,122 @@
+{
+  "run_id": "exp_main_144__windsurf__T03__text_only__r3",
+  "task_id": "T03",
+  "total_score": 85.3,
+  "weights": {
+    "html_validity": 0.15,
+    "accessibility": 0.2,
+    "responsive": 0.2,
+    "design_similarity": 0.25,
+    "code_quality": 0.1,
+    "runtime_cleanliness": 0.1
+  },
+  "metrics": {
+    "html_validity": {
+      "score": 100.0,
+      "weight": 0.15,
+      "weighted_contribution": 15.0,
+      "raw_value": {
+        "has_doctype": true,
+        "has_lang": true,
+        "has_charset": true,
+        "has_viewport": true,
+        "has_title": true,
+        "duplicate_ids": [],
+        "semantic_tags_found": [
+          "main",
+          "section",
+          "header",
+          "nav"
+        ]
+      },
+      "issues": []
+    },
+    "accessibility": {
+      "score": 45.0,
+      "weight": 0.2,
+      "weighted_contribution": 9.0,
+      "raw_value": {
+        "total_inputs": 1,
+        "unlabeled_inputs_count": 1,
+        "total_images": 0,
+        "missing_alt_images_count": 0,
+        "total_buttons": 0,
+        "has_h1": false,
+        "aria_elements_count": 0
+      },
+      "issues": [
+        "Có 1 input thiếu nhãn label rõ ràng: ['<input class=\"search-input\" pl']",
+        "Trang thiếu thẻ tiêu đề chính cấp 1 (<h1>).",
+        "Khuyến nghị bổ sung các thuộc tính hỗ trợ tiếp cận (ARIA roles, autocomplete, required)."
+      ]
+    },
+    "responsive": {
+      "score": 100.0,
+      "weight": 0.2,
+      "weighted_contribution": 20.0,
+      "raw_value": {
+        "has_media_query": true,
+        "has_flex": true,
+        "has_grid": true,
+        "viewports_evaluated": [
+          "375",
+          "768",
+          "1440"
+        ]
+      },
+      "issues": [
+        "[Lỗi đè phần tử] Phần tử bị chồng lấn tọa độ (139px) tại DIV và DIV"
+      ]
+    },
+    "design_similarity": {
+      "score": 88.19,
+      "weight": 0.25,
+      "weighted_contribution": 22.05,
+      "raw_value": {
+        "full_frame_score": 89.89,
+        "roi_ssim": 72.19,
+        "roi_hist": 99.87,
+        "roi_aspect_ratio_sim": 100.0,
+        "roi_composite_score": 87.46,
+        "card_bbox_detected": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        }
+      },
+      "issues": [
+        "Cấu trúc nội dung chi tiết trong Card có sự khác biệt (ROI SSIM: 72.2%)."
+      ]
+    },
+    "code_quality": {
+      "score": 92.5,
+      "weight": 0.1,
+      "weighted_contribution": 9.25,
+      "raw_value": {
+        "has_html": true,
+        "has_css": true,
+        "has_js": true,
+        "inline_styles_count": 0,
+        "inline_events_count": 0,
+        "has_css_vars": true,
+        "has_event_listener": true
+      },
+      "issues": [
+        "JavaScript nên sử dụng đầy đủ addEventListener và kiểm tra tính hợp lệ dữ liệu."
+      ]
+    },
+    "runtime_cleanliness": {
+      "score": 100.0,
+      "weight": 0.1,
+      "weighted_contribution": 10.0,
+      "raw_value": {
+        "page_errors_count": 0,
+        "console_errors_count": 0,
+        "failed_requests_count": 0,
+        "console_warnings_count": 0
+      },
+      "issues": []
+    }
+  }
+}

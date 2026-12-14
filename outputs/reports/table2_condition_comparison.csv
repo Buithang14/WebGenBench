@@ -1,0 +1,37 @@
+﻿IDE,ide_key,Tiêu chí,N (text_only),text_only (Mean ± SD),N (text_image),text_image (Mean ± SD),Delta (text_image - text_only),Chênh lệch Δ
+Cursor,cursor,Điểm tổng hợp (/100),1,95.67 ± 0.00,0,N/A,,N/A
+Cursor,cursor,HTML Validity,1,100.00 ± 0.00,0,N/A,,N/A
+Cursor,cursor,Accessibility,1,92.00 ± 0.00,0,N/A,,N/A
+Cursor,cursor,Responsive,1,100.00 ± 0.00,0,N/A,,N/A
+Cursor,cursor,Design Similarity,1,89.07 ± 0.00,0,N/A,,N/A
+Cursor,cursor,Code Quality,1,100.00 ± 0.00,0,N/A,,N/A
+Cursor,cursor,Runtime Cleanliness,1,100.00 ± 0.00,0,N/A,,N/A
+Cursor,cursor,Thời gian sinh code (s),1,135.26 ± 0.00,0,N/A,,N/A
+Cursor,cursor,Số dòng code (LOC),1,580.0 ± 0.0,0,N/A,,N/A
+Windsurf,windsurf,Điểm tổng hợp (/100),22,85.68 ± 4.30,21,86.10 ± 3.44,0.42,+0.42
+Windsurf,windsurf,HTML Validity,22,96.25 ± 3.84,21,96.79 ± 4.48,0.54,+0.54
+Windsurf,windsurf,Accessibility,22,75.98 ± 14.15,21,73.57 ± 14.83,-2.41,-2.41
+Windsurf,windsurf,Responsive,22,100.00 ± 0.00,21,100.00 ± 0.00,0.0,+0.00
+Windsurf,windsurf,Design Similarity,22,70.60 ± 12.49,21,75.32 ± 9.33,4.72,+4.72
+Windsurf,windsurf,Code Quality,22,83.98 ± 10.17,21,83.21 ± 12.75,-0.77,-0.77
+Windsurf,windsurf,Runtime Cleanliness,22,100.00 ± 0.00,21,97.14 ± 9.02,-2.86,-2.86
+Windsurf,windsurf,Thời gian sinh code (s),22,35.57 ± 7.96,21,41.86 ± 8.26,6.29,+6.29
+Windsurf,windsurf,Số dòng code (LOC),22,787.2 ± 231.7,21,791.9 ± 244.7,4.7,+4.7
+Visual Studio Code,vscode,Điểm tổng hợp (/100),24,91.57 ± 3.56,24,92.17 ± 2.87,0.6,+0.60
+Visual Studio Code,vscode,HTML Validity,24,100.00 ± 0.00,24,100.00 ± 0.00,0.0,+0.00
+Visual Studio Code,vscode,Accessibility,24,89.83 ± 3.92,24,89.28 ± 4.37,-0.55,-0.55
+Visual Studio Code,vscode,Responsive,24,98.75 ± 3.38,24,97.08 ± 6.90,-1.67,-1.67
+Visual Studio Code,vscode,Design Similarity,24,77.77 ± 11.87,24,81.95 ± 7.01,4.18,+4.18
+Visual Studio Code,vscode,Code Quality,24,94.06 ± 6.87,24,94.06 ± 6.63,0.0,+0.00
+Visual Studio Code,vscode,Runtime Cleanliness,24,100.00 ± 0.00,24,100.00 ± 0.00,0.0,+0.00
+Visual Studio Code,vscode,Thời gian sinh code (s),24,142.73 ± 45.74,24,140.23 ± 46.94,-2.5,-2.50
+Visual Studio Code,vscode,Số dòng code (LOC),24,494.9 ± 116.8,24,417.5 ± 100.0,-77.4,-77.4
+Tất cả IDE (Overall),overall,Điểm tổng hợp (/100),47,88.90 ± 4.94,45,89.33 ± 4.37,0.43,+0.43
+Tất cả IDE (Overall),overall,HTML Validity,47,98.24 ± 3.21,45,98.50 ± 3.43,0.26,+0.26
+Tất cả IDE (Overall),overall,Accessibility,47,83.40 ± 12.19,45,81.95 ± 13.15,-1.45,-1.45
+Tất cả IDE (Overall),overall,Responsive,47,99.36 ± 2.47,45,98.44 ± 5.20,-0.92,-0.92
+Tất cả IDE (Overall),overall,Design Similarity,47,74.65 ± 12.62,45,78.86 ± 8.75,4.21,+4.21
+Tất cả IDE (Overall),overall,Code Quality,47,89.47 ± 9.93,45,89.00 ± 11.26,-0.47,-0.47
+Tất cả IDE (Overall),overall,Runtime Cleanliness,47,100.00 ± 0.00,45,98.67 ± 6.25,-1.33,-1.33
+Tất cả IDE (Overall),overall,Thời gian sinh code (s),47,92.41 ± 63.09,45,94.32 ± 60.38,1.91,+1.91
+Tất cả IDE (Overall),overall,Số dòng code (LOC),47,633.5 ± 229.6,45,592.2 ± 261.0,-41.3,-41.3

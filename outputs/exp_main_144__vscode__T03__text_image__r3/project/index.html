@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển KPI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 12h3l2-5 4 10 2-5h5"/></svg>
+      </div>
+      <span>WebAnalytics</span>
+    </div>
+
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="nav-item active" href="#">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Bảng điều khiển</span>
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg>
+        <span>Hiệu suất</span>
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Khách hàng</span>
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M20 7h-9M20 12h-9M20 17h-9M5 7h.01M5 12h.01M5 17h.01"/></svg>
+        <span>Giao dịch</span>
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-1.42 1.42-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V20h-2v-.08A1.65 1.65 0 0 0 12 18.4a1.65 1.65 0 0 0-1.82.33l-.06.06-1.42-1.42.06-.06A1.65 1.65 0 0 0 9.1 15a1.65 1.65 0 0 0-1.51-1H7v-2h.59A1.65 1.65 0 0 0 9.1 10.5a1.65 1.65 0 0 0-.33-1.82l-.06-.06L10.13 7.2l.06.06A1.65 1.65 0 0 0 12 7.6a1.65 1.65 0 0 0 1-1.51V6h2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06 1.42 1.42-.06.06a1.65 1.65 0 0 0-.33 1.82A1.65 1.65 0 0 0 20.4 12H21v2h-.59A1.65 1.65 0 0 0 19.4 15Z"/></svg>
+        <span>Cài đặt</span>
+      </a>
+    </nav>
+
+    <button class="sidebar-collapse" id="sidebarCollapse" aria-label="Thu gọn thanh điều hướng">
+      <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+  </aside>
+
+  <div class="main-shell">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Mở menu">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="searchInput" type="search" placeholder="Tìm kiếm giao dịch, khách hàng..." autocomplete="off">
+      </label>
+      <div class="account">
+        <div class="account-copy">
+          <strong>Nguyễn Minh Anh</strong>
+          <span>Quản trị viên</span>
+        </div>
+        <div class="avatar">NM</div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">TỔNG QUAN</p>
+          <h1>Bảng điều khiển KPI</h1>
+        </div>
+        <button class="period-button">
+          30 ngày gần nhất
+          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </section>
+
+      <section class="kpi-grid" aria-label="Các chỉ số KPI">
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Doanh thu</span><div class="kpi-icon blue"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H7"/></svg></div></div>
+          <div class="kpi-value">$45,230</div>
+          <div class="kpi-change"><span class="up">↗ 12%</span><small>so với kỳ trước</small></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Khách hàng mới</span><div class="kpi-icon purple"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div></div>
+          <div class="kpi-value">1,240</div>
+          <div class="kpi-change"><span class="up">↗ 5%</span><small>so với kỳ trước</small></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Tỷ lệ hoàn thành</span><div class="kpi-icon green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></div></div>
+          <div class="kpi-value">89.4%</div>
+          <div class="kpi-change"><span class="up">↗ 3.2%</span><small>so với kỳ trước</small></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Đơn hàng đang xử lý</span><div class="kpi-icon orange"><svg viewBox="0 0 24 24"><path d="M6 2v4M18 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/></svg></div></div>
+          <div class="kpi-value">342</div>
+          <div class="kpi-change"><span class="neutral">• 18</span><small>đơn ưu tiên</small></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel chart-panel">
+          <div class="panel-header">
+            <div><p class="panel-title">Doanh thu theo tháng</p><p class="panel-subtitle">Tổng quan 7 tháng gần nhất</p></div>
+            <div class="chart-total"><small>Tổng</small><strong>$268,640</strong></div>
+          </div>
+          <div class="chart" aria-label="Biểu đồ doanh thu theo tháng">
+            <div class="y-axis"><span>$50k</span><span>$40k</span><span>$30k</span><span>$20k</span><span>$10k</span><span>$0</span></div>
+            <div class="plot">
+              <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="bars">
+                <div class="bar-wrap"><div class="bar" style="--h: 58%"></div><span>Thg 6</span></div>
+                <div class="bar-wrap"><div class="bar" style="--h: 72%"></div><span>Thg 7</span></div>
+                <div class="bar-wrap"><div class="bar" style="--h: 63%"></div><span>Thg 8</span></div>
+                <div class="bar-wrap"><div class="bar" style="--h: 84%"></div><span>Thg 9</span></div>
+                <div class="bar-wrap"><div class="bar" style="--h: 76%"></div><span>Thg 10</span></div>
+                <div class="bar-wrap"><div class="bar" style="--h: 92%"></div><span>Thg 11</span></div>
+                <div class="bar-wrap"><div class="bar highlight" style="--h: 88%"></div><span>Thg 12</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel activity-panel">
+          <div class="panel-header">
+            <div><p class="panel-title">Hoạt động gần đây</p><p class="panel-subtitle">Cập nhật mới nhất</p></div>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item"><div class="activity-icon success"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 7"/></svg></div><div><strong>Thanh toán thành công</strong><span>#DH-1048 · 2 phút trước</span></div></div>
+            <div class="activity-item"><div class="activity-icon warning"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div><div><strong>Đơn hàng mới</strong><span>#DH-1047 · 12 phút trước</span></div></div>
+            <div class="activity-item"><div class="activity-icon info"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg></div><div><strong>Khách hàng mới</strong><span>Trần Thu Hà · 28 phút trước</span></div></div>
+            <div class="activity-item"><div class="activity-icon danger"><svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div><div><strong>Cần chú ý</strong><span>Đơn #DH-1042 · 1 giờ trước</span></div></div>
+          </div>
+        </article>
+
+        <article class="panel table-panel">
+          <div class="panel-header table-heading">
+            <div><p class="panel-title">Giao dịch gần nhất</p><p class="panel-subtitle">Danh sách đơn hàng mới cập nhật</p></div>
+            <button class="outline-button">Xem tất cả</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Trạng thái</th><th>Số tiền</th></tr></thead>
+              <tbody id="transactionBody">
+                <tr><td><strong>#DH-1048</strong></td><td><div class="customer"><span class="customer-avatar coral">LH</span><div><strong>Lê Hoàng</strong><small>hoang@email.vn</small></div></div></td><td><span class="status success">Thành công</span></td><td><strong>$2,450</strong></td></tr>
+                <tr><td><strong>#DH-1047</strong></td><td><div class="customer"><span class="customer-avatar blue-avatar">TH</span><div><strong>Trần Thu Hà</strong><small>ha.tran@email.vn</small></div></div></td><td><span class="status processing">Đang xử lý</span></td><td><strong>$1,280</strong></td></tr>
+                <tr><td><strong>#DH-1046</strong></td><td><div class="customer"><span class="customer-avatar purple-avatar">PN</span><div><strong>Phạm Nam</strong><small>nam.pham@email.vn</small></div></div></td><td><span class="status cancelled">Hủy</span></td><td><strong>$890</strong></td></tr>
+                <tr><td><strong>#DH-1045</strong></td><td><div class="customer"><span class="customer-avatar green-avatar">VM</span><div><strong>Vũ Mai</strong><small>mai.vu@email.vn</small></div></div></td><td><span class="status success">Thành công</span></td><td><strong>$3,720</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="no-results" id="noResults">Không tìm thấy giao dịch phù hợp.</div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

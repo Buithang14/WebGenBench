@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển KPI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark">W</span>
+      <span class="brand-name">WebAnalytics</span>
+    </div>
+
+    <nav class="nav-list" aria-label="Điều hướng chính">
+      <a class="nav-item active" href="#"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon">◫</span><span>Hiệu suất</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon">♙</span><span>Người dùng &amp; lưu lượng</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon">▣</span><span>Chuyển đổi</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon">⚙</span><span>Cài đặt</span></a>
+    </nav>
+  </aside>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <label class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Tìm kiếm giao dịch, khách hàng..." autocomplete="off">
+      </label>
+      <button class="profile" type="button" aria-label="Mở hồ sơ người dùng">
+        <span class="profile-copy"><strong>Nguyễn Minh Anh</strong><small>Quản trị viên</small></span>
+        <span class="avatar">NMA</span>
+      </button>
+    </header>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">TỔNG QUAN</p>
+          <h1>Bảng điều khiển KPI</h1>
+        </div>
+        <button class="period-button" type="button"><span>▣</span> 30 ngày gần nhất <span class="chevron">⌄</span></button>
+      </section>
+
+      <section class="kpi-grid" aria-label="Chỉ số KPI">
+        <article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">DOANH THU</span><span class="trend positive">↗ 12%</span></div>
+          <strong class="kpi-value">$45,230</strong>
+          <p>So với tháng trước</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">KHÁCH HÀNG MỚI</span><span class="trend positive">↗ 5%</span></div>
+          <strong class="kpi-value">1,240</strong>
+          <p>Khách hàng trong kỳ</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">TỶ LỆ HOÀN THÀNH</span><span class="trend neutral">↗ 2.1%</span></div>
+          <strong class="kpi-value">89.4%</strong>
+          <p>Mục tiêu: 90%</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">ĐƠN ĐANG XỬ LÝ</span><span class="trend negative">↘ 8%</span></div>
+          <strong class="kpi-value">342</strong>
+          <p>Cần xử lý trong 24h</p>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel chart-panel">
+          <div class="panel-header">
+            <div><h2>Doanh thu theo ngày</h2><p>7 ngày gần nhất</p></div>
+            <div class="chart-total"><strong>$12,840</strong><span>+8.2%</span></div>
+          </div>
+          <div class="chart" aria-label="Biểu đồ doanh thu 7 ngày">
+            <div class="chart-grid"><span>$8k</span><span>$6k</span><span>$4k</span><span>$2k</span><span>$0</span></div>
+            <div class="bars">
+              <div class="bar-wrap"><div class="bar" style="--h:58%"></div><span>CN</span></div>
+              <div class="bar-wrap"><div class="bar" style="--h:72%"></div><span>T2</span></div>
+              <div class="bar-wrap"><div class="bar" style="--h:46%"></div><span>T3</span></div>
+              <div class="bar-wrap"><div class="bar" style="--h:84%"></div><span>T4</span></div>
+              <div class="bar-wrap"><div class="bar" style="--h:68%"></div><span>T5</span></div>
+              <div class="bar-wrap"><div class="bar" style="--h:92%"></div><span>T6</span></div>
+              <div class="bar-wrap"><div class="bar" style="--h:76%"></div><span>T7</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel traffic-panel">
+          <div class="panel-header"><div><h2>Nguồn truy cập</h2><p>Phân bổ phiên truy cập</p></div></div>
+          <div class="donut-wrap">
+            <div class="donut"><div><strong>18.4K</strong><span>Tổng truy cập</span></div></div>
+            <div class="legend">
+              <div><span class="dot blue"></span><span>Tìm kiếm</span><strong>48%</strong></div>
+              <div><span class="dot cyan"></span><span>Trực tiếp</span><strong>32%</strong></div>
+              <div><span class="dot violet"></span><span>Mạng xã hội</span><strong>20%</strong></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-header table-heading">
+          <div><h2>Giao dịch gần nhất</h2><p>Cập nhật theo thời gian thực</p></div>
+          <button class="view-button" type="button">Xem tất cả <span>→</span></button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Trạng thái</th><th class="amount">Số tiền</th></tr></thead>
+            <tbody id="transactionTable">
+              <tr><td><strong>#DH-1048</strong></td><td><div class="customer"><span class="customer-avatar purple">LT</span><div><strong>Lê Thanh Tú</strong><small>tule@gmail.com</small></div></div></td><td><span class="status success">Thành công</span></td><td class="amount">$1,240.00</td></tr>
+              <tr><td><strong>#DH-1047</strong></td><td><div class="customer"><span class="customer-avatar blue-bg">PH</span><div><strong>Phạm Hải Long</strong><small>longpham@mail.vn</small></div></div></td><td><span class="status processing">Đang xử lý</span></td><td class="amount">$860.50</td></tr>
+              <tr><td><strong>#DH-1046</strong></td><td><div class="customer"><span class="customer-avatar amber">NA</span><div><strong>Ngô Ánh Dương</strong><small>duong.ngo@mail.vn</small></div></div></td><td><span class="status success">Thành công</span></td><td class="amount">$2,180.00</td></tr>
+              <tr><td><strong>#DH-1045</strong></td><td><div class="customer"><span class="customer-avatar green-bg">VT</span><div><strong>Vũ Thảo Vy</strong><small>vyvu@gmail.com</small></div></div></td><td><span class="status cancelled">Hủy</span></td><td class="amount">$420.25</td></tr>
+              <tr><td><strong>#DH-1044</strong></td><td><div class="customer"><span class="customer-avatar pink">HM</span><div><strong>Hoàng Minh</strong><small>minhhoang@mail.vn</small></div></div></td><td><span class="status success">Thành công</span></td><td class="amount">$1,095.00</td></tr>
+            </tbody>
+          </table>
+          <div class="empty-state" id="emptyState">Không tìm thấy giao dịch phù hợp.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <script src="script.js"></script>
+</body>
+</html>

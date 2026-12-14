@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Giá Dịch Vụ Phần Mềm SaaS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Bảng Giá Dịch Vụ Phần Mềm SaaS</h1>
+            <p class="subtitle">Chọn gói phù hợp nhất với nhu cầu kinh doanh của bạn</p>
+        </header>
+
+        <div class="toggle-container">
+            <span class="toggle-label monthly-label">Thanh toán hàng tháng</span>
+            <label class="toggle-switch">
+                <input type="checkbox" id="billingToggle">
+                <span class="slider"></span>
+            </label>
+            <span class="toggle-label annual-label">Thanh toán hàng năm <span class="save-badge">Tiết kiệm 20%</span></span>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="card starter">
+                <div class="card-header">
+                    <h2 class="plan-name">Starter</h2>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount" data-monthly="19" data-annual="15">19</span>
+                        <span class="period">/tháng</span>
+                    </div>
+                </div>
+                <ul class="features">
+                    <li><span class="check-icon">✓</span> 5 người dùng</li>
+                    <li><span class="check-icon">✓</span> 10GB lưu trữ</li>
+                    <li><span class="check-icon">✓</span> Hỗ trợ email</li>
+                    <li><span class="check-icon">✓</span> Báo cáo cơ bản</li>
+                    <li><span class="check-icon">✓</span> API truy cập</li>
+                </ul>
+                <button class="btn btn-starter">Bắt đầu sử dụng</button>
+            </div>
+
+            <div class="card professional featured">
+                <div class="popular-badge">Most Popular</div>
+                <div class="card-header">
+                    <h2 class="plan-name">Professional</h2>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount" data-monthly="49" data-annual="39">49</span>
+                        <span class="period">/tháng</span>
+                    </div>
+                </div>
+                <ul class="features">
+                    <li><span class="check-icon">✓</span> 25 người dùng</li>
+                    <li><span class="check-icon">✓</span> 100GB lưu trữ</li>
+                    <li><span class="check-icon">✓</span> Hỗ trợ ưu tiên 24/7</li>
+                    <li><span class="check-icon">✓</span> Báo cáo nâng cao</li>
+                    <li><span class="check-icon">✓</span> Tích hợp tùy chỉnh</li>
+                    <li><span class="check-icon">✓</span> Sao lưu hàng ngày</li>
+                </ul>
+                <button class="btn btn-professional">Bắt đầu sử dụng</button>
+            </div>
+
+            <div class="card enterprise">
+                <div class="card-header">
+                    <h2 class="plan-name">Enterprise</h2>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount" data-monthly="99" data-annual="79">99</span>
+                        <span class="period">/tháng</span>
+                    </div>
+                </div>
+                <ul class="features">
+                    <li><span class="check-icon">✓</span> Người dùng không giới hạn</li>
+                    <li><span class="check-icon">✓</span> Lưu trữ không giới hạn</li>
+                    <li><span class="check-icon">✓</span> Quản lý tài khoản chuyên dụng</li>
+                    <li><span class="check-icon">✓</span> SLA 99.9%</li>
+                    <li><span class="check-icon">✓</span> Tùy chỉnh theo yêu cầu</li>
+                    <li><span class="check-icon">✓</span> Đào tạo tại chỗ</li>
+                </ul>
+                <button class="btn btn-enterprise">Bắt đầu sử dụng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

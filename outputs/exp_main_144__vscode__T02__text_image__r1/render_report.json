@@ -1,0 +1,204 @@
+{
+  "run_id": "exp_main_144__vscode__T02__text_image__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:58297/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T02__text_image__r1/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T02__text_image__r1/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T02__text_image__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 466,
+      "clientWidth": 375,
+      "has_horizontal_overflow": true,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#agreement",
+          "message": "Vùng bấm tương tác quá nhỏ (12x12px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 12,
+            "h": 12
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (89x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 89.0625,
+            "h": 14
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (121x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 121.15625,
+            "h": 14
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (29x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 28.640625,
+            "h": 14
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Join thousands of developers b",
+          "ratio": 3.23,
+          "tag": "P"
+        },
+        {
+          "text": "Already have an account? Log i",
+          "ratio": 4.49,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 33,
+        "top": 155,
+        "width": 412,
+        "height": 554
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#agreement",
+          "message": "Vùng bấm tương tác quá nhỏ (12x12px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 12,
+            "h": 12
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (89x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 89.0625,
+            "h": 14
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (121x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 121.15625,
+            "h": 14
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (29x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 28.640625,
+            "h": 14
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Join thousands of developers b",
+          "ratio": 3.23,
+          "tag": "P"
+        },
+        {
+          "text": "Already have an account? Log i",
+          "ratio": 4.49,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 198,
+        "top": 350,
+        "width": 372,
+        "height": 443
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#agreement",
+          "message": "Vùng bấm tương tác quá nhỏ (12x12px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 12,
+            "h": 12
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (89x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 89.0625,
+            "h": 14
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (121x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 121.15625,
+            "h": 14
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (29x14px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 28.640625,
+            "h": 14
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Join thousands of developers b",
+          "ratio": 3.23,
+          "tag": "P"
+        },
+        {
+          "text": "Already have an account? Log i",
+          "ratio": 4.49,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 534,
+        "top": 288,
+        "width": 372,
+        "height": 443
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

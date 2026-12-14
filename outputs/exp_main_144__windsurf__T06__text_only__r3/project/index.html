@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ người dùng & Cài đặt tài khoản</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Cài đặt</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="profile">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Thông tin chung</span>
+                </button>
+                <button class="nav-item" data-tab="security">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>Bảo mật</span>
+                </button>
+                <button class="nav-item" data-tab="notifications">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span>Thông báo</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="tab-content active" id="profile">
+                <h1>Thông tin chung</h1>
+                <p class="subtitle">Cập nhật thông tin cá nhân của bạn</p>
+
+                <form class="profile-form">
+                    <div class="avatar-section">
+                        <div class="avatar-wrapper">
+                            <img id="avatar-preview" src="https://via.placeholder.com/150" alt="Avatar" class="avatar">
+                            <label for="avatar-input" class="avatar-upload">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                    <circle cx="12" cy="13" r="4"></circle>
+                                </svg>
+                            </label>
+                            <input type="file" id="avatar-input" accept="image/*" hidden>
+                        </div>
+                        <p class="avatar-hint">Nhấn vào icon camera để đổi ảnh đại diện</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullname">Họ và tên</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Nhập họ và tên của bạn" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job-title">Tiêu đề công việc</label>
+                        <input type="text" id="job-title" name="job-title" placeholder="Ví dụ: Software Engineer">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">Giới thiệu bản thân</label>
+                        <textarea id="bio" name="bio" rows="4" placeholder="Viết một chút về bản thân..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel">Hủy</button>
+                        <button type="submit" class="btn btn-save">Lưu thay đổi</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tab-content" id="security">
+                <h1>Bảo mật</h1>
+                <p class="subtitle">Quản lý cài đặt bảo mật tài khoản</p>
+
+                <form class="security-form">
+                    <div class="form-group">
+                        <label for="current-password">Mật khẩu hiện tại</label>
+                        <input type="password" id="current-password" name="current-password" placeholder="Nhập mật khẩu hiện tại">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-password">Mật khẩu mới</label>
+                        <input type="password" id="new-password" name="new-password" placeholder="Nhập mật khẩu mới">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password">Xác nhận mật khẩu mới</label>
+                        <input type="password" id="confirm-password" name="confirm-password" placeholder="Nhập lại mật khẩu mới">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel">Hủy</button>
+                        <button type="submit" class="btn btn-save">Lưu thay đổi</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tab-content" id="notifications">
+                <h1>Thông báo</h1>
+                <p class="subtitle">Quản lý preferences thông báo của bạn</p>
+
+                <form class="notifications-form">
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="email-notifications" checked>
+                            <span>Thông báo qua email</span>
+                        </label>
+                        <p class="checkbox-hint">Nhận thông báo quan trọng qua email</p>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="push-notifications" checked>
+                            <span>Thông báo đẩy</span>
+                        </label>
+                        <p class="checkbox-hint">Nhận thông báo đẩy trên trình duyệt</p>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="marketing-emails">
+                            <span>Email marketing</span>
+                        </label>
+                        <p class="checkbox-hint">Nhận tin tức và cập nhật sản phẩm</p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel">Hủy</button>
+                        <button type="submit" class="btn btn-save">Lưu thay đổi</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast">
+        <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span class="toast-message">Đã lưu thay đổi thành công!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

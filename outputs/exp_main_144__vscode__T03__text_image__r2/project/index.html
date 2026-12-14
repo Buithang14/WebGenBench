@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển KPI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">W</span><span>WebAnalytics</span></div>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="nav-item active" href="#"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon">▧</span><span>Hiệu suất</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon">♟</span><span>Người dùng &amp; lưu lượng</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon">▤</span><span>Chuyển đổi</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon">⚙</span><span>Cài đặt</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <label class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Tìm kiếm giao dịch, khách hàng..." aria-label="Tìm kiếm">
+      </label>
+      <div class="profile">
+        <div class="profile-text"><strong>Nguyễn Minh Anh</strong><span>Quản trị viên</span></div>
+        <div class="avatar">MA</div>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="page-heading">
+        <div><h1>Bảng điều khiển KPI</h1><p>Theo dõi chỉ số kinh doanh theo thời gian thực</p></div>
+        <button class="date-button"><span>▣</span> 14 Th12, 2026</button>
+      </div>
+
+      <section class="kpi-grid" aria-label="Chỉ số KPI">
+        <article class="kpi-card">
+          <div class="kpi-top"><span>DOANH THU</span><span class="trend">↗ 12%</span></div>
+          <strong>$45,230</strong><p>So với tháng trước</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>KHÁCH HÀNG MỚI</span><span class="trend">↗ 5%</span></div>
+          <strong>1,240</strong><p>Trong 30 ngày qua</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>TỶ LỆ HOÀN THÀNH</span></div>
+          <strong>89.4%</strong><p>Mục tiêu: 90%</p>
+          <div class="progress"><span style="width:89.4%"></span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>ĐƠN HÀNG ĐANG XỬ LÝ</span></div>
+          <strong>342</strong><p>Cần xử lý trong hôm nay</p>
+        </article>
+      </section>
+
+      <section class="transactions-card">
+        <div class="card-header">
+          <div><h2>Giao dịch gần nhất</h2><p id="transactionCount">Các giao dịch mới cập nhật</p></div>
+          <button class="export-button">Xuất báo cáo</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Trạng thái</th><th>Số tiền</th></tr></thead>
+            <tbody id="transactionBody">
+              <tr><td><strong>#DH-10248</strong></td><td><div class="customer"><span class="mini-avatar blue">TA</span><span>Trần Anh Tú</span></div></td><td><span class="status success">Thành công</span></td><td class="amount">$1,250.00</td></tr>
+              <tr><td><strong>#DH-10247</strong></td><td><div class="customer"><span class="mini-avatar violet">LM</span><span>Lê Minh Châu</span></div></td><td><span class="status processing">Đang xử lý</span></td><td class="amount">$840.50</td></tr>
+              <tr><td><strong>#DH-10246</strong></td><td><div class="customer"><span class="mini-avatar green">HN</span><span>Hoàng Ngọc</span></div></td><td><span class="status success">Thành công</span></td><td class="amount">$3,420.00</td></tr>
+              <tr><td><strong>#DH-10245</strong></td><td><div class="customer"><span class="mini-avatar orange">PQ</span><span>Phạm Quốc Anh</span></div></td><td><span class="status cancelled">Hủy</span></td><td class="amount">$625.75</td></tr>
+              <tr><td><strong>#DH-10244</strong></td><td><div class="customer"><span class="mini-avatar pink">BV</span><span>Bùi Vân</span></div></td><td><span class="status processing">Đang xử lý</span></td><td class="amount">$1,980.20</td></tr>
+            </tbody>
+          </table>
+          <div class="no-results" id="noResults">Không tìm thấy giao dịch phù hợp.</div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <div class="overlay" id="overlay"></div>
+  <script src="script.js"></script>
+</body>
+</html>

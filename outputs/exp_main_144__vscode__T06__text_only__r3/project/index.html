@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ người dùng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="settings-card" aria-label="Cài đặt tài khoản">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark"><span>H</span></div>
+          <span>Homie</span>
+        </div>
+
+        <nav class="settings-nav" aria-label="Danh mục cài đặt">
+          <button class="nav-item active" type="button" data-tab="profile" aria-selected="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg>
+            <span>Thông tin chung</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="security" aria-selected="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <span>Bảo mật</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="notifications" aria-selected="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+            <span>Thông báo</span>
+          </button>
+        </nav>
+
+        <div class="profile-mini">
+          <img id="miniAvatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=85" alt="Ảnh đại diện">
+          <div>
+            <strong>Minh Anh</strong>
+            <span>minhanh@email.com</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content">
+        <header class="content-header">
+          <div>
+            <p class="eyebrow">Cài đặt tài khoản</p>
+            <h1 id="pageTitle">Thông tin chung</h1>
+          </div>
+        </header>
+
+        <div id="profilePanel" class="tab-panel active" role="tabpanel">
+          <form id="profileForm">
+            <div class="avatar-section">
+              <img id="avatarPreview" class="avatar-preview" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=320&q=90" alt="Ảnh đại diện người dùng">
+              <div class="avatar-actions">
+                <h2>Ảnh đại diện</h2>
+                <p>JPG hoặc PNG. Tối đa 5MB.</p>
+                <div>
+                  <label class="button button-secondary" for="avatarInput">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/></svg>
+                    Đổi ảnh
+                  </label>
+                  <input id="avatarInput" type="file" accept="image/jpeg,image/png" hidden>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullName">Họ và tên</label>
+                <input id="fullName" name="fullName" type="text" value="Minh Anh" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" value="minhanh@email.com" autocomplete="email">
+              </div>
+              <div class="field full-width">
+                <label for="jobTitle">Tiêu đề công việc</label>
+                <input id="jobTitle" name="jobTitle" type="text" value="Nhà thiết kế sản phẩm" autocomplete="organization-title">
+              </div>
+              <div class="field full-width">
+                <div class="label-row">
+                  <label for="bio">Giới thiệu bản thân</label>
+                  <span id="bioCount">118/300</span>
+                </div>
+                <textarea id="bio" name="bio" maxlength="300" rows="5">Tôi là nhà thiết kế sản phẩm, đam mê tạo ra những trải nghiệm số đơn giản, thân thiện và có ý nghĩa cho người dùng.</textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button id="cancelBtn" class="button button-secondary" type="button">Hủy</button>
+              <button class="button button-primary" type="submit">Lưu thay đổi</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="securityPanel" class="tab-panel" role="tabpanel">
+          <div class="placeholder-panel">
+            <div class="placeholder-icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+            <h2>Bảo mật tài khoản</h2>
+            <p>Quản lý mật khẩu và xác thực hai bước.</p>
+          </div>
+        </div>
+
+        <div id="notificationsPanel" class="tab-panel" role="tabpanel">
+          <div class="placeholder-panel">
+            <div class="placeholder-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></div>
+            <h2>Tùy chọn thông báo</h2>
+            <p>Chọn thông báo bạn muốn nhận qua email.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+    </span>
+    <span>Đã lưu thay đổi thành công!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

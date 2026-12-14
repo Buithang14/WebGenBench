@@ -1,0 +1,73 @@
+{
+  "run_id": "exp_main_144__windsurf__T03__text_image__r3",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:62410/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__windsurf__T03__text_image__r3/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__windsurf__T03__text_image__r3/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__windsurf__T03__text_image__r3/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Dashboard",
+          "ratio": 4.39,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Dashboard",
+          "ratio": 4.39,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT",
+          "message": "Vùng bấm tương tác quá nhỏ (334x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 334,
+            "h": 16
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Dashboard",
+          "ratio": 4.39,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "run_id": "exp_main_144__windsurf__T04__text_image__r2",
+  "task_id": "T04",
+  "total_score": 84.31,
+  "weights": {
+    "html_validity": 0.15,
+    "accessibility": 0.2,
+    "responsive": 0.2,
+    "design_similarity": 0.25,
+    "code_quality": 0.1,
+    "runtime_cleanliness": 0.1
+  },
+  "metrics": {
+    "html_validity": {
+      "score": 100.0,
+      "weight": 0.15,
+      "weighted_contribution": 15.0,
+      "raw_value": {
+        "has_doctype": true,
+        "has_lang": true,
+        "has_charset": true,
+        "has_viewport": true,
+        "has_title": true,
+        "duplicate_ids": [],
+        "semantic_tags_found": [
+          "main",
+          "section",
+          "header"
+        ]
+      },
+      "issues": []
+    },
+    "accessibility": {
+      "score": 79.0,
+      "weight": 0.2,
+      "weighted_contribution": 15.8,
+      "raw_value": {
+        "total_inputs": 0,
+        "unlabeled_inputs_count": 0,
+        "total_images": 0,
+        "missing_alt_images_count": 0,
+        "total_buttons": 5,
+        "has_h1": true,
+        "aria_elements_count": 0
+      },
+      "issues": [
+        "Khuyến nghị bổ sung các thuộc tính hỗ trợ tiếp cận (ARIA roles, autocomplete, required).",
+        "[Độ tương phản thấp] Text 'Lumina Shop' có tỷ lệ 4.47:1 (< 4.5:1 chuẩn WCAG AA)",
+        "[Độ tương phản thấp] Text 'Giỏ hàng\n0' có tỷ lệ 4.47:1 (< 4.5:1 chuẩn WCAG AA)"
+      ]
+    },
+    "responsive": {
+      "score": 100.0,
+      "weight": 0.2,
+      "weighted_contribution": 20.0,
+      "raw_value": {
+        "has_media_query": true,
+        "has_flex": true,
+        "has_grid": true,
+        "viewports_evaluated": [
+          "375",
+          "768",
+          "1440"
+        ]
+      },
+      "issues": []
+    },
+    "design_similarity": {
+      "score": 66.04,
+      "weight": 0.25,
+      "weighted_contribution": 16.51,
+      "raw_value": {
+        "full_frame_score": 82.7,
+        "roi_ssim": 49.68,
+        "roi_hist": 98.8,
+        "roi_aspect_ratio_sim": 62.6,
+        "roi_composite_score": 58.9,
+        "card_bbox_detected": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 719
+        }
+      },
+      "issues": [
+        "Cấu trúc nội dung chi tiết trong Card có sự khác biệt (ROI SSIM: 49.7%).",
+        "Tỷ lệ khung hình khối Card chưa tương đồng với thiết kế mẫu (Tỷ lệ: 62.6%)."
+      ]
+    },
+    "code_quality": {
+      "score": 100.0,
+      "weight": 0.1,
+      "weighted_contribution": 10.0,
+      "raw_value": {
+        "has_html": true,
+        "has_css": true,
+        "has_js": true,
+        "inline_styles_count": 0,
+        "inline_events_count": 0,
+        "has_css_vars": true,
+        "has_event_listener": true
+      },
+      "issues": []
+    },
+    "runtime_cleanliness": {
+      "score": 70.0,
+      "weight": 0.1,
+      "weighted_contribution": 7.0,
+      "raw_value": {
+        "page_errors_count": 0,
+        "console_errors_count": 0,
+        "failed_requests_count": 2,
+        "console_warnings_count": 0
+      },
+      "issues": [
+        "Lỗi tải tài nguyên thất bại (net::ERR_BLOCKED_BY_ORB): https://images.unsplash.com/photo-1587829741301-dc798b91add1?w=400&h=400&fit=crop",
+        "Lỗi tải tài nguyên thất bại (net::ERR_BLOCKED_BY_ORB): https://images.unsplash.com/photo-1587829741301-dc798b91add1?w=400&h=400&fit=crop"
+      ]
+    }
+  }
+}

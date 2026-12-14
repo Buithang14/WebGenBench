@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Giá Dịch Vụ SaaS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Flexible Plans for Teams of All Sizes</h1>
+            <p class="subtitle">Deploy your AI benchmark pipelines with full confidence. Upgrade or cancel anytime.</p>
+        </header>
+
+        <div class="toggle-container">
+            <span class="toggle-label monthly-label">Monthly billing</span>
+            <label class="toggle-switch">
+                <input type="checkbox" id="billingToggle">
+                <span class="slider"></span>
+            </label>
+            <span class="toggle-label annual-label">Annual billing <span class="save-badge">Save 20%</span></span>
+        </div>
+
+        <div class="pricing-cards">
+            <!-- Starter Plan -->
+            <div class="pricing-card starter">
+                <h2 class="plan-name">Starter</h2>
+                <div class="price">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="19" data-annual="15">19</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul class="features">
+                    <li><span class="checkmark">✓</span> Up to 5 team members</li>
+                    <li><span class="checkmark">✓</span> 10 AI benchmark pipelines</li>
+                    <li><span class="checkmark">✓</span> Basic analytics</li>
+                    <li><span class="checkmark">✓</span> Email support</li>
+                    <li><span class="checkmark">✓</span> 1GB storage</li>
+                </ul>
+                <button class="btn btn-secondary">Bắt đầu sử dụng</button>
+            </div>
+
+            <!-- Professional Plan -->
+            <div class="pricing-card professional popular">
+                <div class="popular-badge">MOST POPULAR</div>
+                <h2 class="plan-name">Professional</h2>
+                <div class="price">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="49" data-annual="39">49</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul class="features">
+                    <li><span class="checkmark">✓</span> Up to 20 team members</li>
+                    <li><span class="checkmark">✓</span> Unlimited pipelines</li>
+                    <li><span class="checkmark">✓</span> Advanced analytics</li>
+                    <li><span class="checkmark">✓</span> Priority support</li>
+                    <li><span class="checkmark">✓</span> 10GB storage</li>
+                    <li><span class="checkmark">✓</span> API access</li>
+                </ul>
+                <button class="btn btn-primary">Bắt đầu sử dụng</button>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="pricing-card enterprise">
+                <h2 class="plan-name">Enterprise</h2>
+                <div class="price">
+                    <span class="currency">$</span>
+                    <span class="amount" data-monthly="99" data-annual="79">99</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul class="features">
+                    <li><span class="checkmark">✓</span> Unlimited team members</li>
+                    <li><span class="checkmark">✓</span> Unlimited pipelines</li>
+                    <li><span class="checkmark">✓</span> Custom analytics</li>
+                    <li><span class="checkmark">✓</span> 24/7 dedicated support</li>
+                    <li><span class="checkmark">✓</span> Unlimited storage</li>
+                    <li><span class="checkmark">✓</span> SSO & advanced security</li>
+                </ul>
+                <button class="btn btn-secondary">Bắt đầu sử dụng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

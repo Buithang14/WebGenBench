@@ -1,0 +1,207 @@
+{
+  "run_id": "exp_main_144__windsurf__T08__text_image__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:52102/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__windsurf__T08__text_image__r1/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__windsurf__T08__text_image__r1/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__windsurf__T08__text_image__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (72x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 72.4375,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (63x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 63.109375,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (51x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 51.0625,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Bắt đầu ngay",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "Dùng thử 14 ngày",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "Xem bản demo",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "EVALUATION SCORE",
+          "ratio": 2.54,
+          "tag": "P"
+        },
+        {
+          "text": "ĐƯỢC TIN DÙNG BỞI CÁC CÔNG TY ",
+          "ratio": 2.54,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (72x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 72.4375,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (63x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 63.109375,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (51x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 51.0625,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Bắt đầu ngay",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "Dùng thử 14 ngày",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "Xem bản demo",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "EVALUATION SCORE",
+          "ratio": 2.54,
+          "tag": "P"
+        },
+        {
+          "text": "ĐƯỢC TIN DÙNG BỞI CÁC CÔNG TY ",
+          "ratio": 2.54,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (72x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 72.4375,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (63x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 63.109375,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (51x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 51.0625,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Bắt đầu ngay",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "Dùng thử 14 ngày",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "Xem bản demo",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "EVALUATION SCORE",
+          "ratio": 2.54,
+          "tag": "P"
+        },
+        {
+          "text": "ĐƯỢC TIN DÙNG BỞI CÁC CÔNG TY ",
+          "ratio": 2.54,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "run_id": "exp_main_144__vscode__T07__text_only__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:51079/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T07__text_only__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T07__text_only__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T07__text_only__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 377,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và DIV",
+          "message": "Phần tử bị chồng lấn tọa độ (388px)",
+          "details": {
+            "el1": "wizard-panel active",
+            "el2": "form-actions"
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Vui lòng điền đầy đủ thông tin",
+          "ratio": 4.17,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn cách thanh toán phù hợp v",
+          "ratio": 4.17,
+          "tag": "P"
+        },
+        {
+          "text": "Cảm ơn bạn đã mua sắm. Đơn hàn",
+          "ratio": 4.17,
+          "tag": "P"
+        },
+        {
+          "text": "Trắng / Size 42",
+          "ratio": 2.77,
+          "tag": "P"
+        },
+        {
+          "text": "Đen / Freesize",
+          "ratio": 2.77,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 14,
+        "top": 594,
+        "width": 347,
+        "height": 606
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Vui lòng điền đầy đủ thông tin",
+          "ratio": 4.17,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn cách thanh toán phù hợp v",
+          "ratio": 4.17,
+          "tag": "P"
+        },
+        {
+          "text": "Cảm ơn bạn đã mua sắm. Đơn hàn",
+          "ratio": 4.17,
+          "tag": "P"
+        },
+        {
+          "text": "Trắng / Size 42",
+          "ratio": 2.77,
+          "tag": "P"
+        },
+        {
+          "text": "Đen / Freesize",
+          "ratio": 2.77,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 24,
+        "top": 194,
+        "width": 420,
+        "height": 592
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Vui lòng điền đầy đủ thông tin",
+          "ratio": 4.17,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn cách thanh toán phù hợp v",
+          "ratio": 4.17,
+          "tag": "P"
+        },
+        {
+          "text": "Cảm ơn bạn đã mua sắm. Đơn hàn",
+          "ratio": 4.17,
+          "tag": "P"
+        },
+        {
+          "text": "Trắng / Size 42",
+          "ratio": 2.77,
+          "tag": "P"
+        },
+        {
+          "text": "Đen / Freesize",
+          "ratio": 2.77,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 104,
+        "top": 210,
+        "width": 810,
+        "height": 592
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

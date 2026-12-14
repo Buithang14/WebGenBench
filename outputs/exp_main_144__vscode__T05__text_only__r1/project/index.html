@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng giá dịch vụ SaaS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="pricing-section">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="container">
+      <header class="pricing-header">
+        <p class="eyebrow">Đơn giản &amp; minh bạch</p>
+        <h1>Chọn gói phù hợp với bạn</h1>
+        <p class="subtitle">Không phí ẩn. Nâng cấp hoặc hủy bất cứ lúc nào.</p>
+
+        <div class="billing-toggle" role="group" aria-label="Chu kỳ thanh toán">
+          <button class="billing-option active" type="button" data-period="monthly" aria-pressed="true">Thanh toán hàng tháng</button>
+          <button class="billing-option" type="button" data-period="yearly" aria-pressed="false">
+            Thanh toán hàng năm
+            <span>Tiết kiệm 20%</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="pricing-grid" aria-label="Các gói giá">
+        <article class="price-card">
+          <div class="card-header">
+            <h2>Starter</h2>
+            <p>Bắt đầu cùng công cụ cốt lõi</p>
+          </div>
+          <div class="price-row">
+            <span class="currency">$</span>
+            <span class="price" data-monthly="19" data-yearly="15">19</span>
+            <span class="period">/tháng</span>
+          </div>
+          <p class="billing-note">Thanh toán hàng tháng</p>
+          <ul class="features">
+            <li><span class="check">✓</span>1 không gian làm việc</li>
+            <li><span class="check">✓</span>Tối đa 3 thành viên</li>
+            <li><span class="check">✓</span>5 GB dung lượng lưu trữ</li>
+            <li><span class="check">✓</span>Báo cáo cơ bản</li>
+            <li><span class="check">✓</span>Hỗ trợ qua email</li>
+          </ul>
+          <a class="cta cta-secondary" href="#starter">Bắt đầu sử dụng</a>
+        </article>
+
+        <article class="price-card featured">
+          <div class="popular-badge">Most Popular</div>
+          <div class="card-header">
+            <h2>Professional</h2>
+            <p>Mở rộng hiệu suất nhóm</p>
+          </div>
+          <div class="price-row">
+            <span class="currency">$</span>
+            <span class="price" data-monthly="49" data-yearly="39">49</span>
+            <span class="period">/tháng</span>
+          </div>
+          <p class="billing-note">Thanh toán hàng tháng</p>
+          <ul class="features">
+            <li><span class="check">✓</span>Không giới hạn dự án</li>
+            <li><span class="check">✓</span>Tối đa 25 thành viên</li>
+            <li><span class="check">✓</span>100 GB dung lượng lưu trữ</li>
+            <li><span class="check">✓</span>Phân tích nâng cao</li>
+            <li><span class="check">✓</span>Tích hợp tự động hóa</li>
+            <li><span class="check">✓</span>Hỗ trợ ưu tiên</li>
+          </ul>
+          <a class="cta cta-primary" href="#professional">Bắt đầu sử dụng</a>
+        </article>
+
+        <article class="price-card">
+          <div class="card-header">
+            <h2>Enterprise</h2>
+            <p>Giải pháp cho doanh nghiệp</p>
+          </div>
+          <div class="price-row">
+            <span class="currency">$</span>
+            <span class="price" data-monthly="99" data-yearly="79">99</span>
+            <span class="period">/tháng</span>
+          </div>
+          <p class="billing-note">Thanh toán hàng tháng</p>
+          <ul class="features">
+            <li><span class="check">✓</span>Không giới hạn thành viên</li>
+            <li><span class="check">✓</span>Dung lượng lưu trữ không giới hạn</li>
+            <li><span class="check">✓</span>Bảo mật &amp; kiểm soát nâng cao</li>
+            <li><span class="check">✓</span>Quản lý người dùng tập trung</li>
+            <li><span class="check">✓</span>Tích hợp SSO/SAML</li>
+            <li><span class="check">✓</span>Quản lý tài khoản riêng</li>
+          </ul>
+          <a class="cta cta-dark" href="#enterprise">Bắt đầu sử dụng</a>
+        </article>
+      </section>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

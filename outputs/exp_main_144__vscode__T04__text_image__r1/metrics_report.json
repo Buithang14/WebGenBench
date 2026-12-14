@@ -1,0 +1,119 @@
+{
+  "run_id": "exp_main_144__vscode__T04__text_image__r1",
+  "task_id": "T04",
+  "total_score": 86.57,
+  "weights": {
+    "html_validity": 0.15,
+    "accessibility": 0.2,
+    "responsive": 0.2,
+    "design_similarity": 0.25,
+    "code_quality": 0.1,
+    "runtime_cleanliness": 0.1
+  },
+  "metrics": {
+    "html_validity": {
+      "score": 100.0,
+      "weight": 0.15,
+      "weighted_contribution": 15.0,
+      "raw_value": {
+        "has_doctype": true,
+        "has_lang": true,
+        "has_charset": true,
+        "has_viewport": true,
+        "has_title": true,
+        "duplicate_ids": [],
+        "semantic_tags_found": [
+          "main",
+          "section",
+          "header"
+        ]
+      },
+      "issues": []
+    },
+    "accessibility": {
+      "score": 85.0,
+      "weight": 0.2,
+      "weighted_contribution": 17.0,
+      "raw_value": {
+        "total_inputs": 0,
+        "unlabeled_inputs_count": 0,
+        "total_images": 0,
+        "missing_alt_images_count": 0,
+        "total_buttons": 5,
+        "has_h1": false,
+        "aria_elements_count": 7
+      },
+      "issues": [
+        "Trang thiếu thẻ tiêu đề chính cấp 1 (<h1>)."
+      ]
+    },
+    "responsive": {
+      "score": 85.0,
+      "weight": 0.2,
+      "weighted_contribution": 17.0,
+      "raw_value": {
+        "has_media_query": true,
+        "has_flex": true,
+        "has_grid": true,
+        "viewports_evaluated": [
+          "375",
+          "768",
+          "1440"
+        ]
+      },
+      "issues": [
+        "[Lỗi đè phần tử] Phần tử bị chồng lấn tọa độ (38px) tại DIV và LABEL",
+        "[Lỗi đè phần tử] Phần tử bị chồng lấn tọa độ (364px) tại ARTICLE và ARTICLE"
+      ]
+    },
+    "design_similarity": {
+      "score": 70.29,
+      "weight": 0.25,
+      "weighted_contribution": 17.57,
+      "raw_value": {
+        "full_frame_score": 84.7,
+        "roi_ssim": 53.74,
+        "roi_hist": 99.24,
+        "roi_aspect_ratio_sim": 52.31,
+        "roi_composite_score": 64.11,
+        "card_bbox_detected": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 885
+        }
+      },
+      "issues": [
+        "Cấu trúc nội dung chi tiết trong Card có sự khác biệt (ROI SSIM: 53.7%).",
+        "Tỷ lệ khung hình khối Card chưa tương đồng với thiết kế mẫu (Tỷ lệ: 52.3%)."
+      ]
+    },
+    "code_quality": {
+      "score": 100.0,
+      "weight": 0.1,
+      "weighted_contribution": 10.0,
+      "raw_value": {
+        "has_html": true,
+        "has_css": true,
+        "has_js": true,
+        "inline_styles_count": 0,
+        "inline_events_count": 0,
+        "has_css_vars": true,
+        "has_event_listener": true
+      },
+      "issues": []
+    },
+    "runtime_cleanliness": {
+      "score": 100.0,
+      "weight": 0.1,
+      "weighted_contribution": 10.0,
+      "raw_value": {
+        "page_errors_count": 0,
+        "console_errors_count": 0,
+        "failed_requests_count": 0,
+        "console_warnings_count": 0
+      },
+      "issues": []
+    }
+  }
+}

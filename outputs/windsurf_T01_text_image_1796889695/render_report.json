@@ -1,0 +1,192 @@
+{
+  "run_id": "windsurf_T01_text_image_1796889695",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:50755/index.html",
+  "screenshots": {
+    "375": "E:/WEBGENBENCH/outputs/windsurf_T01_text_image_1796889695/screenshots/viewport_375px.png",
+    "768": "E:/WEBGENBENCH/outputs/windsurf_T01_text_image_1796889695/screenshots/viewport_768px.png",
+    "1440": "E:/WEBGENBENCH/outputs/windsurf_T01_text_image_1796889695/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (18x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 18,
+            "h": 18
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.forgot-link",
+          "message": "Vùng bấm tương tác quá nhỏ (104x21px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 104.015625,
+            "h": 21
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.signup-link",
+          "message": "Vùng bấm tương tác quá nhỏ (86x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 86.453125,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Quên mật khẩu?",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "Đăng nhập",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Tạo tài khoản",
+          "ratio": 3.68,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 16,
+        "top": 96,
+        "width": 343,
+        "height": 621
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (18x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 18,
+            "h": 18
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.forgot-link",
+          "message": "Vùng bấm tương tác quá nhỏ (104x21px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 104.015625,
+            "h": 21
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.signup-link",
+          "message": "Vùng bấm tương tác quá nhỏ (86x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 86.453125,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Quên mật khẩu?",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "Đăng nhập",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Tạo tài khoản",
+          "ratio": 3.68,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 164,
+        "top": 185,
+        "width": 440,
+        "height": 655
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#remember",
+          "message": "Vùng bấm tương tác quá nhỏ (18x18px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 18,
+            "h": 18
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.forgot-link",
+          "message": "Vùng bấm tương tác quá nhỏ (104x21px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 104.015625,
+            "h": 21
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A.signup-link",
+          "message": "Vùng bấm tương tác quá nhỏ (86x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 86.453125,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Quên mật khẩu?",
+          "ratio": 3.68,
+          "tag": "A"
+        },
+        {
+          "text": "Đăng nhập",
+          "ratio": 3.68,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Tạo tài khoản",
+          "ratio": 3.68,
+          "tag": "A"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 480,
+        "top": 114,
+        "width": 480,
+        "height": 672
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

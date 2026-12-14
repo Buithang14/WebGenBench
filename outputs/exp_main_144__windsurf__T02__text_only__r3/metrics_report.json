@@ -1,0 +1,122 @@
+{
+  "run_id": "exp_main_144__windsurf__T02__text_only__r3",
+  "task_id": "T02",
+  "total_score": 87.38,
+  "weights": {
+    "html_validity": 0.15,
+    "accessibility": 0.2,
+    "responsive": 0.2,
+    "design_similarity": 0.25,
+    "code_quality": 0.1,
+    "runtime_cleanliness": 0.1
+  },
+  "metrics": {
+    "html_validity": {
+      "score": 92.5,
+      "weight": 0.15,
+      "weighted_contribution": 13.88,
+      "raw_value": {
+        "has_doctype": true,
+        "has_lang": true,
+        "has_charset": true,
+        "has_viewport": true,
+        "has_title": true,
+        "duplicate_ids": [],
+        "semantic_tags_found": [
+          "form"
+        ]
+      },
+      "issues": [
+        "Chỉ sử dụng 1 loại thẻ ngữ nghĩa HTML5, nên bổ sung thêm cấu trúc rõ ràng."
+      ]
+    },
+    "accessibility": {
+      "score": 71.0,
+      "weight": 0.2,
+      "weighted_contribution": 14.2,
+      "raw_value": {
+        "total_inputs": 6,
+        "unlabeled_inputs_count": 0,
+        "total_images": 0,
+        "missing_alt_images_count": 0,
+        "total_buttons": 3,
+        "has_h1": true,
+        "aria_elements_count": 0
+      },
+      "issues": [
+        "Khuyến nghị bổ sung các thuộc tính hỗ trợ tiếp cận (ARIA roles, autocomplete, required).",
+        "[Kích thước vùng bấm] Vùng bấm tương tác quá nhỏ (18x18px < 24x24px chuẩn WCAG) tại INPUT#terms",
+        "[Kích thước vùng bấm] Vùng bấm tương tác quá nhỏ (122x19px < 24x24px chuẩn WCAG) tại A.link",
+        "[Độ tương phản thấp] Text 'Điều khoản dịch vụ' có tỷ lệ 4.47:1 (< 4.5:1 chuẩn WCAG AA)",
+        "[Độ tương phản thấp] Text 'Chính sách quyền riêng tư' có tỷ lệ 4.47:1 (< 4.5:1 chuẩn WCAG AA)"
+      ]
+    },
+    "responsive": {
+      "score": 100.0,
+      "weight": 0.2,
+      "weighted_contribution": 20.0,
+      "raw_value": {
+        "has_media_query": true,
+        "has_flex": true,
+        "has_grid": false,
+        "viewports_evaluated": [
+          "375",
+          "768",
+          "1440"
+        ]
+      },
+      "issues": []
+    },
+    "design_similarity": {
+      "score": 83.22,
+      "weight": 0.25,
+      "weighted_contribution": 20.8,
+      "raw_value": {
+        "full_frame_score": 94.35,
+        "roi_ssim": 63.03,
+        "roi_hist": 99.81,
+        "roi_aspect_ratio_sim": 77.73,
+        "roi_composite_score": 78.45,
+        "card_bbox_detected": {
+          "x": 455,
+          "y": 5,
+          "w": 537,
+          "h": 880
+        }
+      },
+      "issues": [
+        "Cấu trúc nội dung chi tiết trong Card có sự khác biệt (ROI SSIM: 63.0%).",
+        "Tỷ lệ khung hình khối Card chưa tương đồng với thiết kế mẫu (Tỷ lệ: 77.7%)."
+      ]
+    },
+    "code_quality": {
+      "score": 85.0,
+      "weight": 0.1,
+      "weighted_contribution": 8.5,
+      "raw_value": {
+        "has_html": true,
+        "has_css": true,
+        "has_js": true,
+        "inline_styles_count": 0,
+        "inline_events_count": 0,
+        "has_css_vars": false,
+        "has_event_listener": true
+      },
+      "issues": [
+        "CSS chưa sử dụng biến tùy biến (CSS Custom Properties --var) để dễ bảo trì."
+      ]
+    },
+    "runtime_cleanliness": {
+      "score": 100.0,
+      "weight": 0.1,
+      "weighted_contribution": 10.0,
+      "raw_value": {
+        "page_errors_count": 0,
+        "console_errors_count": 0,
+        "failed_requests_count": 0,
+        "console_warnings_count": 0
+      },
+      "issues": []
+    }
+  }
+}

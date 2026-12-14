@@ -1,0 +1,138 @@
+{
+  "run_id": "exp_main_144__vscode__T07__text_only__r1",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:60748/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T07__text_only__r1/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T07__text_only__r1/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T07__text_only__r1/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "BƯỚC 1 / 3",
+          "ratio": 2.99,
+          "tag": "P"
+        },
+        {
+          "text": "Nhập thông tin người nhận để c",
+          "ratio": 4.15,
+          "tag": "P"
+        },
+        {
+          "text": "BƯỚC 2 / 3",
+          "ratio": 2.99,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn cách thanh toán phù hợp n",
+          "ratio": 4.15,
+          "tag": "P"
+        },
+        {
+          "text": "BƯỚC 3 / 3",
+          "ratio": 2.99,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 31,
+        "top": 483,
+        "width": 313,
+        "height": 504
+      }
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "BƯỚC 1 / 3",
+          "ratio": 2.99,
+          "tag": "P"
+        },
+        {
+          "text": "Nhập thông tin người nhận để c",
+          "ratio": 4.15,
+          "tag": "P"
+        },
+        {
+          "text": "BƯỚC 2 / 3",
+          "ratio": 2.99,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn cách thanh toán phù hợp n",
+          "ratio": 4.15,
+          "tag": "P"
+        },
+        {
+          "text": "BƯỚC 3 / 3",
+          "ratio": 2.99,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 59,
+        "top": 247,
+        "width": 352,
+        "height": 527
+      }
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "BƯỚC 1 / 3",
+          "ratio": 2.99,
+          "tag": "P"
+        },
+        {
+          "text": "Nhập thông tin người nhận để c",
+          "ratio": 4.15,
+          "tag": "P"
+        },
+        {
+          "text": "BƯỚC 2 / 3",
+          "ratio": 2.99,
+          "tag": "P"
+        },
+        {
+          "text": "Chọn cách thanh toán phù hợp n",
+          "ratio": 4.15,
+          "tag": "P"
+        },
+        {
+          "text": "BƯỚC 3 / 3",
+          "ratio": 2.99,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": {
+        "left": 201,
+        "top": 247,
+        "width": 670,
+        "height": 510
+      }
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

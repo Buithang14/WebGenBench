@@ -1,0 +1,15 @@
+UI AUTOMATION TREE DUMP - VSCODE
+Window Title: Browser - current_run - Visual Studio Code
+Handle: 5769712
+================================================================================
+Depth  | ControlType          | AutomationId              | Name
+--------------------------------------------------------------------------------
+0      | Window               |                           | Browser - current_run - Visual Studio Co
+1      |   Pane               |                           | 
+1      |   Pane               |                           | Browser - current_run - Visual Studio Co
+2      |     Pane             |                           | 
+3      |       Pane           |                           | 
+4      |         Pane         |                           | 
+4      |         Pane         |                           | 
+================================================================================
+Tổng số phần tử đã dò: 7

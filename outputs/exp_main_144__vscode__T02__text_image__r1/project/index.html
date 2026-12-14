@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký thành viên</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="registration-card" aria-labelledby="form-title">
+      <header class="card-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">W</div>
+          <span>WebGenBench</span>
+        </header>
+
+      <div class="form-heading">
+        <h1 id="form-title">Create an Account</h1>
+        <p>Join thousands of developers benchmarking code generation.</p>
+      </div>
+
+      <form id="registrationForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="fullName">Họ và tên</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Nguyen Van An" autocomplete="name">
+            <small class="error" id="fullNameError"></small>
+          </div>
+
+          <div class="field">
+            <label for="phone">Số điện thoại</label>
+            <input id="phone" name="phone" type="tel" placeholder="0912 345 678" autocomplete="tel">
+            <small class="error" id="phoneError"></small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email công việc</label>
+          <input id="email" name="email" type="email" placeholder="an.nguyen@university.edu.vn" autocomplete="email">
+          <small class="error" id="emailError"></small>
+        </div>
+
+        <div class="field">
+          <label for="password">Mật khẩu</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" placeholder="••••••••••••" autocomplete="new-password">
+            <button class="toggle-password" type="button" data-target="password" aria-label="Hiển thị mật khẩu" aria-pressed="false">
+              <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+            </button>
+          </div>
+          <div class="password-strength" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="strength-row">
+            <small class="error" id="passwordError"></small>
+            <small id="strengthText" class="strength-text">Strong password</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Xác nhận mật khẩu</label>
+          <div class="password-wrap">
+            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="••••••••••••" autocomplete="new-password">
+            <button class="toggle-password" type="button" data-target="confirmPassword" aria-label="Hiển thị mật khẩu xác nhận" aria-pressed="false">
+              <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+            </button>
+          </div>
+          <small class="error" id="confirmPasswordError"></small>
+        </div>
+
+        <label class="agreement">
+          <input id="agreement" name="agreement" type="checkbox">
+          <span>Tôi đồng ý với <a href="#">Điều khoản dịch vụ</a> và <a href="#">Chính sách quyền riêng tư</a>.</span>
+        </label>
+        <small class="error agreement-error" id="agreementError"></small>
+
+        <button class="submit-button" type="submit">Đăng Ký Ngay</button>
+        <p class="login-link">Already have an account? <a href="#">Log in</a></p>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

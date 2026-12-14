@@ -1,0 +1,219 @@
+{
+  "run_id": "exp_main_144__vscode__T03__text_image__r3",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:64045/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T03__text_image__r3/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T03__text_image__r3/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T03__text_image__r3/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 662,
+      "clientWidth": 375,
+      "has_horizontal_overflow": true,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và BUTTON",
+          "message": "Phần tử bị chồng lấn tọa độ (44px)",
+          "details": {
+            "el1": "",
+            "el2": "period-button"
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (189x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 189.203125,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "TỔNG QUAN",
+          "ratio": 2.79,
+          "tag": "P"
+        },
+        {
+          "text": "Tổng quan 7 tháng gần nhất",
+          "ratio": 2.58,
+          "tag": "P"
+        },
+        {
+          "text": "Cập nhật mới nhất",
+          "ratio": 2.58,
+          "tag": "P"
+        },
+        {
+          "text": "Danh sách đơn hàng mới cập nhậ",
+          "ratio": 2.58,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và BUTTON",
+          "message": "Phần tử bị chồng lấn tọa độ (46px)",
+          "details": {
+            "el1": "",
+            "el2": "period-button"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (143px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (143px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (272x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 271.890625,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "TỔNG QUAN",
+          "ratio": 2.79,
+          "tag": "P"
+        },
+        {
+          "text": "Tổng quan 7 tháng gần nhất",
+          "ratio": 2.58,
+          "tag": "P"
+        },
+        {
+          "text": "Cập nhật mới nhất",
+          "ratio": 2.58,
+          "tag": "P"
+        },
+        {
+          "text": "Danh sách đơn hàng mới cập nhậ",
+          "ratio": 2.58,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "DIV và BUTTON",
+          "message": "Phần tử bị chồng lấn tọa độ (46px)",
+          "details": {
+            "el1": "",
+            "el2": "period-button"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (143px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (143px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (143px)",
+          "details": {
+            "el1": "kpi-card",
+            "el2": "kpi-card"
+          }
+        },
+        {
+          "type": "SIBLING_OVERLAP",
+          "target": "ARTICLE và ARTICLE",
+          "message": "Phần tử bị chồng lấn tọa độ (330px)",
+          "details": {
+            "el1": "panel chart-panel",
+            "el2": "panel activity-panel"
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "INPUT#searchInput",
+          "message": "Vùng bấm tương tác quá nhỏ (373x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 373.21875,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "TỔNG QUAN",
+          "ratio": 2.79,
+          "tag": "P"
+        },
+        {
+          "text": "Tổng quan 7 tháng gần nhất",
+          "ratio": 2.58,
+          "tag": "P"
+        },
+        {
+          "text": "Cập nhật mới nhất",
+          "ratio": 2.58,
+          "tag": "P"
+        },
+        {
+          "text": "Danh sách đơn hàng mới cập nhậ",
+          "ratio": 2.58,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

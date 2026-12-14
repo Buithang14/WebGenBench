@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>KPI Analytics Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 13.5h3.5V20H4v-6.5Zm6.25-9h3.5V20h-3.5V4.5Zm6.25 5H20V20h-3.5V9.5Z"/></svg>
+        </div>
+        <span>KPI<span class="brand-accent">Flow</span></span>
+      </div>
+
+      <nav class="nav" aria-label="Menu chính">
+        <p class="nav-label">TỔNG QUAN</p>
+        <a class="nav-item active" href="#">
+          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>
+          <span>Bảng điều khiển</span>
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4v10h10V7H7Zm2 2h6v2H9V9Zm0 4h6v2H9v-2Z"/></svg>
+          <span>Báo cáo</span>
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24"><path d="M7 2h10v2H7V2Zm-3 5h16v15H4V7Zm3 3v9h10v-9H7Zm2 2h2v5H9v-5Zm4 0h2v5h-2v-5Z"/></svg>
+          <span>Giao dịch</span>
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-11 9a7 7 0 0 1 14 0H5Z"/></svg>
+          <span>Khách hàng</span>
+        </a>
+
+        <p class="nav-label nav-label-spaced">QUẢN LÝ</p>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 5v4h4v2h-6V7h2Zm-1 9.5a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5Z"/></svg>
+          <span>Thông tin</span>
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.43 7.43 0 0 0 .05-.94 7.43 7.43 0 0 0-.05-.94l2.11-1.65-2-3.46-2.49 1a7.28 7.28 0 0 0-1.62-.94L14.75 3h-4l-.39 3.01a7.28 7.28 0 0 0-1.62.94l-2.49-1-2 3.46 2.11 1.65a7.43 7.43 0 0 0-.05.94 7.43 7.43 0 0 0 .05.94L4.25 15.59l2 3.46 2.49-1a7.28 7.28 0 0 0 1.62.94l.39 3.01h4l.39-3.01a7.28 7.28 0 0 0 1.62-.94l2.49 1 2-3.46-2.11-1.65ZM12.75 16.5a4.5 4.5 0 1 1 4.5-4.5 4.5 4.5 0 0 1-4.5 4.5Z"/></svg>
+          <span>Cài đặt</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-avatar">HV</div>
+        <div>
+          <strong>Hoàng Việt</strong>
+          <span>Quản trị viên</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main">
+      <header class="header">
+        <button class="menu-button" id="menuButton" aria-label="Mở menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24"><path d="M10.5 18a7.5 7.5 0 1 1 4.72-1.34l4.06 4.06-1.42 1.42-4.06-4.06A7.46 7.46 0 0 1 10.5 18Zm0-2a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11Z"/></svg>
+          <input id="searchInput" type="search" placeholder="Tìm kiếm giao dịch, khách hàng..." aria-label="Tìm kiếm">
+          <kbd>⌘ K</kbd>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-button" aria-label="Thông báo">
+            <svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2v1h16v-1l-2-2Zm-8 5h4a2 2 0 0 1-4 0Z"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <div class="header-divider"></div>
+          <div class="profile">
+            <div class="profile-avatar">HV</div>
+            <div class="profile-copy">
+              <strong>Hoàng Việt</strong>
+              <span>Quản trị viên</span>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24"><path d="m7 9.5 5 5 5-5-1.4-1.4-3.6 3.6-3.6-3.6L7 9.5Z"/></svg>
+          </div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">TỔNG QUAN</p>
+            <h1>Bảng điều khiển KPI</h1>
+          </div>
+          <button class="period-button">
+            <svg viewBox="0 0 24 24"><path d="M7 2h2v3h6V2h2v3h3v17H4V5h3V2Zm11 8H6v10h12V10Z"/></svg>
+            Tháng này
+            <svg class="period-chevron" viewBox="0 0 24 24"><path d="m7 9.5 5 5 5-5-1.4-1.4-3.6 3.6-3.6-3.6L7 9.5Z"/></svg>
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-icon blue">
+                <svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <span class="trend positive">
+                <svg viewBox="0 0 16 16"><path d="M8 12V4m0 0L4.5 7.5M8 4l3.5 3.5"/></svg>
+                +12%
+              </span>
+            </div>
+            <p>Doanh thu</p>
+            <h2>$45,230</h2>
+            <span class="kpi-caption">So với tháng trước</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-icon violet">
+                <svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0ZM4 21a8 8 0 0 1 16 0M19 5v6m3-3h-6"/></svg>
+              </div>
+              <span class="trend positive">
+                <svg viewBox="0 0 16 16"><path d="M8 12V4m0 0L4.5 7.5M8 4l3.5 3.5"/></svg>
+                +5%
+              </span>
+            </div>
+            <p>Khách hàng mới</p>
+            <h2>1,240</h2>
+            <span class="kpi-caption">So với tháng trước</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-icon green">
+                <svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10 10 10 0 0 1-10 10Zm-2-14-4 4 4 4 8-8-2-2-6 6-2-2 2-2Z"/></svg>
+              </div>
+              <span class="trend neutral">Ổn định</span>
+            </div>
+            <p>Tỷ lệ hoàn thành</p>
+            <h2>89.4%</h2>
+            <span class="kpi-caption">Mục tiêu: 90%</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-icon orange">
+                <svg viewBox="0 0 24 24"><path d="M7 3h10l4 5v11H3V8l4-5Zm1 2L5 9h14l-3-4H8Zm-3 6v6h14v-6H5Zm5 2h4v2h-4v-2Z"/></svg>
+              </div>
+              <span class="trend neutral">Đang xử lý</span>
+            </div>
+            <p>Đơn hàng đang xử lý</p>
+            <h2>342</h2>
+            <span class="kpi-caption">Cần xử lý trong hôm nay</span>
+          </article>
+        </div>
+
+        <section class="table-card">
+          <div class="table-header">
+            <div>
+              <h2>Giao dịch gần nhất</h2>
+              <p>Cập nhật mới nhất hôm nay</p>
+            </div>
+            <button class="view-button">Xem tất cả
+              <svg viewBox="0 0 20 20"><path d="M7 4l6 6-6 6-1.4-1.4L10.2 10 5.6 5.4 7 4Z"/></svg>
+            </button>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã đơn</th>
+                  <th>Khách hàng</th>
+                  <th>Trạng thái</th>
+                  <th class="amount-column">Số tiền</th>
+                </tr>
+              </thead>
+              <tbody id="transactionTable">
+                <tr>
+                  <td><strong>#ORD-7842</strong></td>
+                  <td>
+                    <div class="customer"><div class="customer-avatar lavender">NA</div><div><strong>Nguyễn Anh</strong><span>nguyenanh@email.com</span></div></div>
+                  </td>
+                  <td><span class="status success"><i></i>Thành công</span></td>
+                  <td class="amount">$1,240.00</td>
+                </tr>
+                <tr>
+                  <td><strong>#ORD-7841</strong></td>
+                  <td>
+                    <div class="customer"><div class="customer-avatar peach">MT</div><div><strong>Minh Trân</strong><span>minhtran@email.com</span></div></div>
+                  </td>
+                  <td><span class="status processing"><i></i>Đang xử lý</span></td>
+                  <td class="amount">$856.50</td>
+                </tr>
+                <tr>
+                  <td><strong>#ORD-7840</strong></td>
+                  <td>
+                    <div class="customer"><div class="customer-avatar mint">QH</div><div><strong>Quang Huy</strong><span>quanghuy@email.com</span></div></div>
+                  </td>
+                  <td><span class="status cancelled"><i></i>Hủy</span></td>
+                  <td class="amount">$420.00</td>
+                </tr>
+                <tr>
+                  <td><strong>#ORD-7839</strong></td>
+                  <td>
+                    <div class="customer"><div class="customer-avatar blue-avatar">LK</div><div><strong>Linh Kiều</strong><span>linhkieu@email.com</span></div></div>
+                  </td>
+                  <td><span class="status success"><i></i>Thành công</span></td>
+                  <td class="amount">$2,175.25</td>
+                </tr>
+                <tr>
+                  <td><strong>#ORD-7838</strong></td>
+                  <td>
+                    <div class="customer"><div class="customer-avatar rose">TP</div><div><strong>Thanh Phong</strong><span>thanhphong@email.com</span></div></div>
+                  </td>
+                  <td><span class="status processing"><i></i>Đang xử lý</span></td>
+                  <td class="amount">$675.00</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="empty-state" id="emptyState">Không tìm thấy giao dịch phù hợp.</div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

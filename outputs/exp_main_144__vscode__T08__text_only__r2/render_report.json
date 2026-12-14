@@ -1,0 +1,146 @@
+{
+  "run_id": "exp_main_144__vscode__T08__text_only__r2",
+  "entry_html": "index.html",
+  "server_url": "http://127.0.0.1:54049/index.html",
+  "screenshots": {
+    "375": "outputs/exp_main_144__vscode__T08__text_only__r2/screenshots/viewport_375px.png",
+    "768": "outputs/exp_main_144__vscode__T08__text_only__r2/screenshots/viewport_768px.png",
+    "1440": "outputs/exp_main_144__vscode__T08__text_only__r2/screenshots/viewport_1440px.png"
+  },
+  "dom_metrics": {
+    "375": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "BUTTON",
+          "message": "Vùng bấm tương tác quá nhỏ (30x16px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 29.58905029296875,
+            "h": 16.239990234375
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Dùng thử 14 ngày\n→",
+          "ratio": 2.74,
+          "tag": "A"
+        },
+        {
+          "text": "4.9/5 từ hơn 2.000 doanh nghiệ",
+          "ratio": 3.16,
+          "tag": "P"
+        },
+        {
+          "text": "30 ngày⌄",
+          "ratio": 4.43,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Được tin dùng bởi các đội ngũ ",
+          "ratio": 2.86,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "768": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [],
+      "contrast_issues": [
+        {
+          "text": "Dùng thử 14 ngày\n→",
+          "ratio": 2.74,
+          "tag": "A"
+        },
+        {
+          "text": "4.9/5 từ hơn 2.000 doanh nghiệ",
+          "ratio": 3.16,
+          "tag": "P"
+        },
+        {
+          "text": "30 ngày⌄",
+          "ratio": 4.43,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Được tin dùng bởi các đội ngũ ",
+          "ratio": 2.86,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    },
+    "1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "has_horizontal_overflow": false,
+      "element_issues": [],
+      "layout_issues": [
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (67x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 66.9375,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (58x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 57.703125,
+            "h": 19
+          }
+        },
+        {
+          "type": "TOUCH_TARGET_TOO_SMALL",
+          "target": "A",
+          "message": "Vùng bấm tương tác quá nhỏ (47x19px < 24x24px chuẩn WCAG)",
+          "details": {
+            "w": 47.34375,
+            "h": 19
+          }
+        }
+      ],
+      "contrast_issues": [
+        {
+          "text": "Dùng thử 14 ngày\n→",
+          "ratio": 2.74,
+          "tag": "A"
+        },
+        {
+          "text": "4.9/5 từ hơn 2.000 doanh nghiệ",
+          "ratio": 3.16,
+          "tag": "P"
+        },
+        {
+          "text": "30 ngày⌄",
+          "ratio": 4.43,
+          "tag": "BUTTON"
+        },
+        {
+          "text": "Được tin dùng bởi các đội ngũ ",
+          "ratio": 2.86,
+          "tag": "P"
+        }
+      ],
+      "main_card_bbox": null
+    }
+  },
+  "runtime_errors": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": []
+  }
+}

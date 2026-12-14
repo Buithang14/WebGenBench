@@ -1,0 +1,21 @@
+{
+  "run_id": "exp_main_144__vscode__T04__text_image__r1",
+  "ide": "vscode",
+  "agent": "GitHub Copilot Agent",
+  "model": "gpt-4o",
+  "task_id": "T04",
+  "condition": "text_image",
+  "start_time": "2026-12-14T04:51:32.075899",
+  "duration_seconds": 147.77,
+  "status": "SUCCESS",
+  "files": [
+    "index.html",
+    "script.js",
+    "style.css"
+  ],
+  "entry_html": "index.html",
+  "total_loc": 397,
+  "sha256_hash": "ed50ba946e0aad95483dd29ede31f30fa6828f52125d136c74a9874d86a5fafd",
+  "error_message": null,
+  "prompt": "Hãy xây dựng giao diện web cho 'Lưới danh sách sản phẩm thương mại điện tử' (E-commerce Product Grid).\nYêu cầu:\n1. Header có giỏ hàng với số lượng món hàng cập nhật động khi bấm mua.\n2. Thanh lọc sản phẩm theo phân loại (Tất cả, Đồ điện tử, Thời trang, Phụ kiện) và sắp xếp theo giá.\n3. Lưới sản phẩm ít nhất 6 mặt hàng mẫu: ảnh sản phẩm, tag giảm giá, tên sản phẩm, đánh giá sao (4.5★), giá gốc và giá giảm.\n4. Nút 'Thêm vào giỏ hàng' có hiệu ứng phản hồi khi bấm.\n5. Responsive hoàn hảo từ 375px đến 1440px.\n6. Tạo đúng 3 file index.html, style.css, script.js tại thư mục gốc."
+}

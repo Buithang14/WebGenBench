@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ người dùng</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="profile-card" aria-label="Hồ sơ người dùng">
+      <header class="profile-header">
+        <div class="header-actions">
+          <div class="avatar-wrap">
+            <img id="avatarPreview" class="avatar" src="" alt="Ảnh đại diện" hidden>
+            <span id="avatarInitials" class="avatar-initials">JD</span>
+          </div>
+        </div>
+
+        <div class="profile-summary">
+          <h1 id="headerName">Johnathan Doe</h1>
+          <p id="headerTitle">Senior AI Engineer &amp; Benchmark Lead</p>
+        </div>
+
+        <label class="change-avatar-btn" for="avatarInput">Đổi ảnh đại diện</label>
+        <input id="avatarInput" type="file" accept="image/*" hidden>
+      </header>
+
+      <nav class="tabs" aria-label="Cài đặt tài khoản">
+        <button class="tab active" type="button" data-tab="profile">Thông tin chung</button>
+        <button class="tab" type="button" data-tab="security">Bảo mật</button>
+        <button class="tab" type="button" data-tab="notifications">Thông báo</button>
+      </nav>
+
+      <div class="content">
+        <form id="profileForm" class="tab-panel active" data-panel="profile">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Họ và tên</label>
+              <input id="fullName" name="fullName" type="text" value="Johnathan Doe">
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" value="johnathan.doe@benchmark-ai.org">
+            </div>
+
+            <div class="field">
+              <label for="jobTitle">Tiêu đề công việc</label>
+              <input id="jobTitle" name="jobTitle" type="text" value="Senior AI Engineer & Benchmark Lead">
+            </div>
+
+            <div class="field">
+              <label for="timezone">Múi giờ</label>
+              <select id="timezone" name="timezone">
+                <option selected>(GMT+07:00) Hanoi, Bangkok, Jakarta</option>
+                <option>(GMT+08:00) Singapore, Kuala Lumpur</option>
+                <option>(GMT+09:00) Tokyo, Seoul</option>
+                <option>(GMT+00:00) London</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="bio">Giới thiệu bản thân</label>
+              <textarea id="bio" name="bio" rows="4">Evaluating LLM-based autonomous coding agents across multi-turn responsive UI generation.</textarea>
+            </div>
+          </div>
+
+          <footer class="form-actions">
+            <button id="cancelBtn" class="btn btn-secondary" type="button">Hủy</button>
+            <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+          </footer>
+        </form>
+
+        <form class="tab-panel" data-panel="security">
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="currentPassword">Mật khẩu hiện tại</label>
+              <input id="currentPassword" type="password" placeholder="Nhập mật khẩu hiện tại">
+            </div>
+            <div class="field">
+              <label for="newPassword">Mật khẩu mới</label>
+              <input id="newPassword" type="password" placeholder="Tối thiểu 8 ký tự">
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Xác nhận mật khẩu</label>
+              <input id="confirmPassword" type="password" placeholder="Nhập lại mật khẩu mới">
+            </div>
+          </div>
+          <footer class="form-actions">
+            <button class="btn btn-secondary" type="reset">Hủy</button>
+            <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+          </footer>
+        </form>
+
+        <form class="tab-panel" data-panel="notifications">
+          <div class="notification-list">
+            <label class="toggle-row"><span><strong>Email thông báo</strong><small>Nhận cập nhật quan trọng qua email</small></span><input type="checkbox" checked><i></i></label>
+            <label class="toggle-row"><span><strong>Tin tức sản phẩm</strong><small>Nhận thông tin về tính năng mới</small></span><input type="checkbox"><i></i></label>
+            <label class="toggle-row"><span><strong>Báo cáo hoạt động</strong><small>Nhận báo cáo hàng tuần</small></span><input type="checkbox" checked><i></i></label>
+          </div>
+          <footer class="form-actions">
+            <button class="btn btn-secondary" type="reset">Hủy</button>
+            <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+          </footer>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span>Đã lưu thay đổi thành công!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
