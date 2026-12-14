@@ -2,6 +2,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 from pathlib import Path
 from typing import Optional, List, Tuple, Any
@@ -49,6 +50,8 @@ class WindsurfAdapter(BaseIDEAdapter):
             self.tool_meta.fixed_model if self.tool_meta and self.tool_meta.fixed_model else "SWE-1.6 Slow"
         )
         self._known_window_titles = ("windsurf", "devin")
+        self._watcher_stop_event = threading.Event()
+        self._watcher_thread: Optional[threading.Thread] = None
 
     # ------------------------------------------------------------------
     # 1. Dò tìm đường dẫn thực thi Windsurf / Devin Desktop
@@ -170,6 +173,7 @@ class WindsurfAdapter(BaseIDEAdapter):
             str(exe),
             "--new-window",
             "--disable-workspace-trust",
+            "--disable-updates",
             "--force-renderer-accessibility",
             str(resolved_workspace),
         ]
@@ -668,9 +672,12 @@ class WindsurfAdapter(BaseIDEAdapter):
             # Mở menu chọn model ở góc dưới phải khung nhập Cascade (x≈92.5%, y≈86.9%)
             self._click_client_coord(int(w * 0.925), int(h * 0.869))
             time.sleep(0.7)
-            # Chọn cố định mục SWE-1.6 Slow (x≈85.0%, y≈66.4%)
-            self._click_client_coord(int(w * 0.850), int(h * 0.664))
-            time.sleep(0.6)
+            # Chọn cố định mục SWE-1.6 Slow (Recently Used: x≈85.0%, y≈55.6%)
+            self._click_client_coord(int(w * 0.850), int(h * 0.556))
+            time.sleep(0.5)
+            # Đảm bảo đóng menu chọn model nếu vẫn còn mở (tránh che ô nhập Cascade)
+            self._send_hotkey("escape")
+            time.sleep(0.3)
         except Exception as e:
             logger.debug(f"Không thể chọn cố định model '{self._fixed_model}': {e}")
 
@@ -745,11 +752,14 @@ class WindsurfAdapter(BaseIDEAdapter):
                     name = (el.element_info.name or "").strip().lower()
                     if eh > int(h_len * 0.55):
                         continue
-                    if any(skip in name for skip in ("search", "find", "command palette", "filter")):
+                    if any(skip in name for skip in ("search", "find", "command palette", "filter", "address", "url", "location")):
+                        continue
+                    # Ô nhập Cascade luôn nằm ở góc dưới phải (không bao giờ ở thanh trên như Address bar)
+                    if erect.left < rect[0] + int(w * 0.72) or erect.top < rect[1] + int(h_len * 0.55):
                         continue
 
                     score = 0
-                    if erect.left >= rect[0] + int(w * 0.45):
+                    if erect.left >= rect[0] + int(w * 0.72):
                         score += 3
                     if any(kw in name for kw in ("cascade", "ask", "message", "prompt", "write", "chat", "type", "follow", "devin")):
                         score += 5
@@ -880,7 +890,7 @@ class WindsurfAdapter(BaseIDEAdapter):
                     stat = ImageStat.Stat(diff)
                     rms = sum(stat.rms) / max(len(stat.rms), 1)
                     logger.debug(f"Submit check RMS diff vs before_send = {rms:.3f}")
-                    return rms < 3.0
+                    return rms < 6.0
             except Exception:
                 return False
             finally:
@@ -913,7 +923,10 @@ class WindsurfAdapter(BaseIDEAdapter):
 
             if not clicked_uia:
                 self._click_client_coord(int(win_w * 0.9685), int(win_h * 0.869))
-                time.sleep(1.0)
+                time.sleep(0.5)
+                if _is_still_unsubmitted():
+                    self._click_client_coord(int(win_w * 0.9630), int(win_h * 0.914))
+                    time.sleep(1.0)
 
             # Nếu đang gửi kèm ảnh mà model mặc định (vd: SWE-2 Flash) không hỗ trợ vision -> tự chuyển sang model hỗ trợ ảnh (SWE-1.6)
             if _is_still_unsubmitted() and image_path is not None:
@@ -922,8 +935,10 @@ class WindsurfAdapter(BaseIDEAdapter):
                 )
                 self._click_client_coord(int(win_w * 0.910), int(win_h * 0.869))
                 time.sleep(0.8)
-                self._click_client_coord(int(win_w * 0.850), int(win_h * 0.664))
-                time.sleep(0.8)
+                self._click_client_coord(int(win_w * 0.850), int(win_h * 0.556))
+                time.sleep(0.5)
+                self._send_hotkey("escape")
+                time.sleep(0.3)
                 self._click_client_coord(int(win_w * 0.9685), int(win_h * 0.869))
                 time.sleep(1.0)
 
@@ -944,8 +959,106 @@ class WindsurfAdapter(BaseIDEAdapter):
         self.capture_window_screenshot(after_file)
         logger.info(f"Đã chụp ảnh sau khi gửi lệnh lưu tại: {after_file}")
 
+        self._start_confirmation_watcher()
         logger.success("Đã hoàn tất submit prompt cho Windsurf Cascade!")
         return True
+
+    def _start_confirmation_watcher(self) -> None:
+        """Khởi chạy luồng nền tự động bấm Reject nếu Cascade dừng chờ duyệt lệnh terminal (Allow / Reject)."""
+        self._stop_confirmation_watcher()
+        self._watcher_stop_event.clear()
+
+        def _loop():
+            com_initialized = False
+            try:
+                import comtypes
+                comtypes.CoInitialize()
+                com_initialized = True
+            except Exception:
+                pass
+            try:
+                ensure_interactive_desktop()
+                while not self._watcher_stop_event.wait(4.0):
+                    if self.window is None:
+                        break
+                    try:
+                        self._handle_pending_confirmation_if_any()
+                    except Exception as ex:
+                        logger.debug(f"Windsurf confirmation watcher error: {ex}")
+            finally:
+                if com_initialized:
+                    try:
+                        import comtypes
+                        comtypes.CoUninitialize()
+                    except Exception:
+                        pass
+
+        self._watcher_thread = threading.Thread(target=_loop, daemon=True, name="windsurf-confirm-watcher")
+        self._watcher_thread.start()
+
+    def _stop_confirmation_watcher(self) -> None:
+        """Dừng luồng nền theo dõi hộp thoại xác nhận Cascade."""
+        self._watcher_stop_event.set()
+        if self._watcher_thread is not None and self._watcher_thread.is_alive():
+            self._watcher_thread.join(timeout=2.0)
+        self._watcher_thread = None
+
+    def _handle_pending_confirmation_if_any(self) -> bool:
+        """Nếu Cascade dừng chờ xác nhận 'Run a command?' (Allow / Reject), bấm Reject để viết file trực tiếp."""
+        try:
+            if self.window is None:
+                return False
+            hwnd = self.window.handle
+            rect = win32gui.GetWindowRect(hwnd)
+            w = max(rect[2] - rect[0], 1)
+            h = max(rect[3] - rect[1], 1)
+            root_win = self.window
+            if threading.current_thread() is not threading.main_thread():
+                root_win = pywinauto.Desktop(backend="uia").window(handle=hwnd).wrapper_object()
+
+            has_allow = False
+            reject_btn = None
+            for ct in ("Button", "SplitButton", "MenuItem"):
+                try:
+                    nodes = root_win.descendants(control_type=ct)
+                except Exception:
+                    continue
+                for btn in nodes:
+                    try:
+                        brect = btn.rectangle()
+                        if (
+                            brect.left < rect[0] + int(w * 0.72)
+                            or brect.top < rect[1] + int(h * 0.25)
+                            or brect.bottom > rect[1] + int(h * 0.85)
+                            or not btn.is_visible()
+                            or not btn.is_enabled()
+                        ):
+                            continue
+                        name = (btn.element_info.name or "").strip().lower()
+                        if name == "allow" or name.startswith("allow ") or name.startswith("allow("):
+                            has_allow = True
+                        elif name == "reject" or name.startswith("reject ") or name.startswith("reject("):
+                            reject_btn = btn
+                    except Exception:
+                        continue
+
+            if reject_btn is not None and has_allow:
+                logger.info(
+                    f"Phát hiện Windsurf Cascade chờ duyệt lệnh terminal ('{reject_btn.element_info.name}') "
+                    "-> tự động bấm Reject để AI tạo file trực tiếp."
+                )
+                try:
+                    reject_btn.click_input()
+                except Exception:
+                    br = reject_btn.rectangle()
+                    cx = (br.left + br.right) // 2 - rect[0]
+                    cy = (br.top + br.bottom) // 2 - rect[1]
+                    self._click_client_coord(cx, cy)
+                time.sleep(1.5)
+                return True
+        except Exception as e:
+            logger.debug(f"Lỗi kiểm tra xác nhận Cascade: {e}")
+        return False
 
     # ------------------------------------------------------------------
     # 7. Phát hiện trạng thái bận của Cascade
@@ -1033,6 +1146,7 @@ class WindsurfAdapter(BaseIDEAdapter):
             return False
 
         logger.info("Đang kiểm tra và chấp nhận (Accept All / Save All) các thay đổi trong Windsurf...")
+        self._stop_confirmation_watcher()
         try:
             try:
                 self.window.set_focus()
@@ -1145,6 +1259,7 @@ class WindsurfAdapter(BaseIDEAdapter):
     def close_ide(self, timeout: float = 5.0) -> bool:
         """Đóng cửa sổ và tiến trình Windsurf an toàn, sạch sẽ."""
         ensure_interactive_desktop()
+        self._stop_confirmation_watcher()
         logger.info("Đang đóng cửa sổ Windsurf an toàn...")
         closed = False
 
